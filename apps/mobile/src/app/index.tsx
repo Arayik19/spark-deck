@@ -1,6 +1,8 @@
 import { CardSchema, type Card } from '@spark-deck/shared';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { cardSurface, colors, spacing, type } from '@/theme';
+
 // Placeholder until the real Home screen (#5). Parsing through the shared
 // schema proves the workspace package resolves in Metro and in TypeScript.
 const sampleCard: Card = CardSchema.parse({
@@ -27,34 +29,17 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
-    backgroundColor: '#EEF0F4',
+    padding: spacing.xl,
+    backgroundColor: colors.paper,
   },
   card: {
+    ...cardSurface,
     width: '100%',
-    gap: 16,
-    padding: 24,
-    borderWidth: 2,
-    borderColor: '#15171C',
-    borderRadius: 24,
-    backgroundColor: '#2F5BFF',
-    boxShadow: '6px 6px 0 #15171C',
+    gap: spacing.lg,
+    padding: spacing.xl,
+    backgroundColor: colors.blue,
   },
-  category: {
-    color: '#FFFFFF',
-    fontSize: 13,
-    fontWeight: '600',
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-  },
-  prompt: {
-    color: '#FFFFFF',
-    fontSize: 30,
-    fontWeight: '700',
-    lineHeight: 36,
-  },
-  hint: {
-    color: '#FFFFFF',
-    fontSize: 15,
-  },
+  category: { ...type.label, color: colors.white },
+  prompt: { ...type.title, color: colors.white },
+  hint: { ...type.body, color: colors.white },
 });
