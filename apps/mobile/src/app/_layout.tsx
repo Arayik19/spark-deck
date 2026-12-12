@@ -20,5 +20,9 @@ export default function RootLayout() {
 
   if (!ready) return null;
 
-  return <Stack screenOptions={{ contentStyle: { backgroundColor: colors.paper } }} />;
+  return (
+    <Stack screenOptions={{ contentStyle: { backgroundColor: colors.paper } }}>
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+    </Stack>
+  );
 }
