@@ -5,141 +5,192 @@
     { "name": "ai", "color": "7A3FD1", "description": "AI deck generation" },
     { "name": "infra", "color": "15171C", "description": "Repo, CI, builds, backend setup" },
     { "name": "content", "color": "1F7A5A", "description": "Prompt cards and copy" },
-    { "name": "manual", "color": "C4C8D2", "description": "Steps only Arayik can do (accounts, payments)" },
+    {
+      "name": "manual",
+      "color": "C4C8D2",
+      "description": "Steps only Arayik can do (accounts, payments)"
+    },
     { "name": "bug", "color": "D73A4A", "description": "Something is broken" },
     { "name": "idea", "color": "EEF0F4", "description": "Not committed, parked for later" }
   ],
   "milestones": [
-    { "title": "M1 Foundation", "description": "Repo, Expo app shell, navigation, design tokens, CI, first TestFlight build." },
-    { "title": "M2 Core loop", "description": "Spark screen with static prompt cards, swipe gestures, saving kept cards locally." },
-    { "title": "M3 Decide mode", "description": "The hand, head-to-head rounds, result and gut check." },
-    { "title": "M4 AI decks", "description": "Create-deck screen, backend endpoint, structured generation with streaming." },
-    { "title": "M5 Launch prep", "description": "Onboarding, paid pack, App Store assets, beta testers." }
+    {
+      "title": "M1 Foundation",
+      "description": "Repo, Expo app shell, navigation, design tokens, CI, first TestFlight build."
+    },
+    {
+      "title": "M2 Core loop",
+      "description": "Spark screen with static prompt cards, swipe gestures, saving kept cards locally."
+    },
+    {
+      "title": "M3 Decide mode",
+      "description": "The hand, head-to-head rounds, result and gut check."
+    },
+    {
+      "title": "M4 AI decks",
+      "description": "Create-deck screen, backend endpoint, structured generation with streaming."
+    },
+    {
+      "title": "M5 Launch prep",
+      "description": "Onboarding, paid pack, App Store assets, beta testers."
+    }
   ],
   "issues": [
     {
       "title": "Set up monorepo: apps/mobile + packages/shared",
-      "milestone": "M1 Foundation", "labels": ["infra"], "cycle": 1,
+      "milestone": "M1 Foundation",
+      "labels": ["infra"],
+      "cycle": 1,
       "body": "pnpm workspace with `apps/mobile` (Expo) and `packages/shared` (Zod schemas + shared types).\n\n**Done when**\n- [ ] `pnpm install` at root works\n- [ ] `packages/shared` exports a placeholder `CardSchema` imported by the app\n- [ ] Root scripts: `dev`, `lint`, `typecheck`, `test`"
     },
     {
       "title": "Scaffold Expo app with TypeScript and Expo Router",
-      "milestone": "M1 Foundation", "labels": ["app", "infra"], "cycle": 1,
+      "milestone": "M1 Foundation",
+      "labels": ["app", "infra"],
+      "cycle": 1,
       "body": "Create the app with `create-expo-app` (TypeScript template) and Expo Router.\n\n**Done when**\n- [ ] App runs on iPhone via Expo Go\n- [ ] Strict TypeScript enabled\n- [ ] Path aliases configured"
     },
     {
       "title": "Lint, format and typecheck + GitHub Actions CI",
-      "milestone": "M1 Foundation", "labels": ["infra"], "cycle": 1,
+      "milestone": "M1 Foundation",
+      "labels": ["infra"],
+      "cycle": 1,
       "body": "ESLint (expo config), Prettier, `tsc --noEmit`, Vitest/Jest for shared logic.\n\n**Done when**\n- [ ] CI runs on every PR and push to main\n- [ ] CI fails on type or lint errors"
     },
     {
       "title": "Design tokens from the canvas: colors, type, spacing, radii, shadows",
-      "milestone": "M1 Foundation", "labels": ["design", "app"], "cycle": 1,
+      "milestone": "M1 Foundation",
+      "labels": ["design", "app"],
+      "cycle": 1,
       "body": "Turn the Creativity Deck canvas look into tokens.\n\n- Colors: ink `#15171C`, paper `#EEF0F4`, accent blue `#2F5BFF`, orange `#FF7A1A`, muted `#5A5F6B`\n- Type: Space Grotesk (headings), Inter (body)\n- Card style: 2px ink border, hard offset shadow, 22–26 radius\n\n**Done when**\n- [ ] `theme.ts` exports tokens\n- [ ] Fonts load with `expo-font`\n- [ ] Same tokens recorded as a design system in Claude Design"
     },
     {
       "title": "Tab navigation shell: Home, Decks, Profile",
-      "milestone": "M1 Foundation", "labels": ["app"], "cycle": 1,
+      "milestone": "M1 Foundation",
+      "labels": ["app"],
+      "cycle": 1,
       "body": "Bottom tab bar matching the Home mockup, with empty placeholder screens.\n\n**Done when**\n- [ ] Three tabs navigate correctly\n- [ ] Home shows the two entry cards (Spark an idea / Make a choice) as static UI"
     },
     {
       "title": "Apple Developer account + App Store Connect app record",
-      "milestone": "M1 Foundation", "labels": ["manual"], "cycle": 1,
+      "milestone": "M1 Foundation",
+      "labels": ["manual"],
+      "cycle": 1,
       "body": "Manual step.\n\n- [ ] Enroll in the Apple Developer Program (99 USD/year)\n- [ ] Pick the bundle identifier\n- [ ] Create the app record in App Store Connect\n- [ ] Install Expo Go on your iPhone"
     },
     {
       "title": "Configure EAS Build and ship first TestFlight build",
-      "milestone": "M1 Foundation", "labels": ["infra"], "cycle": 1,
+      "milestone": "M1 Foundation",
+      "labels": ["infra"],
+      "cycle": 1,
       "body": "Needs the Apple Developer account issue first.\n\n**Done when**\n- [ ] `eas.json` with development, preview and production profiles\n- [ ] `eas build -p ios` succeeds in the cloud\n- [ ] `eas submit` uploads to TestFlight and the app opens on your phone"
     },
     {
       "title": "PromptCard component",
-      "milestone": "M2 Core loop", "labels": ["app", "design"],
+      "milestone": "M2 Core loop",
+      "labels": ["app", "design"],
       "body": "Reusable card: category pill, prompt text, hint, counter. Variants for accent / orange / white fills and tilt.\n\n**Done when**\n- [ ] Matches the Spark mockup\n- [ ] Text never overflows at max prompt length (80 chars)"
     },
     {
       "title": "Starter deck content: 40 prompts across 6 categories",
-      "milestone": "M2 Core loop", "labels": ["content"],
+      "milestone": "M2 Core loop",
+      "labels": ["content"],
       "body": "Categories: constraint, reversal, remix, memory, scale, subtraction. Each card: prompt (≤80 chars) + hint (≤60 chars). Stored as JSON validated by the shared `CardSchema`."
     },
     {
       "title": "Spark screen: draw cards from a deck",
-      "milestone": "M2 Core loop", "labels": ["app"],
+      "milestone": "M2 Core loop",
+      "labels": ["app"],
       "body": "Stacked deck, draw next card, jot-an-idea input, Keep / Discard buttons, kept counter.\n\n**Done when**\n- [ ] Keep saves the card plus the jotted idea into the hand\n- [ ] Deck reshuffles when empty"
     },
     {
       "title": "Swipe gestures: right to keep, left to discard",
-      "milestone": "M2 Core loop", "labels": ["app"],
+      "milestone": "M2 Core loop",
+      "labels": ["app"],
       "body": "Reanimated + Gesture Handler. Card follows the finger, rotates slightly, flies off past a threshold, springs back otherwise. Haptic tick on keep."
     },
     {
       "title": "Local persistence for decks and kept cards",
-      "milestone": "M2 Core loop", "labels": ["app"],
+      "milestone": "M2 Core loop",
+      "labels": ["app"],
       "body": "Persist decks, hands and progress on device (MMKV or expo-sqlite). Data shape defined in `packages/shared`.\n\n**Done when**\n- [ ] Killing and reopening the app keeps everything"
     },
     {
       "title": "Hand screen: grid of kept ideas",
-      "milestone": "M3 Decide mode", "labels": ["app"],
+      "milestone": "M3 Decide mode",
+      "labels": ["app"],
       "body": "Two-column tilted card grid, remove a card, 'Choose between these' and 'Draw more cards' actions. Also allow adding an option manually (for choose mode)."
     },
     {
       "title": "Head-to-head round engine (pure logic, tested)",
-      "milestone": "M3 Decide mode", "labels": ["app"],
+      "milestone": "M3 Decide mode",
+      "labels": ["app"],
       "body": "In `packages/shared`: given N options, produce pairings, record winners, advance rounds, handle odd counts with byes, return the winner and full history. Unit tested."
     },
     {
       "title": "Decide screen: VS matchups",
-      "milestone": "M3 Decide mode", "labels": ["app", "design"],
+      "milestone": "M3 Decide mode",
+      "labels": ["app", "design"],
       "body": "Dark arena screen from the mockup: two cards, VS badge, round progress bar, tap to pick, coin-flip escape for close calls."
     },
     {
       "title": "Result screen + gut check",
-      "milestone": "M3 Decide mode", "labels": ["app"],
+      "milestone": "M3 Decide mode",
+      "labels": ["app"],
       "body": "Winning card, Relieved / Unsure / Let down reactions with follow-up advice; 'Let down' offers a rematch with the runner-up. Save the result to the deck history."
     },
     {
       "title": "Shared Deck schema for AI generation",
-      "milestone": "M4 AI decks", "labels": ["ai"],
+      "milestone": "M4 AI decks",
+      "labels": ["ai"],
       "body": "Zod `DeckSchema` in `packages/shared` used by both backend validation and app rendering (title, 8–15 cards, category enum, length caps)."
     },
     {
       "title": "Backend endpoint: generate deck with structured output",
-      "milestone": "M4 AI decks", "labels": ["ai", "infra"],
+      "milestone": "M4 AI decks",
+      "labels": ["ai", "infra"],
       "body": "Small Node/TanStack Start (or serverless) API. Takes topic + mode + vibe + constraints, returns a validated deck. API key stays server-side.\n\n**Done when**\n- [ ] Invalid model output is retried or rejected, never sent to the app\n- [ ] Basic per-device rate limit"
     },
     {
       "title": "Create-deck screen",
-      "milestone": "M4 AI decks", "labels": ["app", "ai", "design"],
+      "milestone": "M4 AI decks",
+      "labels": ["app", "ai", "design"],
       "body": "One-sentence topic field + tappable refinements (mode, vibe, constraints). Design it in Claude Design first."
     },
     {
       "title": "Stream cards in with a 'dealing' animation",
-      "milestone": "M4 AI decks", "labels": ["app", "ai"],
+      "milestone": "M4 AI decks",
+      "labels": ["app", "ai"],
       "body": "Cards appear one by one as they arrive so generation feels like part of the game."
     },
     {
       "title": "Reshuffle a card / more like this",
-      "milestone": "M4 AI decks", "labels": ["ai"],
+      "milestone": "M4 AI decks",
+      "labels": ["ai"],
       "body": "Regenerate a single card, or generate more cards in the style of one the user kept. Use keep/discard history to bias categories."
     },
     {
       "title": "Onboarding flow",
-      "milestone": "M5 Launch prep", "labels": ["app", "design"],
+      "milestone": "M5 Launch prep",
+      "labels": ["app", "design"],
       "body": "Three short screens explaining spark → keep → decide, ending in a first deck."
     },
     {
       "title": "In-app purchases: first paid prompt pack",
-      "milestone": "M5 Launch prep", "labels": ["app", "infra"],
+      "milestone": "M5 Launch prep",
+      "labels": ["app", "infra"],
       "body": "RevenueCat (or expo-iap) for one-off pack purchases; AI subscription comes later."
     },
     {
       "title": "App Store listing assets",
-      "milestone": "M5 Launch prep", "labels": ["design", "manual"],
+      "milestone": "M5 Launch prep",
+      "labels": ["design", "manual"],
       "body": "Icon, screenshots, description, keywords, privacy policy URL."
     },
     {
       "title": "Recruit 10 TestFlight beta testers",
-      "milestone": "M5 Launch prep", "labels": ["manual"],
+      "milestone": "M5 Launch prep",
+      "labels": ["manual"],
       "body": "Invite testers, add a feedback form, review results before launch."
     }
   ]
