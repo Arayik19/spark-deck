@@ -1,0 +1,246 @@
+{
+  "id": "starter",
+  "title": "Starter deck",
+  "cards": [
+    {
+      "id": "starter-constraint-1",
+      "category": "constraint",
+      "prompt": "Solve it with only what you could carry in one bag.",
+      "hint": "No shopping, no help, just the bag."
+    },
+    {
+      "id": "starter-constraint-2",
+      "category": "constraint",
+      "prompt": "Make it work with no screen at all.",
+      "hint": "Sound, paper, touch: what is left?"
+    },
+    {
+      "id": "starter-constraint-3",
+      "category": "constraint",
+      "prompt": "You have one hour and no budget. What do you build?",
+      "hint": "Cut every step that needs money."
+    },
+    {
+      "id": "starter-constraint-4",
+      "category": "constraint",
+      "prompt": "Explain it in six words or fewer.",
+      "hint": "What survives the squeeze?"
+    },
+    {
+      "id": "starter-constraint-5",
+      "category": "constraint",
+      "prompt": "It has to work for a seven-year-old.",
+      "hint": "Drop the jargon and the setup."
+    },
+    {
+      "id": "starter-constraint-6",
+      "category": "constraint",
+      "prompt": "Do it using only things already in the room.",
+      "hint": "Look around before you look online."
+    },
+    {
+      "id": "starter-constraint-7",
+      "category": "constraint",
+      "prompt": "Make it fit on the back of a postcard.",
+      "hint": "What is the one thing worth saying?"
+    },
+    {
+      "id": "starter-reversal-1",
+      "category": "reversal",
+      "prompt": "Do the opposite of what a competitor would do.",
+      "hint": "Flip the most obvious move."
+    },
+    {
+      "id": "starter-reversal-2",
+      "category": "reversal",
+      "prompt": "Make the problem worse on purpose. What did you learn?",
+      "hint": "The fix often hides in the failure."
+    },
+    {
+      "id": "starter-reversal-3",
+      "category": "reversal",
+      "prompt": "Start from the ending and work backwards.",
+      "hint": "What has to be true just before it?"
+    },
+    {
+      "id": "starter-reversal-4",
+      "category": "reversal",
+      "prompt": "Let the customer do the part you usually do.",
+      "hint": "Who else could hold the work?"
+    },
+    {
+      "id": "starter-reversal-5",
+      "category": "reversal",
+      "prompt": "Charge for what is free and give away what costs money.",
+      "hint": "Where does the value really sit?"
+    },
+    {
+      "id": "starter-reversal-6",
+      "category": "reversal",
+      "prompt": "Make the slow part the best part.",
+      "hint": "Turn the wait into the point."
+    },
+    {
+      "id": "starter-reversal-7",
+      "category": "reversal",
+      "prompt": "What would you do if failure were guaranteed?",
+      "hint": "Aim for the most useful failure."
+    },
+    {
+      "id": "starter-remix-1",
+      "category": "remix",
+      "prompt": "Combine it with a kitchen tool.",
+      "hint": "Whisk, sieve, timer, jar: pick one."
+    },
+    {
+      "id": "starter-remix-2",
+      "category": "remix",
+      "prompt": "How would a theme park run this?",
+      "hint": "Queues, mascots, a big reveal."
+    },
+    {
+      "id": "starter-remix-3",
+      "category": "remix",
+      "prompt": "Mash it up with your favourite game.",
+      "hint": "Borrow one rule, not the whole game."
+    },
+    {
+      "id": "starter-remix-4",
+      "category": "remix",
+      "prompt": "Steal one idea from nature and apply it here.",
+      "hint": "Swarms, seeds, shells, seasons."
+    },
+    {
+      "id": "starter-remix-5",
+      "category": "remix",
+      "prompt": "Turn it into a subscription. Then into a one-off.",
+      "hint": "Which one feels lighter?"
+    },
+    {
+      "id": "starter-remix-6",
+      "category": "remix",
+      "prompt": "Make it a ritual instead of a task.",
+      "hint": "Same time, same place, small ceremony."
+    },
+    {
+      "id": "starter-remix-7",
+      "category": "remix",
+      "prompt": "Give it the rules of a sport.",
+      "hint": "Teams, scores, a referee?"
+    },
+    {
+      "id": "starter-memory-1",
+      "category": "memory",
+      "prompt": "Recall a time this problem did not exist. What was different?",
+      "hint": "Look for the missing ingredient."
+    },
+    {
+      "id": "starter-memory-2",
+      "category": "memory",
+      "prompt": "What did you love doing at age ten? Use it here.",
+      "hint": "Old joy is a strong engine."
+    },
+    {
+      "id": "starter-memory-3",
+      "category": "memory",
+      "prompt": "Think of the best teacher you had. How would they do it?",
+      "hint": "Borrow their patience or their tricks."
+    },
+    {
+      "id": "starter-memory-4",
+      "category": "memory",
+      "prompt": "Revisit an idea you dropped. Why did you drop it?",
+      "hint": "Was the reason real or just timing?"
+    },
+    {
+      "id": "starter-memory-5",
+      "category": "memory",
+      "prompt": "What is the best gift you ever got? Apply its spirit.",
+      "hint": "It was rarely about the price."
+    },
+    {
+      "id": "starter-memory-6",
+      "category": "memory",
+      "prompt": "Recall a place that made you feel calm. Design for that.",
+      "hint": "Light, sound, pace, space."
+    },
+    {
+      "id": "starter-scale-1",
+      "category": "scale",
+      "prompt": "Make it ten times bigger. What breaks first?",
+      "hint": "The weak point is the real design."
+    },
+    {
+      "id": "starter-scale-2",
+      "category": "scale",
+      "prompt": "Shrink it to fit in a pocket.",
+      "hint": "What is the smallest useful version?"
+    },
+    {
+      "id": "starter-scale-3",
+      "category": "scale",
+      "prompt": "What if a million people did this at once?",
+      "hint": "Crowds change everything."
+    },
+    {
+      "id": "starter-scale-4",
+      "category": "scale",
+      "prompt": "Do it for just one person, perfectly.",
+      "hint": "Who is that one person?"
+    },
+    {
+      "id": "starter-scale-5",
+      "category": "scale",
+      "prompt": "Stretch it over a whole year.",
+      "hint": "Slow versions reveal hidden steps."
+    },
+    {
+      "id": "starter-scale-6",
+      "category": "scale",
+      "prompt": "Make it happen in one minute.",
+      "hint": "Speed forces a single focus."
+    },
+    {
+      "id": "starter-scale-7",
+      "category": "scale",
+      "prompt": "Scale it down to a weekend project.",
+      "hint": "What fits in two days, start to finish?"
+    },
+    {
+      "id": "starter-subtraction-1",
+      "category": "subtraction",
+      "prompt": "Remove the feature everyone says is essential.",
+      "hint": "What does it become without it?"
+    },
+    {
+      "id": "starter-subtraction-2",
+      "category": "subtraction",
+      "prompt": "Cut the budget in half. What do you keep?",
+      "hint": "Keep only what you would fight for."
+    },
+    {
+      "id": "starter-subtraction-3",
+      "category": "subtraction",
+      "prompt": "Take away one step from the process.",
+      "hint": "Which step did nobody ask for?"
+    },
+    {
+      "id": "starter-subtraction-4",
+      "category": "subtraction",
+      "prompt": "Delete every word that is not a verb or a noun.",
+      "hint": "What does the plain version say?"
+    },
+    {
+      "id": "starter-subtraction-5",
+      "category": "subtraction",
+      "prompt": "Remove yourself from the picture.",
+      "hint": "Could it run without you?"
+    },
+    {
+      "id": "starter-subtraction-6",
+      "category": "subtraction",
+      "prompt": "What if it had no name, no logo and no colour?",
+      "hint": "Does the idea still stand on its own?"
+    }
+  ]
+}
