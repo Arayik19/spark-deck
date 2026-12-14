@@ -6,6 +6,7 @@ import {
   currentCard,
   discardCard,
   keepCard,
+  restoreSparkSession,
   shuffle,
   SparkSessionSchema,
 } from './spark-session';
@@ -89,5 +90,33 @@ describe('spark session', () => {
   it('produces sessions that pass SparkSessionSchema', () => {
     const session = keepCard(createSparkSession(deck), deck, {idea: 'idea', now});
     expect(SparkSessionSchema.safeParse(session).success).toBe(true);
+  });
+});
+
+describe('restoreSparkSession', () => {
+  const saved = keepCard(createSparkSession(deck, keepOrder), deck, {idea: 'kept', now}, keepOrder);
+  // Saved sessions go through JSON on the device.
+  const roundTrip = (value: unknown) => JSON.parse(JSON.stringify(value)) as unknown;
+
+  it('restores a saved session as it was', () => {
+    expect(restoreSparkSession(roundTrip(saved), deck)).toEqual(saved);
+  });
+
+  it('returns null for missing or broken data', () => {
+    expect(restoreSparkSession(null, deck)).toBeNull();
+    expect(restoreSparkSession({deckId: 'test', order: []}, deck)).toBeNull();
+  });
+
+  it('keeps the hand but deals a new pile when the deck changed', () => {
+    const smaller: Deck = {...deck, cards: deck.cards.slice(1)};
+    const restored = restoreSparkSession(roundTrip(saved), smaller);
+    expect(restored?.hand).toEqual(saved.hand);
+    expect([...(restored?.order ?? [])].sort()).toEqual(['b', 'c']);
+    expect(restored?.position).toBe(0);
+  });
+
+  it('resets a position past the end of the pile', () => {
+    const restored = restoreSparkSession({...saved, position: 99}, deck);
+    expect(restored?.position).toBe(0);
   });
 });
