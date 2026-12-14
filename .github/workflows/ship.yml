@@ -52,7 +52,7 @@ jobs:
             ---
 
             Do this:
-            1. Create a new branch named ship/issue-${{ github.event.issue.number }} from the default branch. Never push to the default branch.
+            1. Create a new branch from the default branch named <type>-${{ github.event.issue.number }}-<description>, following rules/branch-naming.md. Pick <type> from feature, bugfix, refactor, hotfix (use feature when unsure), and make <description> 2 to 5 lowercase kebab-case words from the issue title. Never push to the default branch.
             2. Run the `ship` skill with the issue title and body as the task. Complete every stage, including the final verification with typecheck, lint, and tests.
             3. If verification passes: commit with a clear message, push the branch, and open a pull request with `gh pr create`. The PR body must include "Closes #${{ github.event.issue.number }}" and the pipeline's final report (what changed, reviewer findings fixed or skipped, tests added, anything to check by hand).
             4. Comment on the issue with the PR link.
