@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { CARD_PROMPT_MAX, CardSchema } from './card';
+import {describe, expect, it} from 'vitest';
+import {CARD_PROMPT_MAX, CardSchema} from './card';
 
 const valid = {
   id: 'c1',
@@ -14,20 +14,20 @@ describe('CardSchema', () => {
   });
 
   it('allows the hint to be omitted', () => {
-    const { hint: _hint, ...noHint } = valid;
+    const {hint: _hint, ...noHint} = valid;
     expect(CardSchema.safeParse(noHint).success).toBe(true);
   });
 
   it('rejects an unknown category', () => {
-    expect(CardSchema.safeParse({ ...valid, category: 'random' }).success).toBe(false);
+    expect(CardSchema.safeParse({...valid, category: 'random'}).success).toBe(false);
   });
 
   it('rejects prompts over the length cap', () => {
     const prompt = 'x'.repeat(CARD_PROMPT_MAX + 1);
-    expect(CardSchema.safeParse({ ...valid, prompt }).success).toBe(false);
+    expect(CardSchema.safeParse({...valid, prompt}).success).toBe(false);
   });
 
   it('rejects an empty prompt after trimming', () => {
-    expect(CardSchema.safeParse({ ...valid, prompt: '   ' }).success).toBe(false);
+    expect(CardSchema.safeParse({...valid, prompt: '   '}).success).toBe(false);
   });
 });

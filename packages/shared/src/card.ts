@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import {z} from 'zod';
 
 /** The thinking styles a prompt card can come from. */
 export const CARD_CATEGORIES = [

@@ -1,8 +1,8 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {ScrollView, StyleSheet, Text, View} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
-import { EntryCard } from '@/components/entry-card';
-import { cardSurface, colors, spacing, type } from '@/theme';
+import {EntryCard} from '@/components/entry-card';
+import {cardSurface, colors, spacing, type} from '@/theme';
 
 // Static Home for M1 (#5). The entry cards get actions in M2 and M3.
 export default function HomeScreen() {
@@ -37,12 +37,12 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.paper },
-  content: { padding: spacing.xl, gap: spacing.lg },
-  title: { ...type.display, color: colors.ink },
-  subtitle: { ...type.body, color: colors.muted, marginTop: -spacing.sm },
-  entries: { gap: spacing.xl, marginTop: spacing.sm },
-  sectionTitle: { ...type.heading, color: colors.ink, marginTop: spacing.lg },
-  empty: { ...cardSurface, boxShadow: 'none', borderStyle: 'dashed', padding: spacing.xl },
-  emptyText: { ...type.body, color: colors.muted, textAlign: 'center' },
+  safe: {flex: 1, backgroundColor: colors.paper},
+  content: {padding: spacing.xl, gap: spacing.lg},
+  title: {...type.display, color: colors.ink},
+  subtitle: {...type.body, color: colors.muted, marginTop: -spacing.sm},
+  entries: {gap: spacing.xl, marginTop: spacing.sm},
+  sectionTitle: {...type.heading, color: colors.ink, marginTop: spacing.lg},
+  empty: {...cardSurface, boxShadow: 'none', borderStyle: 'dashed', padding: spacing.xl},
+  emptyText: {...type.body, color: colors.muted, textAlign: 'center'},
 });
