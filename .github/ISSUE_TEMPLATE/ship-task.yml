@@ -1,6 +1,6 @@
 name: Ship task
 description: A task for the automated pipeline. A maintainer adds the "ship" label after reading it.
-title: "[ship] "
+title: '[ship] '
 body:
   - type: textarea
     id: goal
