@@ -2,6 +2,7 @@ import {useFonts} from 'expo-font';
 import {Stack} from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import {useEffect} from 'react';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
 
 import {colors, fontAssets} from '@/theme';
 
@@ -21,10 +22,12 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
-    <Stack screenOptions={{contentStyle: {backgroundColor: colors.paper}}}>
-      <Stack.Screen name="(tabs)" options={{headerShown: false}} />
+    <GestureHandlerRootView style={{flex: 1}}>
+      <Stack screenOptions={{contentStyle: {backgroundColor: colors.paper}}}>
+        <Stack.Screen name="(tabs)" options={{headerShown: false}} />
 
-      <Stack.Screen name="spark" options={{headerShown: false}} />
-    </Stack>
+        <Stack.Screen name="spark" options={{headerShown: false}} />
+      </Stack>
+    </GestureHandlerRootView>
   );
 }

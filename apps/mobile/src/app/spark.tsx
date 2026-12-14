@@ -1,10 +1,14 @@
-import {useState} from 'react';
+import type {SwipeableCardHandle, SwipeDirection} from '@/components/swipeable-card';
+
+import * as Haptics from 'expo-haptics';
+import {useRef, useState} from 'react';
 import {KeyboardAvoidingView, Pressable, StyleSheet, Text, TextInput, View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {router} from 'expo-router';
 import {KEPT_IDEA_MAX} from '@spark-deck/shared';
 import {ActionButton} from '@/components/action-button';
 import {PromptCard} from '@/components/prompt-card';
+import {SwipeableCard} from '@/components/swipeable-card';
 import {useSparkSession} from '@/features/spark/use-spark-session';
 import {borders, cardSurface, colors, radii, spacing, touchTarget, type} from '@/theme';
 
@@ -12,15 +16,30 @@ const SparkScreen = () => {
   const [idea, setIdea] = useState('');
   const {card, hand, position, pileSize, keep, discard} = useSparkSession();
 
-  const handleKeep = () => {
-    keep(idea);
+  const cardRef = useRef<SwipeableCardHandle>(null);
+  // The swipe callback is captured by a UI-thread worklet when the drag
+  // starts, so it reads the idea from a ref rather than a stale closure.
+  const ideaRef = useRef(idea);
+  ideaRef.current = idea;
+
+  // Swipes and buttons both end up here once the card has flown off.
+  const handleSwipe = (direction: SwipeDirection) => {
+    if (direction === 'right') {
+      keep(ideaRef.current);
+
+      if (process.env.EXPO_OS !== 'web') {
+        void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+      }
+    } else {
+      discard();
+    }
+
     setIdea('');
   };
 
-  const handleDiscard = () => {
-    discard();
-    setIdea('');
-  };
+  const handleKeep = () => cardRef.current?.swipe('right');
+
+  const handleDiscard = () => cardRef.current?.swipe('left');
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
@@ -55,13 +74,14 @@ const SparkScreen = () => {
             <View style={[styles.backCard, styles.backCardNear]} />
 
             {card ? (
-              <PromptCard
-                key={card.id}
-                card={card}
-                total={pileSize}
-                style={styles.topCard}
-                position={position + 1}
-              />
+              <SwipeableCard key={card.id} ref={cardRef} onSwipe={handleSwipe}>
+                <PromptCard
+                  card={card}
+                  total={pileSize}
+                  style={styles.topCard}
+                  position={position + 1}
+                />
+              </SwipeableCard>
             ) : null}
           </View>
         </View>
