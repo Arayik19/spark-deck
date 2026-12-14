@@ -1,10 +1,11 @@
+import {router} from 'expo-router';
 import {ScrollView, StyleSheet, Text, View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 
 import {EntryCard} from '@/components/entry-card';
 import {cardSurface, colors, spacing, type} from '@/theme';
 
-// Static Home for M1 (#5). The entry cards get actions in M2 and M3.
+// Home (#5). "Spark an idea" opens the Spark screen (#10); "Make a choice" comes in M3.
 export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -18,6 +19,7 @@ export default function HomeScreen() {
             title="Spark an idea"
             description="Draw prompt cards and keep the ones that click."
             color={colors.blue}
+            onPress={() => router.push('/spark')}
           />
           <EntryCard
             label="Converge"
