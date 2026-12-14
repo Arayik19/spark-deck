@@ -108,3 +108,27 @@ export function keepCard(
 
   return advance({...session, hand: [...session.hand, kept]}, deck, random);
 }
+
+/**
+ * Rebuilds a session saved on the device. Returns null when the saved data is
+ * missing, invalid or no longer matches the deck (say, cards were removed in
+ * an update), so the caller can start a fresh session instead of crashing.
+ * Kept cards are restored even if their card has since left the deck.
+ */
+export function restoreSparkSession(saved: unknown, deck: Deck): SparkSession | null {
+  const parsed = SparkSessionSchema.safeParse(saved);
+
+  if (!parsed.success) return null;
+
+  const session = parsed.data;
+  const deckIds = new Set(deck.cards.map((card) => card.id));
+  const pileMatchesDeck = session.order.every((id) => deckIds.has(id));
+
+  if (session.deckId !== deck.id || !pileMatchesDeck) {
+    return {...createSparkSession(deck), hand: session.hand};
+  }
+
+  if (session.position >= session.order.length) return {...session, position: 0};
+
+  return session;
+}
