@@ -1,0 +1,24 @@
+name: Branch name
+
+# Enforces rules/branch-naming.md on every pull request.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+jobs:
+  check:
+    name: Branch name follows type-ticketnumber-description
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check branch name
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          pattern='^(feature|bugfix|refactor|hotfix)-[0-9]+-[a-z0-9]+(-[a-z0-9]+){0,4}$'
+          if [[ "$BRANCH" =~ $pattern ]]; then
+            echo "Branch name '$BRANCH' is valid."
+          else
+            echo "::error::Branch name '$BRANCH' must match type-ticketnumber-description, for example feature-7-eas-build. Types: feature, bugfix, refactor, hotfix. See rules/branch-naming.md."
+            exit 1
+          fi
