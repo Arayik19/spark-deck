@@ -1,5 +1,28 @@
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { useEffect } from 'react';
+
+import { colors, fontAssets } from '@/theme';
+
+// Keep the native splash up until the fonts are ready, so text never
+// flashes in the system font first.
+void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  return <Stack />;
+  const [fontsLoaded, fontError] = useFonts(fontAssets);
+  const ready = fontsLoaded || fontError !== null;
+
+  useEffect(() => {
+    if (fontError) console.warn('Font loading failed', fontError);
+    if (ready) SplashScreen.hide();
+  }, [ready, fontError]);
+
+  if (!ready) return null;
+
+  return (
+    <Stack screenOptions={{ contentStyle: { backgroundColor: colors.paper } }}>
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+    </Stack>
+  );
 }

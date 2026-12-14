@@ -1,0 +1,48 @@
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { EntryCard } from '@/components/entry-card';
+import { cardSurface, colors, spacing, type } from '@/theme';
+
+// Static Home for M1 (#5). The entry cards get actions in M2 and M3.
+export default function HomeScreen() {
+  return (
+    <SafeAreaView style={styles.safe} edges={['top']}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.title}>Spark Deck</Text>
+        <Text style={styles.subtitle}>Spark an idea, then pick a winner.</Text>
+
+        <View style={styles.entries}>
+          <EntryCard
+            label="Diverge"
+            title="Spark an idea"
+            description="Draw prompt cards and keep the ones that click."
+            color={colors.blue}
+          />
+          <EntryCard
+            label="Converge"
+            title="Make a choice"
+            description="Play your options head-to-head until one is left."
+            color={colors.orange}
+          />
+        </View>
+
+        <Text style={styles.sectionTitle}>Your decks</Text>
+        <View style={styles.empty}>
+          <Text style={styles.emptyText}>Decks you save will show up here.</Text>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: colors.paper },
+  content: { padding: spacing.xl, gap: spacing.lg },
+  title: { ...type.display, color: colors.ink },
+  subtitle: { ...type.body, color: colors.muted, marginTop: -spacing.sm },
+  entries: { gap: spacing.xl, marginTop: spacing.sm },
+  sectionTitle: { ...type.heading, color: colors.ink, marginTop: spacing.lg },
+  empty: { ...cardSurface, boxShadow: 'none', borderStyle: 'dashed', padding: spacing.xl },
+  emptyText: { ...type.body, color: colors.muted, textAlign: 'center' },
+});
