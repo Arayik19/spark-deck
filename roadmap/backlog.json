@@ -1,17 +1,17 @@
 {
   "labels": [
-    { "name": "app", "color": "2F5BFF", "description": "Mobile app code" },
-    { "name": "design", "color": "FF7A1A", "description": "Design system, screens, visuals" },
-    { "name": "ai", "color": "7A3FD1", "description": "AI deck generation" },
-    { "name": "infra", "color": "15171C", "description": "Repo, CI, builds, backend setup" },
-    { "name": "content", "color": "1F7A5A", "description": "Prompt cards and copy" },
+    {"name": "app", "color": "2F5BFF", "description": "Mobile app code"},
+    {"name": "design", "color": "FF7A1A", "description": "Design system, screens, visuals"},
+    {"name": "ai", "color": "7A3FD1", "description": "AI deck generation"},
+    {"name": "infra", "color": "15171C", "description": "Repo, CI, builds, backend setup"},
+    {"name": "content", "color": "1F7A5A", "description": "Prompt cards and copy"},
     {
       "name": "manual",
       "color": "C4C8D2",
       "description": "Steps only Arayik can do (accounts, payments)"
     },
-    { "name": "bug", "color": "D73A4A", "description": "Something is broken" },
-    { "name": "idea", "color": "EEF0F4", "description": "Not committed, parked for later" }
+    {"name": "bug", "color": "D73A4A", "description": "Something is broken"},
+    {"name": "idea", "color": "EEF0F4", "description": "Not committed, parked for later"}
   ],
   "milestones": [
     {
