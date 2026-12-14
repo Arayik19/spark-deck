@@ -1,6 +1,6 @@
-import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
-import { SpaceGrotesk_700Bold } from '@expo-google-fonts/space-grotesk';
-import type { TextStyle, ViewStyle } from 'react-native';
+import {Inter_400Regular, Inter_500Medium, Inter_600SemiBold} from '@expo-google-fonts/inter';
+import {SpaceGrotesk_700Bold} from '@expo-google-fonts/space-grotesk';
+import type {TextStyle, ViewStyle} from 'react-native';
 
 // Design tokens for the "playing card" look (see the project brief).
 // Values are plain numbers and strings so they drop straight into
@@ -65,12 +65,12 @@ export const shadows = {
 export const touchTarget = 44;
 
 export const type = {
-  display: { fontFamily: fonts.heading, fontSize: 34, lineHeight: 40 },
-  title: { fontFamily: fonts.heading, fontSize: 28, lineHeight: 34 },
-  heading: { fontFamily: fonts.heading, fontSize: 20, lineHeight: 26 },
-  body: { fontFamily: fonts.body, fontSize: 16, lineHeight: 22 },
-  bodyStrong: { fontFamily: fonts.bodySemiBold, fontSize: 16, lineHeight: 22 },
-  caption: { fontFamily: fonts.bodyMedium, fontSize: 13, lineHeight: 18 },
+  display: {fontFamily: fonts.heading, fontSize: 34, lineHeight: 40},
+  title: {fontFamily: fonts.heading, fontSize: 28, lineHeight: 34},
+  heading: {fontFamily: fonts.heading, fontSize: 20, lineHeight: 26},
+  body: {fontFamily: fonts.body, fontSize: 16, lineHeight: 22},
+  bodyStrong: {fontFamily: fonts.bodySemiBold, fontSize: 16, lineHeight: 22},
+  caption: {fontFamily: fonts.bodyMedium, fontSize: 13, lineHeight: 18},
   label: {
     fontFamily: fonts.bodySemiBold,
     fontSize: 12,

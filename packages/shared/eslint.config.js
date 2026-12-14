@@ -5,7 +5,7 @@ export default tseslint.config(js.configs.recommended, ...tseslint.configs.recom
   rules: {
     '@typescript-eslint/no-unused-vars': [
       'error',
-      { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      {argsIgnorePattern: '^_', varsIgnorePattern: '^_'},
     ],
   },
 });

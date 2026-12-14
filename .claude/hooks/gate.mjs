@@ -4,9 +4,9 @@
 // tree has changes. On failure it exits 2, which blocks the stop and feeds the
 // output back to Claude so it can fix the problem.
 
-import { execSync, spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import {execSync, spawnSync} from 'node:child_process';
+import {existsSync, readFileSync} from 'node:fs';
+import {join} from 'node:path';
 
 const cwd = process.env.CLAUDE_PROJECT_DIR || process.cwd();
 
@@ -23,7 +23,7 @@ if (input.stop_hook_active) process.exit(0);
 
 // Only gate when there are uncommitted changes. Pure Q&A turns shouldn't run checks.
 try {
-  const status = execSync('git status --porcelain', { cwd, encoding: 'utf8' });
+  const status = execSync('git status --porcelain', {cwd, encoding: 'utf8'});
   if (!status.trim()) process.exit(0);
 } catch {
   process.exit(0); // not a git repo: skip
@@ -56,7 +56,7 @@ for (const [label, names] of checks) {
     cwd,
     encoding: 'utf8',
     timeout: 5 * 60 * 1000,
-    env: { ...process.env, CI: 'true' }, // keeps Vitest/Jest out of watch mode
+    env: {...process.env, CI: 'true'}, // keeps Vitest/Jest out of watch mode
   });
   if (res.status !== 0) {
     const out = `${res.stdout || ''}\n${res.stderr || ''}`.trim().split('\n').slice(-40).join('\n');

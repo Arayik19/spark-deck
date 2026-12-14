@@ -1,11 +1,11 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {StyleSheet, Text, View} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
-import { colors, spacing, type } from '@/theme';
+import {colors, spacing, type} from '@/theme';
 
-type PlaceholderScreenProps = { title: string; body: string };
+type PlaceholderScreenProps = {title: string; body: string};
 
-export function PlaceholderScreen({ title, body }: PlaceholderScreenProps) {
+export function PlaceholderScreen({title, body}: PlaceholderScreenProps) {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.content}>
@@ -17,8 +17,8 @@ export function PlaceholderScreen({ title, body }: PlaceholderScreenProps) {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.paper },
-  content: { padding: spacing.xl, gap: spacing.sm },
-  title: { ...type.display, color: colors.ink },
-  body: { ...type.body, color: colors.muted },
+  safe: {flex: 1, backgroundColor: colors.paper},
+  content: {padding: spacing.xl, gap: spacing.sm},
+  title: {...type.display, color: colors.ink},
+  body: {...type.body, color: colors.muted},
 });

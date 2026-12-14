@@ -2,10 +2,11 @@
   "singleQuote": true,
   "printWidth": 100,
   "trailingComma": "all",
+  "bracketSpacing": false,
   "overrides": [
     {
       "files": "rules/**/*.md",
-      "options": { "embeddedLanguageFormatting": "off" }
+      "options": {"embeddedLanguageFormatting": "off"}
     }
   ]
 }

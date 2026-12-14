@@ -1,9 +1,9 @@
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import {useFonts} from 'expo-font';
+import {Stack} from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import {useEffect} from 'react';
 
-import { colors, fontAssets } from '@/theme';
+import {colors, fontAssets} from '@/theme';
 
 // Keep the native splash up until the fonts are ready, so text never
 // flashes in the system font first.
@@ -21,8 +21,8 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
-    <Stack screenOptions={{ contentStyle: { backgroundColor: colors.paper } }}>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+    <Stack screenOptions={{contentStyle: {backgroundColor: colors.paper}}}>
+      <Stack.Screen name="(tabs)" options={{headerShown: false}} />
     </Stack>
   );
 }
