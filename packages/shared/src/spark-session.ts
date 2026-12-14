@@ -1,0 +1,110 @@
+import type {Card} from './card';
+import type {Deck} from './deck';
+
+import {z} from 'zod';
+import {CardSchema} from './card';
+
+export const KEPT_IDEA_MAX = 200;
+
+/** A card the user kept, with the idea they jotted down for it. */
+export const KeptCardSchema = z.object({
+  idea: z.string().trim().max(KEPT_IDEA_MAX),
+  card: CardSchema,
+  keptAt: z.iso.datetime(),
+});
+
+export type KeptCard = z.infer<typeof KeptCardSchema>;
+
+/**
+ * Progress through one deck in the Spark screen. `order` holds card ids in
+ * draw order and `position` points at the card on top of the pile.
+ */
+export const SparkSessionSchema = z.object({
+  deckId: z.string().min(1),
+  position: z.number().int().min(0),
+  order: z.array(z.string().min(1)).min(1),
+  hand: z.array(KeptCardSchema),
+});
+
+export type SparkSession = z.infer<typeof SparkSessionSchema>;
+
+type Random = () => number;
+
+/** Fisher-Yates shuffle that returns a new array. */
+export function shuffle<T>(items: readonly T[], random: Random = Math.random): T[] {
+  const result = [...items];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [result[i], result[j]] = [result[j] as T, result[i] as T];
+  }
+
+  return result;
+}
+
+export function createSparkSession(deck: Deck, random: Random = Math.random): SparkSession {
+  return {
+    deckId: deck.id,
+    position: 0,
+    order: shuffle(
+      deck.cards.map((card) => card.id),
+      random,
+    ),
+    hand: [],
+  };
+}
+
+/** The card on top of the pile, or undefined if the session and deck disagree. */
+export function currentCard(session: SparkSession, deck: Deck): Card | undefined {
+  const id = session.order[session.position];
+
+  return deck.cards.find((card) => card.id === id);
+}
+
+/**
+ * Moves to the next card. When the pile runs out it is reshuffled from the
+ * cards not yet kept (or the whole deck once every card is kept), never
+ * starting with the card that was just on top.
+ */
+function advance(session: SparkSession, deck: Deck, random: Random): SparkSession {
+  const next = session.position + 1;
+
+  if (next < session.order.length) return {...session, position: next};
+
+  const keptIds = new Set(session.hand.map((kept) => kept.card.id));
+  const remaining = deck.cards.map((card) => card.id).filter((id) => !keptIds.has(id));
+  const pool = remaining.length > 0 ? remaining : deck.cards.map((card) => card.id);
+  const order = shuffle(pool, random);
+  const lastId = session.order[session.position];
+
+  if (order.length > 1 && order[0] === lastId) order.push(order.shift() as string);
+
+  return {...session, position: 0, order};
+}
+
+export function discardCard(
+  session: SparkSession,
+  deck: Deck,
+  random: Random = Math.random,
+): SparkSession {
+  return advance(session, deck, random);
+}
+
+export function keepCard(
+  session: SparkSession,
+  deck: Deck,
+  {idea, now = new Date()}: {idea: string; now?: Date},
+  random: Random = Math.random,
+): SparkSession {
+  const card = currentCard(session, deck);
+
+  if (!card) return advance(session, deck, random);
+
+  const kept: KeptCard = {
+    idea: idea.trim().slice(0, KEPT_IDEA_MAX),
+    card,
+    keptAt: now.toISOString(),
+  };
+
+  return advance({...session, hand: [...session.hand, kept]}, deck, random);
+}

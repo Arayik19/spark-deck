@@ -23,6 +23,8 @@ export default function RootLayout() {
   return (
     <Stack screenOptions={{contentStyle: {backgroundColor: colors.paper}}}>
       <Stack.Screen name="(tabs)" options={{headerShown: false}} />
+
+      <Stack.Screen name="spark" options={{headerShown: false}} />
     </Stack>
   );
 }
