@@ -51,6 +51,7 @@ const styles = StyleSheet.create({
   input: {
     ...type.body,
     flex: 1,
+    minWidth: 0,
     minHeight: touchTarget + 8,
     paddingHorizontal: spacing.lg,
     color: colors.ink,
