@@ -1,5 +1,4 @@
-import {PlaceholderScreen} from '@/components/placeholder-screen';
+import {ProfileRoute} from '@/routes/profile';
 
-export default function ProfileScreen() {
-  return <PlaceholderScreen title="Profile" body="Settings and stats are coming later." />;
-}
+// Expo Router needs a default export; the screen lives in src/routes.
+export default ProfileRoute;
