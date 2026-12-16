@@ -1,5 +1,4 @@
-import {PlaceholderScreen} from '@/components/placeholder-screen';
+import {DecksRoute} from '@/routes/decks';
 
-export default function DecksScreen() {
-  return <PlaceholderScreen title="Decks" body="Your saved decks will live here." />;
-}
+// Expo Router needs a default export; the screen lives in src/routes.
+export default DecksRoute;

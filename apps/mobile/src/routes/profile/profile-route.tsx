@@ -1,0 +1,5 @@
+import {PlaceholderScreen} from '@/components/placeholder-screen';
+
+export function ProfileRoute() {
+  return <PlaceholderScreen title="Profile" body="Settings and stats are coming later." />;
+}

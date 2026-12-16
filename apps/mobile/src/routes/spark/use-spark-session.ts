@@ -9,7 +9,7 @@ import {
   restoreSparkSession,
   starterDeck,
 } from '@spark-deck/shared';
-import {storage} from '@/lib/storage';
+import {storage} from '@/utils/storage';
 
 // Bump the version if the saved shape changes in a way restore can't handle.
 const storageKey = (deckId: string) => `spark-session:v1:${deckId}`;
