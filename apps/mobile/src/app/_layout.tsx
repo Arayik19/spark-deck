@@ -29,6 +29,11 @@ export default function RootLayout() {
         <Stack.Screen name="spark" options={{headerShown: false}} />
 
         <Stack.Screen name="hand" options={{headerShown: false}} />
+
+        <Stack.Screen
+          name="decide"
+          options={{headerShown: false, contentStyle: {backgroundColor: colors.ink}}}
+        />
       </Stack>
     </GestureHandlerRootView>
   );
