@@ -6,6 +6,7 @@ import {
   currentCard,
   discardCard,
   keepCard,
+  removeKeptCard,
   restoreSparkSession,
   shuffle,
   SparkSessionSchema,
@@ -118,5 +119,28 @@ describe('restoreSparkSession', () => {
   it('resets a position past the end of the pile', () => {
     const restored = restoreSparkSession({...saved, position: 99}, deck);
     expect(restored?.position).toBe(0);
+  });
+});
+
+describe('removeKeptCard', () => {
+  const withTwo = () => {
+    let session = createSparkSession(deck, keepOrder);
+    session = keepCard(session, deck, {idea: 'one', now}, keepOrder);
+    return keepCard(session, deck, {idea: 'two', now}, keepOrder);
+  };
+
+  it('removes only that card and leaves the pile alone', () => {
+    const session = withTwo();
+    const next = removeKeptCard(session, 0);
+
+    expect(next.hand.map((kept) => kept.idea)).toEqual(['two']);
+    expect(next.order).toEqual(session.order);
+    expect(next.position).toBe(session.position);
+  });
+
+  it('ignores an index outside the hand', () => {
+    const session = withTwo();
+    expect(removeKeptCard(session, 2)).toBe(session);
+    expect(removeKeptCard(session, -1)).toBe(session);
   });
 });

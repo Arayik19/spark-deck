@@ -109,6 +109,13 @@ export function keepCard(
   return advance({...session, hand: [...session.hand, kept]}, deck, random);
 }
 
+/** Takes the kept card at `index` out of the hand. The pile is not touched. */
+export function removeKeptCard(session: SparkSession, index: number): SparkSession {
+  if (index < 0 || index >= session.hand.length) return session;
+
+  return {...session, hand: session.hand.filter((_, i) => i !== index)};
+}
+
 /**
  * Rebuilds a session saved on the device. Returns null when the saved data is
  * missing, invalid or no longer matches the deck (say, cards were removed in

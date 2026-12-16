@@ -29,9 +29,15 @@ export function SparkRoute() {
 
           <Text style={styles.title}>Spark</Text>
 
-          <View style={styles.kept} accessibilityLabel={`${hand.length} kept`}>
+          <Pressable
+            hitSlop={8}
+            style={({pressed}) => [styles.kept, pressed && styles.keptPressed]}
+            accessibilityRole="button"
+            accessibilityLabel={`${hand.length} kept. Open your hand`}
+            onPress={() => router.push('/hand')}
+          >
             <Text style={styles.keptText}>Kept {hand.length}</Text>
-          </View>
+          </Pressable>
         </View>
 
         <SparkPile
@@ -67,5 +73,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
   },
+  keptPressed: {opacity: 0.7},
   keptText: {...type.label, color: colors.ink},
 });

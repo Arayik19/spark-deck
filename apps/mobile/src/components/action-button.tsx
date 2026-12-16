@@ -7,6 +7,7 @@ type ActionButtonProps = {
   label: string;
   color?: ColorValue;
   textColor?: ColorValue;
+  isDisabled?: boolean;
   onPress: () => void;
 };
 
@@ -15,12 +16,20 @@ export function ActionButton({
   label,
   color = colors.white,
   textColor = colors.ink,
+  isDisabled = false,
   onPress,
 }: ActionButtonProps) {
   return (
     <Pressable
+      disabled={isDisabled}
       accessibilityRole="button"
-      style={({pressed}) => [styles.button, {backgroundColor: color}, pressed && styles.pressed]}
+      accessibilityState={{disabled: isDisabled}}
+      style={({pressed}) => [
+        styles.button,
+        {backgroundColor: color},
+        pressed && styles.pressed,
+        isDisabled && styles.disabled,
+      ]}
       onPress={onPress}
     >
       <Text style={[styles.label, {color: textColor}]}>{label}</Text>
@@ -41,5 +50,6 @@ const styles = StyleSheet.create({
     boxShadow: shadows.small,
   },
   pressed: {boxShadow: shadows.none, transform: [{translateX: 3}, {translateY: 3}]},
+  disabled: {opacity: 0.4, boxShadow: shadows.none},
   label: {...type.heading},
 });

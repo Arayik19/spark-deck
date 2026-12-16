@@ -4,7 +4,8 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {EntryCard} from '@/features/home';
 import {cardSurface, colors, spacing, type} from '@/theme';
 
-// Home (#5). "Spark an idea" opens the Spark screen (#10); "Make a choice" comes in M3.
+// Home (#5). "Spark an idea" opens the Spark screen (#10); "Make a choice"
+// opens the Hand (#13), where options can be typed in by hand.
 export function HomeRoute() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -25,6 +26,7 @@ export function HomeRoute() {
             title="Make a choice"
             description="Play your options head-to-head until one is left."
             color={colors.orange}
+            onPress={() => router.push('/hand')}
           />
         </View>
 

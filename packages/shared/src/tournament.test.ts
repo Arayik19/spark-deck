@@ -8,6 +8,7 @@ import {
   isFinished,
   optionFromCard,
   pickWinner,
+  restoreOptions,
   restoreTournament,
   tournamentProgress,
   tournamentRunnerUp,
@@ -177,6 +178,14 @@ describe('restoreTournament', () => {
     expect(restoreTournament(null)).toBeNull();
     expect(restoreTournament({id: 't', options: options(1), rounds: []})).toBeNull();
     expect(restoreTournament({...start(2), options: [options(2)[0], options(2)[0]]})).toBeNull();
+  });
+});
+
+describe('restoreOptions', () => {
+  it('accepts a valid list and rejects anything else', () => {
+    expect(restoreOptions(options(2))).toEqual(options(2));
+    expect(restoreOptions([{id: 'x', label: ''}])).toBeNull();
+    expect(restoreOptions('nope')).toBeNull();
   });
 });
 
