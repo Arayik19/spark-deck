@@ -34,6 +34,8 @@ export default function RootLayout() {
           name="decide"
           options={{headerShown: false, contentStyle: {backgroundColor: colors.ink}}}
         />
+
+        <Stack.Screen name="result" options={{headerShown: false}} />
       </Stack>
     </GestureHandlerRootView>
   );

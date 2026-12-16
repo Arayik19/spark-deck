@@ -11,6 +11,7 @@ import {
 } from '@spark-deck/shared';
 import {useStoredValue} from '@/hooks/use-stored-value';
 import {sparkSessionStore} from '@/utils/spark-session-store';
+import {newId} from '@/utils/new-id';
 import {createStoredValue} from '@/utils/stored-value';
 import {tournamentStore} from '@/utils/tournament-store';
 
@@ -22,9 +23,6 @@ const manualOptionsStore = createStoredValue<Option[]>(
   restoreOptions,
   () => [],
 );
-
-const newId = (prefix: string) =>
-  `${prefix}${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
 /**
  * Hand screen state: the cards kept in Spark plus options typed in by hand.
