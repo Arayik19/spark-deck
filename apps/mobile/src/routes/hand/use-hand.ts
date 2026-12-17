@@ -59,14 +59,16 @@ export function useHand() {
     [sparkStore],
   );
 
+  // Only called from a button press, so it needs no stable identity (and
+  // the React Compiler memoizes it anyway).
   /** Deals a fresh bracket from the hand. Returns false with fewer than two options. */
-  const startDecision = useCallback(() => {
+  const startDecision = () => {
     if (options.length < 2) return false;
 
     tournamentStore.set(createTournament(options, {id: newId('decision:')}));
 
     return true;
-  }, [options]);
+  };
 
   return {options, add, remove, startDecision};
 }
