@@ -176,13 +176,21 @@ export function pickWinner(
   return {...tournament, rounds: [...rounds, pairUp(winners as string[], rounds)]};
 }
 
-/** Settles a close call at random: heads for the top card, tails for the bottom. */
-export function flipCoin(tournament: Tournament, random: Random = Math.random): Tournament {
+/**
+ * Settles a close call at random: heads for the top card, tails for the
+ * bottom. Returns the coin's pick too, so the screen can say who it chose.
+ */
+export function flipCoin(
+  tournament: Tournament,
+  random: Random = Math.random,
+): {tournament: Tournament; winner?: Option} {
   const match = currentMatch(tournament);
 
-  if (!match) return tournament;
+  if (!match) return {tournament};
 
-  return pickWinner(tournament, random() < 0.5 ? match.a.id : match.b.id, 'coin');
+  const winner = random() < 0.5 ? match.a : match.b;
+
+  return {tournament: pickWinner(tournament, winner.id, 'coin'), winner};
 }
 
 /**

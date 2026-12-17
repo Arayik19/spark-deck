@@ -142,18 +142,19 @@ describe('playing a bracket', () => {
 
 describe('flipCoin', () => {
   it('picks the top option on heads and marks the match as a coin flip', () => {
-    const t = flipCoin(start(2), () => 0.1);
+    const {tournament: t, winner} = flipCoin(start(2), () => 0.1);
+    expect(winner?.id).toBe('o1');
     expect(tournamentWinner(t)?.id).toBe('o1');
     expect(t.rounds[0]?.matches[0]?.method).toBe('coin');
   });
 
   it('picks the bottom option on tails', () => {
-    expect(tournamentWinner(flipCoin(start(2), () => 0.9))?.id).toBe('o2');
+    expect(tournamentWinner(flipCoin(start(2), () => 0.9).tournament)?.id).toBe('o2');
   });
 
   it('does nothing once the bracket is finished', () => {
     const t = playOut(start(3));
-    expect(flipCoin(t)).toBe(t);
+    expect(flipCoin(t)).toEqual({tournament: t});
   });
 });
 
