@@ -9,10 +9,10 @@ export type OptionCardFill = 'white' | 'blue' | 'orange';
 export type OptionCardSize = 'small' | 'large';
 
 type OptionCardProps = {
-  option: Option;
   tilt?: number;
-  size?: OptionCardSize;
+  option: Option;
   fill?: OptionCardFill;
+  size?: OptionCardSize;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -27,11 +27,11 @@ const fillColors = {
  * pill and the prompt it came from when it started as a kept card.
  */
 export function OptionCard({
-  option,
   style,
+  option,
   tilt = 0,
-  size = 'small',
   fill = 'white',
+  size = 'small',
 }: OptionCardProps) {
   const palette = fillColors[fill];
   const {card} = option;

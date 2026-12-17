@@ -7,7 +7,15 @@ Order props, parameters, and arguments in four groups, always in this order:
 3. Callbacks (any function value, such as `onPress`, `onChange`, `renderItem`, `getLabel`).
 4. `children` always last.
 
-Inside each group, sort the lines from shortest to longest ("christmas tree"). Sort each group on its own, never the whole list as one. When two lines have the same length, sort them alphabetically.
+Inside each group, sort the lines from shortest to longest ("christmas tree"), the same length logic as imports. Sort each group on its own, never the whole list as one. When two lines have the same length, sort them alphabetically.
+
+ESLint enforces this (`spark-deck/prop-order` in `packages/eslint-plugin`) for:
+
+- JSX props. A `{...spread}` splits the props, and each side is checked on its own, because moving a prop across a spread changes which value wins.
+- Destructured object parameters, such as `function Card({id, title, onPress})`.
+- Members of types and interfaces whose name ends in `Props` or `Options`.
+
+It counts a prop as a callback when its name starts with `on`, `render` or `get` followed by a capital letter, or when its value is an inline function. So `style={({pressed}) => ...}` on a `Pressable` is a callback and goes after the regular values. `pnpm lint --fix` reorders, except where comments sit between the items. Object literals passed as options are not checked yet; keep sorting those by hand.
 
 ### Where this applies
 

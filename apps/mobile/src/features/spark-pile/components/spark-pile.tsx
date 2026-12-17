@@ -16,8 +16,8 @@ type SparkPileProps = {
   total: number;
   /** Zero-based position of `card` in the pile. */
   position: number;
-  onKeep: (idea: string) => void;
   onDiscard: () => void;
+  onKeep: (idea: string) => void;
 };
 
 /**
@@ -81,13 +81,13 @@ export function SparkPile({card, total, position, onKeep, onDiscard}: SparkPileP
       <View style={styles.controls}>
         <TextInput
           value={idea}
-          style={styles.input}
           returnKeyType="done"
+          style={styles.input}
           maxLength={KEPT_IDEA_MAX}
           placeholderTextColor={colors.muted}
           placeholder="What does it make you think of?"
-          onChangeText={handleChangeIdea}
           onSubmitEditing={handleKeep}
+          onChangeText={handleChangeIdea}
         />
 
         <View style={styles.buttons}>
