@@ -1,0 +1,83 @@
+import parser from '@typescript-eslint/parser';
+import {RuleTester} from 'eslint';
+import {afterAll, describe, it} from 'vitest';
+import plugin from './index.js';
+
+RuleTester.afterAll = afterAll;
+RuleTester.describe = describe;
+RuleTester.it = it;
+
+const tester = new RuleTester({languageOptions: {parser}});
+
+tester.run('import-groups', plugin.rules['import-groups'], {
+  valid: [
+    [
+      "import type {FC} from 'react';",
+      "import type {User} from '@/types/user';",
+      "import type {CardProps} from './Card.types';",
+      '',
+      "import {useState} from 'react';",
+      "import {View} from 'react-native';",
+      "import {formatDate} from '@/utils/date';",
+      "import {Avatar} from './Avatar';",
+    ].join('\n'),
+    "import {useState} from 'react';\nimport {Avatar} from './Avatar';",
+    "import type {FC} from 'react';",
+    "import {shared} from '@spark-deck/shared';\nimport {local} from '../local';",
+  ],
+  invalid: [
+    {
+      code: "import {Avatar} from './Avatar';\nimport {useState} from 'react';",
+      output: "import {useState} from 'react';\nimport {Avatar} from './Avatar';",
+      errors: [{messageId: 'order'}],
+    },
+    {
+      code: "import {useState} from 'react';\nimport type {FC} from 'react';",
+      output: "import type {FC} from 'react';\n\nimport {useState} from 'react';",
+      errors: [{messageId: 'order'}],
+    },
+    {
+      code: "import type {FC} from 'react';\nimport {useState} from 'react';",
+      output: "import type {FC} from 'react';\n\nimport {useState} from 'react';",
+      errors: [{messageId: 'blankMissing'}],
+    },
+    {
+      code: "import type {FC} from 'react';\n\n\nimport {useState} from 'react';",
+      output: "import type {FC} from 'react';\n\nimport {useState} from 'react';",
+      errors: [{messageId: 'blankDouble'}],
+    },
+    {
+      code: "import {useState} from 'react';\n\nimport {Avatar} from './Avatar';",
+      output: "import {useState} from 'react';\nimport {Avatar} from './Avatar';",
+      errors: [{messageId: 'blankExtra'}],
+    },
+    {
+      code: "import {useState} from 'react';\n// the card\nimport {Avatar} from './Avatar';\nimport {x} from 'x';",
+      output: null,
+      errors: [{messageId: 'order'}],
+    },
+    {
+      code: "import {View, type ViewProps} from 'react-native';",
+      output: null,
+      errors: [{messageId: 'inlineType'}],
+    },
+  ],
+});
+
+tester.run('no-default-export', plugin.rules['no-default-export'], {
+  valid: [
+    'export const Card = () => null;',
+    'const Page = () => null;\nexport {Page};',
+    {code: 'const Page = () => null;\nexport default Page;', options: [{allowIdentifier: true}]},
+  ],
+  invalid: [
+    {code: 'export default function Card() {}', errors: [{messageId: 'noDefault'}]},
+    {code: 'const Card = 1;\nexport default Card;', errors: [{messageId: 'noDefault'}]},
+    {code: 'const Card = 1;\nexport {Card as default};', errors: [{messageId: 'noDefault'}]},
+    {
+      code: 'export default function Layout() {}',
+      options: [{allowIdentifier: true}],
+      errors: [{messageId: 'declareFirst'}],
+    },
+  ],
+});
