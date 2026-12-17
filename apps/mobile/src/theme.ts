@@ -1,6 +1,7 @@
-import {Inter_400Regular, Inter_500Medium, Inter_600SemiBold} from '@expo-google-fonts/inter';
-import {SpaceGrotesk_700Bold} from '@expo-google-fonts/space-grotesk';
 import type {TextStyle, ViewStyle} from 'react-native';
+
+import {SpaceGrotesk_700Bold} from '@expo-google-fonts/space-grotesk';
+import {Inter_500Medium, Inter_400Regular, Inter_600SemiBold} from '@expo-google-fonts/inter';
 
 // Design tokens for the "playing card" look (see the project brief).
 // Values are plain numbers and strings so they drop straight into

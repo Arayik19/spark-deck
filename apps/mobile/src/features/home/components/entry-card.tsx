@@ -1,7 +1,7 @@
 import type {ColorValue} from 'react-native';
 
-import {Pressable, StyleSheet, Text} from 'react-native';
-import {cardSurface, colors, shadows, spacing, type} from '@/theme';
+import {Text, Pressable, StyleSheet} from 'react-native';
+import {type, colors, shadows, spacing, cardSurface} from '@/theme';
 
 type EntryCardProps = {
   label: string;

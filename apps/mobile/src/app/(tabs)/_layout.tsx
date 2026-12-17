@@ -1,8 +1,9 @@
-import {Tabs} from 'expo-router/js-tabs';
-import {SymbolView, type SymbolViewProps} from 'expo-symbols';
 import type {ColorValue} from 'react-native';
+import type {SymbolViewProps} from 'expo-symbols';
 
-import {borders, colors, fonts} from '@/theme';
+import {SymbolView} from 'expo-symbols';
+import {Tabs} from 'expo-router/js-tabs';
+import {fonts, colors, borders} from '@/theme';
 
 type IconName = SymbolViewProps['name'];
 
@@ -19,7 +20,7 @@ function tabIcon(name: IconName) {
   };
 }
 
-export default function TabsLayout() {
+function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
@@ -46,3 +47,5 @@ export default function TabsLayout() {
     </Tabs>
   );
 }
+
+export default TabsLayout;

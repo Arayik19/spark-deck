@@ -1,9 +1,9 @@
-import {KeyboardAvoidingView, Pressable, StyleSheet, Text, View} from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
 import {router} from 'expo-router';
+import {SafeAreaView} from 'react-native-safe-area-context';
+import {Text, View, Pressable, StyleSheet, KeyboardAvoidingView} from 'react-native';
 import {SparkPile} from '@/features/spark-pile';
-import {borders, colors, radii, spacing, touchTarget, type} from '@/theme';
 import {useSparkSession} from './use-spark-session';
+import {type, radii, colors, borders, spacing, touchTarget} from '@/theme';
 
 export function SparkRoute() {
   const {card, hand, position, pileSize, keep, discard} = useSparkSession();

@@ -1,16 +1,16 @@
-import type {ReactNode, Ref} from 'react';
+import type {Ref, ReactNode} from 'react';
 
 import {useImperativeHandle} from 'react';
+import {scheduleOnRN} from 'react-native-worklets';
 import {StyleSheet, useWindowDimensions} from 'react-native';
-import {GestureDetector, usePanGesture} from 'react-native-gesture-handler';
+import {usePanGesture, GestureDetector} from 'react-native-gesture-handler';
 import Animated, {
-  interpolate,
-  useAnimatedStyle,
-  useSharedValue,
   withSpring,
   withTiming,
+  interpolate,
+  useSharedValue,
+  useAnimatedStyle,
 } from 'react-native-reanimated';
-import {scheduleOnRN} from 'react-native-worklets';
 
 export type SwipeDirection = 'left' | 'right';
 
@@ -51,15 +51,17 @@ export function SwipeableCard({ref, onSwipe, children}: SwipeableCardProps) {
 
   const flyOff = (direction: SwipeDirection) => {
     'worklet';
-    if (isLeaving.value) return;
+    if (isLeaving.get()) return;
 
-    isLeaving.value = true;
-    translateX.value = withTiming(
-      direction === 'right' ? offScreen : -offScreen,
-      {duration: FLY_OFF_MS},
-      (finished) => {
-        if (finished) scheduleOnRN(onSwipe, direction);
-      },
+    isLeaving.set(true);
+    translateX.set(
+      withTiming(
+        direction === 'right' ? offScreen : -offScreen,
+        {duration: FLY_OFF_MS},
+        (finished) => {
+          if (finished) scheduleOnRN(onSwipe, direction);
+        },
+      ),
     );
   };
 
@@ -69,15 +71,15 @@ export function SwipeableCard({ref, onSwipe, children}: SwipeableCardProps) {
     activeOffsetX: [-10, 10],
     failOffsetY: [-20, 20],
     onUpdate: (event) => {
-      translateX.value = event.translationX;
-      translateY.value = event.translationY * 0.2;
+      translateX.set(event.translationX);
+      translateY.set(event.translationY * 0.2);
     },
     onDeactivate: (event) => {
       const passed =
         Math.abs(event.translationX) > width * THRESHOLD_RATIO ||
         Math.abs(event.velocityX) > FLICK_VELOCITY;
 
-      translateY.value = withSpring(0);
+      translateY.set(withSpring(0));
 
       if (passed && !event.canceled) {
         // A fast flick wins over where the card happens to be.
@@ -89,16 +91,16 @@ export function SwipeableCard({ref, onSwipe, children}: SwipeableCardProps) {
         return;
       }
 
-      translateX.value = withSpring(0);
+      translateX.set(withSpring(0));
     },
   });
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [
-      {translateX: translateX.value},
-      {translateY: translateY.value},
+      {translateX: translateX.get()},
+      {translateY: translateY.get()},
       {
-        rotate: `${interpolate(translateX.value, [-width, 0, width], [-MAX_ROTATION_DEG, 0, MAX_ROTATION_DEG])}deg`,
+        rotate: `${interpolate(translateX.get(), [-width, 0, width], [-MAX_ROTATION_DEG, 0, MAX_ROTATION_DEG])}deg`,
       },
     ],
   }));
