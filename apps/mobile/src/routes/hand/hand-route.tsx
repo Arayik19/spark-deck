@@ -57,9 +57,9 @@ export function HandRoute() {
           <ActionButton label="Draw more cards" onPress={handleDrawMore} />
 
           <ActionButton
-            label="Choose between these"
             color={colors.orange}
             isDisabled={!canChoose}
+            label="Choose between these"
             onPress={handleChoose}
           />
         </View>

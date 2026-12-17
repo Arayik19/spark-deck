@@ -6,17 +6,17 @@ import {type, radii, colors, borders, shadows, spacing, touchTarget} from '@/the
 type ActionButtonProps = {
   label: string;
   color?: ColorValue;
-  textColor?: ColorValue;
   isDisabled?: boolean;
+  textColor?: ColorValue;
   onPress: () => void;
 };
 
 /** A chunky pill button with the hard shadow that sinks when pressed. */
 export function ActionButton({
   label,
+  isDisabled = false,
   color = colors.white,
   textColor = colors.ink,
-  isDisabled = false,
   onPress,
 }: ActionButtonProps) {
   return (
@@ -24,13 +24,13 @@ export function ActionButton({
       disabled={isDisabled}
       accessibilityRole="button"
       accessibilityState={{disabled: isDisabled}}
+      onPress={onPress}
       style={({pressed}) => [
         styles.button,
         {backgroundColor: color},
         pressed && styles.pressed,
         isDisabled && styles.disabled,
       ]}
-      onPress={onPress}
     >
       <Text style={[styles.label, {color: textColor}]}>{label}</Text>
     </Pressable>
