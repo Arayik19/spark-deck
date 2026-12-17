@@ -32,7 +32,11 @@ export function SparkPile({card, total, position, onKeep, onDiscard}: SparkPileP
   // The swipe callback is captured by a UI-thread worklet when the drag
   // starts, so it reads the idea from a ref rather than a stale closure.
   const ideaRef = useRef(idea);
-  ideaRef.current = idea;
+
+  const handleChangeIdea = (text: string) => {
+    ideaRef.current = text;
+    setIdea(text);
+  };
 
   // Swipes and buttons both end up here once the card has flown off.
   const handleSwipe = (direction: SwipeDirection) => {
@@ -46,7 +50,7 @@ export function SparkPile({card, total, position, onKeep, onDiscard}: SparkPileP
       onDiscard();
     }
 
-    setIdea('');
+    handleChangeIdea('');
   };
 
   const handleKeep = () => cardRef.current?.swipe('right');
@@ -82,7 +86,7 @@ export function SparkPile({card, total, position, onKeep, onDiscard}: SparkPileP
           maxLength={KEPT_IDEA_MAX}
           placeholderTextColor={colors.muted}
           placeholder="What does it make you think of?"
-          onChangeText={setIdea}
+          onChangeText={handleChangeIdea}
           onSubmitEditing={handleKeep}
         />
 

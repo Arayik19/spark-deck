@@ -1,6 +1,5 @@
 import {StyleSheet, Text, View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
-
 import {colors, spacing, type} from '@/theme';
 
 type PlaceholderScreenProps = {title: string; body: string};

@@ -1,5 +1,7 @@
 ## Imports and exports
 
+ESLint enforces this rule (`@spark-deck/eslint-plugin` in `packages/eslint-plugin`, rules `spark-deck/import-groups` and `spark-deck/no-default-export`), so `pnpm lint` and CI fail on a wrong import order or a stray default export. `pnpm lint --fix` reorders imports, except in a block with comments between the imports.
+
 ### 1. Named exports only
 
 Never use `export default`. Always use named exports.
