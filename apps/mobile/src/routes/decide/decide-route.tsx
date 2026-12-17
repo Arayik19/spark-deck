@@ -57,7 +57,7 @@ export function DecideRoute() {
         <View style={styles.arena}>
           <RoundProgress round={progress.round} total={progress.total} played={progress.played} />
 
-          <Text style={styles.prompt}>Tap the one you'd rather do.</Text>
+          <Text style={styles.prompt}>Tap the one you’d rather do.</Text>
 
           <Matchup
             key={`${match.a.id}-${match.b.id}`}
