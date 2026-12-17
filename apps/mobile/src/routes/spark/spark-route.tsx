@@ -31,10 +31,10 @@ export function SparkRoute() {
 
           <Pressable
             hitSlop={8}
-            style={({pressed}) => [styles.kept, pressed && styles.keptPressed]}
             accessibilityRole="button"
             accessibilityLabel={`${hand.length} kept. Open your hand`}
             onPress={() => router.push('/hand')}
+            style={({pressed}) => [styles.kept, pressed && styles.keptPressed]}
           >
             <Text style={styles.keptText}>Kept {hand.length}</Text>
           </Pressable>

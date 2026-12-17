@@ -23,11 +23,11 @@ export function AddOption({onAdd}: AddOptionProps) {
     <View style={styles.row}>
       <TextInput
         value={label}
-        style={styles.input}
         returnKeyType="done"
+        style={styles.input}
         submitBehavior="submit"
-        maxLength={OPTION_LABEL_MAX}
         placeholder="Add an option"
+        maxLength={OPTION_LABEL_MAX}
         placeholderTextColor={colors.muted}
         onChangeText={setLabel}
         onSubmitEditing={handleAdd}
@@ -37,8 +37,8 @@ export function AddOption({onAdd}: AddOptionProps) {
         disabled={!canAdd}
         accessibilityRole="button"
         accessibilityState={{disabled: !canAdd}}
-        style={({pressed}) => [styles.add, pressed && styles.pressed, !canAdd && styles.disabled]}
         onPress={handleAdd}
+        style={({pressed}) => [styles.add, pressed && styles.pressed, !canAdd && styles.disabled]}
       >
         <Text style={styles.addText}>Add</Text>
       </Pressable>

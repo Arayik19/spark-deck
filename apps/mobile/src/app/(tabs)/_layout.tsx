@@ -15,7 +15,7 @@ const icons = {
 } satisfies Record<string, IconName>;
 
 function tabIcon(name: IconName) {
-  return function TabIcon({color, size}: {color: ColorValue; size: number}) {
+  return function TabIcon({size, color}: {color: ColorValue; size: number}) {
     return <SymbolView name={name} tintColor={color} size={Math.min(size, 24)} />;
   };
 }

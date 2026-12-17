@@ -83,8 +83,8 @@ export function DecideRoute() {
           <View style={styles.footer}>
             {finished ? (
               <ActionButton
-                label="See the result"
                 color={colors.orange}
+                label="See the result"
                 onPress={() => router.replace('/result')}
               />
             ) : (
