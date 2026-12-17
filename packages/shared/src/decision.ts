@@ -1,7 +1,7 @@
 import type {Tournament} from './tournament';
 
 import {z} from 'zod';
-import {OptionSchema, RoundSchema, tournamentRunnerUp, tournamentWinner} from './tournament';
+import {RoundSchema, OptionSchema, tournamentWinner, tournamentRunnerUp} from './tournament';
 
 /** How the user felt about the winner: the gut check on the Result screen. */
 export const GUT_CHECKS = ['relieved', 'unsure', 'letDown'] as const;

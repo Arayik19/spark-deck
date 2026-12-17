@@ -1,15 +1,15 @@
 import type {Decision} from './decision';
 import type {Option} from './tournament';
 
-import {describe, expect, it} from 'vitest';
+import {it, expect, describe} from 'vitest';
+import {pickWinner, createTournament} from './tournament';
 import {
+  setGutCheck,
+  recordDecision,
   DECISION_HISTORY_MAX,
   decisionFromTournament,
-  recordDecision,
   restoreDecisionHistory,
-  setGutCheck,
 } from './decision';
-import {createTournament, pickWinner} from './tournament';
 
 const options: Option[] = [
   {id: 'a', label: 'Option A'},

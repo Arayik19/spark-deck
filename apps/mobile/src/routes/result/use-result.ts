@@ -1,18 +1,18 @@
 import type {GutCheck} from '@spark-deck/shared';
 
-import {useCallback, useEffect} from 'react';
+import {useEffect, useCallback} from 'react';
 import {
-  createTournament,
-  decisionFromTournament,
-  recordDecision,
-  restoreDecisionHistory,
   setGutCheck,
-  tournamentRunnerUp,
+  recordDecision,
+  createTournament,
   tournamentWinner,
+  tournamentRunnerUp,
+  decisionFromTournament,
+  restoreDecisionHistory,
 } from '@spark-deck/shared';
-import {useStoredValue} from '@/hooks/use-stored-value';
 import {newId} from '@/utils/new-id';
 import {createStoredValue} from '@/utils/stored-value';
+import {useStoredValue} from '@/hooks/use-stored-value';
 import {tournamentStore} from '@/utils/tournament-store';
 
 /** Every finished decision, newest first, with its gut check. */

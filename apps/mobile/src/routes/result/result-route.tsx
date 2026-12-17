@@ -1,11 +1,11 @@
 import {router} from 'expo-router';
-import {ScrollView, StyleSheet, Text, View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {ActionButton} from '@/components/action-button';
-import {OptionCard} from '@/components/option-card';
-import {GutCheck} from '@/features/gut-check';
-import {borders, colors, radii, spacing, type} from '@/theme';
+import {Text, View, ScrollView, StyleSheet} from 'react-native';
 import {useResult} from './use-result';
+import {GutCheck} from '@/features/gut-check';
+import {OptionCard} from '@/components/option-card';
+import {ActionButton} from '@/components/action-button';
+import {type, radii, colors, borders, spacing} from '@/theme';
 
 export function ResultRoute() {
   const {winner, runnerUp, gutCheck, setGut, replay, rematch} = useResult();

@@ -1,10 +1,10 @@
 import type {GutCheck as GutCheckValue} from '@spark-deck/shared';
 
-import {Pressable, StyleSheet, Text, View} from 'react-native';
 import {GUT_CHECKS} from '@spark-deck/shared';
+import {Text, View, Pressable, StyleSheet} from 'react-native';
 import {ActionButton} from '@/components/action-button';
-import {borders, cardSurface, colors, radii, shadows, spacing, touchTarget, type} from '@/theme';
 import {GUT_CHECK_ADVICE, GUT_CHECK_LABELS} from '../constants';
+import {type, radii, colors, borders, shadows, spacing, cardSurface, touchTarget} from '@/theme';
 
 type GutCheckProps = {
   value?: GutCheckValue;
