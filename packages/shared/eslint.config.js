@@ -15,6 +15,7 @@ export default tseslint.config(
       // rules/imports-and-exports.md
       'spark-deck/import-groups': 'error',
       'spark-deck/no-default-export': 'error',
+      'spark-deck/prop-order': 'error',
     },
   },
   {

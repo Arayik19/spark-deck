@@ -213,10 +213,193 @@ const noDefaultExport = {
   },
 };
 
+// Prop order (rules/prop-and-parameter-ordering.md): key, regular values,
+// callbacks, children; shortest to longest inside each group, and
+// alphabetical when two lines have the same length.
+
+const GROUP_LABELS = ['key', 'values', 'callbacks', 'children'];
+const CALLBACK_NAME = /^(on|render|get)[A-Z]/;
+const FUNCTION_NODES = new Set(['ArrowFunctionExpression', 'FunctionExpression', 'TSFunctionType']);
+
+function propGroup(name, valueType) {
+  if (name === 'key') return 0;
+  if (name === 'children') return 3;
+  if (CALLBACK_NAME.test(name) || FUNCTION_NODES.has(valueType)) return 2;
+
+  return 1;
+}
+
+function compareProps(a, b) {
+  if (a.group !== b.group) return a.group - b.group;
+  if (a.text.length !== b.text.length) return a.text.length - b.text.length;
+
+  return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+}
+
+/** Checks one run of sortable items and reports the first one out of place. */
+function checkRun(context, items, what) {
+  if (items.length < 2) return;
+
+  const index = items.findIndex((item, i) => i > 0 && compareProps(items[i - 1], item) > 0);
+
+  if (index === -1) return;
+
+  const sourceCode = context.sourceCode;
+  const range = [items[0].node.range[0], items[items.length - 1].node.range[1]];
+  const hasComments = sourceCode
+    .getAllComments()
+    .some((c) => c.range[0] > range[0] && c.range[1] < range[1]);
+  const sorted = [...items].sort((a, b) => compareProps(a, b));
+  const item = items[index];
+  const previous = items[index - 1];
+
+  context.report({
+    node: item.node,
+    messageId: item.group < previous.group ? 'group' : 'length',
+    data: {
+      what,
+      current: item.name,
+      previous: previous.name,
+      group: GROUP_LABELS[item.group],
+      previousGroup: GROUP_LABELS[previous.group],
+    },
+    fix: hasComments
+      ? undefined
+      : (fixer) =>
+          items.map((it, i) =>
+            fixer.replaceTextRange(
+              [it.node.range[0], it.node.range[0] + it.text.length],
+              sorted[i].text,
+            ),
+          ),
+  });
+}
+
+/** Splits at items that must not move (spreads, rest elements). */
+function runs(nodes, toItem) {
+  const result = [[]];
+
+  for (const node of nodes) {
+    const item = toItem(node);
+
+    if (item) result[result.length - 1].push(item);
+    else result.push([]);
+  }
+
+  return result;
+}
+
+function keyName(key) {
+  if (!key) return undefined;
+  if (key.type === 'Identifier') return key.name;
+  if (key.type === 'Literal') return String(key.value);
+
+  return undefined;
+}
+
+/** @type {import('eslint').Rule.RuleModule} */
+const propOrder = {
+  meta: {
+    type: 'layout',
+    docs: {
+      description:
+        'Order props as key, values, callbacks, children, shortest to longest in each group',
+    },
+    fixable: 'code',
+    schema: [],
+    messages: {
+      group:
+        '{{what}} `{{current}}` ({{group}}) must come before `{{previous}}` ({{previousGroup}}).',
+      length:
+        '{{what}} `{{current}}` must come before `{{previous}}`: shortest to longest inside each group.',
+    },
+  },
+  create(context) {
+    const sourceCode = context.sourceCode;
+    const textOf = (node) => sourceCode.getText(node);
+
+    function checkPattern(pattern) {
+      for (const run of runs(pattern.properties, (prop) => {
+        if (prop.type !== 'Property' || prop.computed) return undefined;
+
+        const name = keyName(prop.key);
+
+        if (name === undefined) return undefined;
+
+        const value = prop.value.type === 'AssignmentPattern' ? prop.value.right : null;
+
+        return {node: prop, name, text: textOf(prop), group: propGroup(name, value?.type)};
+      })) {
+        checkRun(context, run, 'Parameter');
+      }
+    }
+
+    function checkFunction(node) {
+      for (const param of node.params) {
+        const pattern = param.type === 'AssignmentPattern' ? param.left : param;
+
+        if (pattern.type === 'ObjectPattern') checkPattern(pattern);
+      }
+    }
+
+    function checkMembers(members) {
+      for (const run of runs(members, (member) => {
+        if (member.type !== 'TSPropertySignature' || member.computed) return undefined;
+
+        const name = keyName(member.key);
+
+        if (name === undefined) return undefined;
+
+        const type = member.typeAnnotation?.typeAnnotation.type;
+
+        // Members keep their own separator, so compare and move them without it.
+        const text = textOf(member).replace(/[;,]$/, '');
+
+        return {node: member, name, text, group: propGroup(name, type)};
+      })) {
+        checkRun(context, run, 'Member');
+      }
+    }
+
+    const isPropsName = (id) => id && /(Props|Options)$/.test(id.name);
+
+    return {
+      JSXOpeningElement(node) {
+        for (const run of runs(node.attributes, (attr) => {
+          if (attr.type !== 'JSXAttribute') return undefined;
+
+          const name =
+            attr.name.type === 'JSXNamespacedName'
+              ? `${attr.name.namespace.name}:${attr.name.name.name}`
+              : attr.name.name;
+          const value =
+            attr.value?.type === 'JSXExpressionContainer' ? attr.value.expression : null;
+
+          return {node: attr, name, text: textOf(attr), group: propGroup(name, value?.type)};
+        })) {
+          checkRun(context, run, 'Prop');
+        }
+      },
+      FunctionDeclaration: checkFunction,
+      FunctionExpression: checkFunction,
+      ArrowFunctionExpression: checkFunction,
+      TSTypeAliasDeclaration(node) {
+        if (isPropsName(node.id) && node.typeAnnotation.type === 'TSTypeLiteral') {
+          checkMembers(node.typeAnnotation.members);
+        }
+      },
+      TSInterfaceDeclaration(node) {
+        if (isPropsName(node.id)) checkMembers(node.body.body);
+      },
+    };
+  },
+};
+
 module.exports = {
   meta: {name: '@spark-deck/eslint-plugin'},
   rules: {
     'import-groups': importGroups,
     'no-default-export': noDefaultExport,
+    'prop-order': propOrder,
   },
 };
