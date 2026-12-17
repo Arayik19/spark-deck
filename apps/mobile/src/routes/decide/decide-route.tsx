@@ -1,12 +1,12 @@
-import * as Haptics from 'expo-haptics';
-import {router} from 'expo-router';
 import {useState} from 'react';
-import {Pressable, StyleSheet, Text, View} from 'react-native';
+import {router} from 'expo-router';
+import * as Haptics from 'expo-haptics';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {ActionButton} from '@/components/action-button';
-import {Matchup, RoundProgress} from '@/features/decide-arena';
-import {colors, spacing, touchTarget, type} from '@/theme';
+import {Text, View, Pressable, StyleSheet} from 'react-native';
 import {useDecide} from './use-decide';
+import {ActionButton} from '@/components/action-button';
+import {type, colors, spacing, touchTarget} from '@/theme';
+import {Matchup, RoundProgress} from '@/features/decide-arena';
 
 function tap() {
   if (process.env.EXPO_OS !== 'web') void Haptics.selectionAsync();
