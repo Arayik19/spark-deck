@@ -2,6 +2,7 @@ import type {DeckRequest, DeckStreamEvent} from '@spark-deck/shared';
 
 import {fetch} from 'expo/fetch';
 import {createLineSplitter, parseDeckStreamLine} from '@spark-deck/shared';
+import {deviceId} from './device-id';
 
 /**
  * Where the generation endpoint lives. Set `EXPO_PUBLIC_DECK_API_URL` in
@@ -24,7 +25,7 @@ export async function streamDeck(
     signal,
     method: 'POST',
     body: JSON.stringify(request),
-    headers: {'Content-Type': 'application/json'},
+    headers: {'Content-Type': 'application/json', 'x-device-id': deviceId()},
   });
 
   if (!response.ok || !response.body) {
