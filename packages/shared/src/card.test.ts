@@ -1,5 +1,5 @@
-import {describe, expect, it} from 'vitest';
-import {CARD_PROMPT_MAX, CardSchema} from './card';
+import {it, expect, describe} from 'vitest';
+import {CardSchema, CARD_PROMPT_MAX} from './card';
 
 const valid = {
   id: 'c1',

@@ -18,14 +18,51 @@ tester.run('import-groups', plugin.rules['import-groups'], {
       '',
       "import {useState} from 'react';",
       "import {View} from 'react-native';",
-      "import {formatDate} from '@/utils/date';",
       "import {Avatar} from './Avatar';",
+      "import {formatDate} from '@/utils/date';",
     ].join('\n'),
     "import {useState} from 'react';\nimport {Avatar} from './Avatar';",
     "import type {FC} from 'react';",
     "import {shared} from '@spark-deck/shared';\nimport {local} from '../local';",
+    // Equal lengths keep the order they were written in.
+    "import {View, Text} from 'react-native';",
+    "import {b} from './bb';\nimport {a} from './aa';",
+    "import {useState, useMemo as memo} from 'react';",
   ],
   invalid: [
+    {
+      code: "import {SafeAreaView} from 'react-native-safe-area-context';\nimport {router} from 'expo-router';",
+      output:
+        "import {router} from 'expo-router';\nimport {SafeAreaView} from 'react-native-safe-area-context';",
+      errors: [{messageId: 'tree'}],
+    },
+
+    {
+      code: [
+        'import {',
+        '  createTournament,',
+        '  decisionFromTournament,',
+        '  recordDecision,',
+        '  restoreDecisionHistory,',
+        '  setGutCheck,',
+        '  tournamentRunnerUp,',
+        '  tournamentWinner,',
+        "} from '@spark-deck/shared';",
+      ].join('\n'),
+      output: [
+        'import {',
+        '  setGutCheck,',
+        '  recordDecision,',
+        '  createTournament,',
+        '  tournamentWinner,',
+        '  tournamentRunnerUp,',
+        '  decisionFromTournament,',
+        '  restoreDecisionHistory,',
+        "} from '@spark-deck/shared';",
+      ].join('\n'),
+      errors: [{messageId: 'treeNames'}],
+    },
+
     {
       code: "import {Avatar} from './Avatar';\nimport {useState} from 'react';",
       output: "import {useState} from 'react';\nimport {Avatar} from './Avatar';",

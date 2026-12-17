@@ -22,6 +22,19 @@ function groupOf(node) {
   return internal ? 3 : 2;
 }
 
+/** Shortest first: the "christmas tree" order. Equal lengths keep their order. */
+function compareTree(textA, textB) {
+  return textA.length - textB.length;
+}
+
+function compareImports(sourceCode, a, b) {
+  const byGroup = groupOf(a) - groupOf(b);
+
+  if (byGroup !== 0) return byGroup;
+
+  return compareTree(sourceCode.getText(a), sourceCode.getText(b));
+}
+
 function blankLinesBetween(sourceCode, previous, next) {
   const lines = sourceCode.lines.slice(previous.loc.end.line, next.loc.start.line - 1);
 
@@ -32,12 +45,18 @@ function blankLinesBetween(sourceCode, previous, next) {
 const importGroups = {
   meta: {
     type: 'layout',
-    docs: {description: 'Sort imports into the four groups from rules/imports-and-exports.md'},
+    docs: {
+      description:
+        'Sort imports into the four groups from rules/imports-and-exports.md, shortest to longest inside each group and inside the braces',
+    },
     fixable: 'code',
     schema: [],
     messages: {
       inlineType: 'Import types with a separate `import type` statement, not inline `type`.',
       order: '{{current}} must come before {{previous}}.',
+      tree: "Sort imports in a group from shortest to longest: '{{current}}' must come before '{{previous}}'.",
+      treeNames:
+        'Sort named imports from shortest to longest: `{{current}}` must come before `{{previous}}`.',
       blankMissing: 'Put one blank line between the type imports and the other imports.',
       blankExtra: 'No blank lines inside an import block.',
       blankDouble: 'Use exactly one blank line between the type imports and the other imports.',
@@ -62,6 +81,31 @@ const importGroups = {
           }
         }
 
+        for (const node of imports) {
+          const named = node.specifiers
+            .filter((s) => s.type === 'ImportSpecifier')
+            .map((s, index) => ({
+              index,
+              node: s,
+              text: sourceCode.getText(s),
+            }));
+          const sorted = [...named].sort(
+            (a, b) => compareTree(a.text, b.text) || a.index - b.index,
+          );
+          const i = named.findIndex(
+            (item, n) => n > 0 && compareTree(named[n - 1].text, item.text) > 0,
+          );
+
+          if (i === -1) continue;
+
+          context.report({
+            node: named[i].node,
+            messageId: 'treeNames',
+            data: {current: named[i].text, previous: named[i - 1].text},
+            fix: (fixer) => named.map((item, n) => fixer.replaceText(item.node, sorted[n].text)),
+          });
+        }
+
         const problems = [];
 
         for (let i = 1; i < imports.length; i++) {
@@ -76,6 +120,12 @@ const importGroups = {
               node,
               messageId: 'order',
               data: {current: GROUP_NAMES[group], previous: GROUP_NAMES[before]},
+            });
+          } else if (group === before && compareImports(sourceCode, previous, node) > 0) {
+            problems.push({
+              node,
+              messageId: 'tree',
+              data: {current: node.source.value, previous: previous.source.value},
             });
           } else if (TYPE_GROUPS.has(before) && !TYPE_GROUPS.has(group)) {
             if (blanks === 0) problems.push({node, messageId: 'blankMissing'});
@@ -106,7 +156,7 @@ const importGroups = {
             : (fixer) => {
                 const sorted = imports
                   .map((node, index) => ({node, index, group: groupOf(node)}))
-                  .sort((a, b) => a.group - b.group || a.index - b.index);
+                  .sort((a, b) => compareImports(sourceCode, a.node, b.node) || a.index - b.index);
                 const types = sorted.filter((item) => TYPE_GROUPS.has(item.group));
                 const values = sorted.filter((item) => !TYPE_GROUPS.has(item.group));
                 const text = (items) =>

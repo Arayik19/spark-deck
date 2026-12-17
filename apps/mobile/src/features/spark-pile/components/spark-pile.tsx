@@ -1,14 +1,14 @@
 import type {Card} from '@spark-deck/shared';
-import type {SwipeableCardHandle, SwipeDirection} from '@/components/swipeable-card';
+import type {SwipeDirection, SwipeableCardHandle} from '@/components/swipeable-card';
 
-import * as Haptics from 'expo-haptics';
 import {useRef, useState} from 'react';
-import {StyleSheet, TextInput, View} from 'react-native';
+import * as Haptics from 'expo-haptics';
 import {KEPT_IDEA_MAX} from '@spark-deck/shared';
-import {ActionButton} from '@/components/action-button';
+import {View, TextInput, StyleSheet} from 'react-native';
 import {PromptCard} from '@/components/prompt-card';
+import {ActionButton} from '@/components/action-button';
 import {SwipeableCard} from '@/components/swipeable-card';
-import {borders, cardSurface, colors, radii, spacing, touchTarget, type} from '@/theme';
+import {type, radii, colors, borders, spacing, cardSurface, touchTarget} from '@/theme';
 
 type SparkPileProps = {
   /** The top card, or undefined once the pile is empty. */

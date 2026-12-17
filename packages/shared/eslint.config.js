@@ -1,6 +1,6 @@
 import js from '@eslint/js';
-import sparkDeck from '@spark-deck/eslint-plugin';
 import tseslint from 'typescript-eslint';
+import sparkDeck from '@spark-deck/eslint-plugin';
 
 export default tseslint.config(
   js.configs.recommended,

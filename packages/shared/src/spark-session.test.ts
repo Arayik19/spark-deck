@@ -1,14 +1,14 @@
 import type {Deck} from './deck';
 
-import {describe, expect, it} from 'vitest';
+import {it, expect, describe} from 'vitest';
 import {
-  createSparkSession,
+  shuffle,
+  keepCard,
   currentCard,
   discardCard,
-  keepCard,
-  restoreSparkSession,
-  shuffle,
+  createSparkSession,
   SparkSessionSchema,
+  restoreSparkSession,
 } from './spark-session';
 
 const deck: Deck = {

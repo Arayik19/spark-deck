@@ -1,7 +1,7 @@
-import {useFonts} from 'expo-font';
-import {Stack} from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
 import {useEffect} from 'react';
+import {Stack} from 'expo-router';
+import {useFonts} from 'expo-font';
+import * as SplashScreen from 'expo-splash-screen';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {colors, fontAssets} from '@/theme';
 
