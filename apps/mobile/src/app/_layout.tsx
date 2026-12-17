@@ -26,6 +26,8 @@ function RootLayout() {
         <Stack.Screen name="(tabs)" options={{headerShown: false}} />
 
         <Stack.Screen name="spark" options={{headerShown: false}} />
+
+        <Stack.Screen name="hand" options={{headerShown: false}} />
       </Stack>
     </GestureHandlerRootView>
   );

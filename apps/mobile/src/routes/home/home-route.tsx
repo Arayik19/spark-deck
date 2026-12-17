@@ -4,7 +4,8 @@ import {Text, View, ScrollView, StyleSheet} from 'react-native';
 import {EntryCard} from '@/features/home';
 import {type, colors, spacing, cardSurface} from '@/theme';
 
-// Home (#5). "Spark an idea" opens the Spark screen (#10); "Make a choice" comes in M3.
+// Home (#5). "Spark an idea" opens the Spark screen (#10); "Make a choice"
+// opens the Hand (#13), where options can be typed in by hand.
 export function HomeRoute() {
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
@@ -25,6 +26,7 @@ export function HomeRoute() {
             color={colors.orange}
             title="Make a choice"
             description="Play your options head-to-head until one is left."
+            onPress={() => router.push('/hand')}
           />
         </View>
 

@@ -205,6 +205,11 @@ export function restoreTournament(saved: unknown): Tournament | null {
   return parsed.success ? parsed.data : null;
 }
 
+/** Rebuilds a saved list of options, or returns null if it is not valid. */
+export function restoreOptions(saved: unknown): Option[] | null {
+  return z.array(OptionSchema).safeParse(saved).data ?? null;
+}
+
 /** Turns a card into an option. The idea the user jotted down wins over the prompt. */
 export function optionFromCard({id, card, idea}: {id: string; card: Card; idea?: string}): Option {
   const label = idea?.trim() || card.prompt;
