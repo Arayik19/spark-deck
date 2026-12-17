@@ -17,23 +17,23 @@ export function Matchup({a, b, onPick}: MatchupProps) {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Pick ${a.label}`}
-        style={({pressed}) => [styles.slot, pressed && styles.pressed]}
         onPress={() => onPick(a.id)}
+        style={({pressed}) => [styles.slot, pressed && styles.pressed]}
       >
         <OptionCard option={a} tilt={-1.5} size="large" style={styles.card} />
       </Pressable>
 
-      <View style={styles.badge} pointerEvents="none">
+      <View pointerEvents="none" style={styles.badge}>
         <Text style={styles.badgeText}>VS</Text>
       </View>
 
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Pick ${b.label}`}
-        style={({pressed}) => [styles.slot, pressed && styles.pressed]}
         onPress={() => onPick(b.id)}
+        style={({pressed}) => [styles.slot, pressed && styles.pressed]}
       >
-        <OptionCard option={b} tilt={1.5} fill="orange" size="large" style={styles.card} />
+        <OptionCard option={b} tilt={1.5} size="large" fill="orange" style={styles.card} />
       </Pressable>
     </View>
   );
