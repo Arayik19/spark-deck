@@ -1,7 +1,7 @@
 import type {Deck} from '@spark-deck/shared';
 
 import {useCallback} from 'react';
-import {currentCard, discardCard, keepCard, starterDeck} from '@spark-deck/shared';
+import {keepCard, currentCard, discardCard, starterDeck} from '@spark-deck/shared';
 import {useStoredValue} from '@/hooks/use-stored-value';
 import {sparkSessionStore} from '@/utils/spark-session-store';
 

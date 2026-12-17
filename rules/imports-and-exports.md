@@ -1,5 +1,7 @@
 ## Imports and exports
 
+ESLint enforces this rule (`@spark-deck/eslint-plugin` in `packages/eslint-plugin`, rules `spark-deck/import-groups` and `spark-deck/no-default-export`), so `pnpm lint` and CI fail on a wrong import order or a stray default export. `pnpm lint --fix` reorders imports, except in a block with comments between the imports.
+
 ### 1. Named exports only
 
 Never use `export default`. Always use named exports.
@@ -34,6 +36,20 @@ Sort imports into four groups, in this order:
 - Use `import type` for imports that are only types.
 - Do not put spaces inside the curly braces of imports and exports: `import {useState} from 'react';`, `export {Card};`. Keep the space after each comma: `import {View, Text} from 'react-native';`.
 - Put exactly one blank line between groups 2 and 3, which separates the type block from the non-type block. Do not add blank lines inside a block.
+- Inside each group, sort the import lines "christmas tree" style: shortest at the top, longest at the bottom. A multi-line import counts as its whole length, so it goes last.
+- Sort the names inside the curly braces the same way: shortest first, longest last.
+- Two lines or names of the same length can stay in either order.
+
+```tsx
+import {
+  setGutCheck,
+  recordDecision,
+  tournamentWinner,
+  tournamentRunnerUp,
+  restoreDecisionHistory,
+  decisionFromTournament,
+} from '@spark-deck/shared';
+```
 
 ### Correct
 
@@ -44,8 +60,8 @@ import type {CardProps} from './Card.types';
 
 import {useState} from 'react';
 import {View, Text} from 'react-native';
-import {formatDate} from '@/utils/date';
 import {Avatar} from './Avatar';
+import {formatDate} from '@/utils/date';
 
 export const UserCard: FC<CardProps> = ({ user }) => {
   // ...
@@ -62,6 +78,7 @@ import { useState, type FC } from 'react';
 import { formatDate } from '@/utils/date';
 import type { CardProps } from './Card.types';
 import { View, Text } from 'react-native';
+import { formatDate, parseDate, isToday } from '@/utils/date';   // names not shortest to longest
 
 const UserCard: FC<CardProps> = ({ user }) => {
   // ...

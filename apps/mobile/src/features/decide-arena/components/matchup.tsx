@@ -1,8 +1,8 @@
 import type {Option} from '@spark-deck/shared';
 
-import {Pressable, StyleSheet, Text, View} from 'react-native';
+import {Text, View, Pressable, StyleSheet} from 'react-native';
 import {OptionCard} from '@/components/option-card';
-import {borders, colors, radii, shadows, type} from '@/theme';
+import {type, radii, colors, borders, shadows} from '@/theme';
 
 type MatchupProps = {
   a: Option;

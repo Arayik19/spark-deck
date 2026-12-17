@@ -1,10 +1,10 @@
 import {router} from 'expo-router';
-import {KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {ActionButton} from '@/components/action-button';
-import {AddOption, HandGrid} from '@/features/hand-grid';
-import {borders, colors, radii, spacing, touchTarget, type} from '@/theme';
+import {Text, View, Pressable, ScrollView, StyleSheet, KeyboardAvoidingView} from 'react-native';
 import {useHand} from './use-hand';
+import {ActionButton} from '@/components/action-button';
+import {HandGrid, AddOption} from '@/features/hand-grid';
+import {type, radii, colors, borders, spacing, touchTarget} from '@/theme';
 
 export function HandRoute() {
   const {options, add, remove, startDecision} = useHand();

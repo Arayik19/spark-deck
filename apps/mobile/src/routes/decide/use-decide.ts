@@ -1,9 +1,9 @@
 import {useCallback} from 'react';
 import {
-  currentMatch,
   flipCoin,
   isFinished,
   pickWinner,
+  currentMatch,
   tournamentProgress,
 } from '@spark-deck/shared';
 import {useStoredValue} from '@/hooks/use-stored-value';

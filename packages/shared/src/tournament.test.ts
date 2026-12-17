@@ -1,18 +1,18 @@
 import type {Option, Tournament} from './tournament';
 
-import {describe, expect, it} from 'vitest';
+import {it, expect, describe} from 'vitest';
 import {
-  createTournament,
-  currentMatch,
   flipCoin,
   isFinished,
-  optionFromCard,
   pickWinner,
+  currentMatch,
+  optionFromCard,
   restoreOptions,
+  createTournament,
+  tournamentWinner,
   restoreTournament,
   tournamentProgress,
   tournamentRunnerUp,
-  tournamentWinner,
 } from './tournament';
 
 const options = (count: number): Option[] =>

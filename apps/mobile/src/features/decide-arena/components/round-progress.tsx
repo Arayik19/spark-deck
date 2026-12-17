@@ -1,5 +1,5 @@
-import {StyleSheet, Text, View} from 'react-native';
-import {colors, radii, spacing, type} from '@/theme';
+import {Text, View, StyleSheet} from 'react-native';
+import {type, radii, colors, spacing} from '@/theme';
 
 type RoundProgressProps = {
   round: number;
