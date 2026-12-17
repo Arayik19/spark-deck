@@ -1,16 +1,17 @@
-import type {Deck} from '@spark-deck/shared';
-
 import {useCallback} from 'react';
-import {keepCard, currentCard, discardCard, starterDeck} from '@spark-deck/shared';
+import {keepCard, currentCard, discardCard} from '@spark-deck/shared';
+import {useActiveDeck} from '@/hooks/use-active-deck';
 import {useStoredValue} from '@/hooks/use-stored-value';
 import {sparkSessionStore} from '@/utils/spark-session-store';
 
 /**
  * Spark screen state: the shuffled pile for a deck and the hand of kept
  * cards. Saved on the device after every change, so killing and reopening
- * the app picks up where the user left off.
+ * the app picks up where the user left off. Plays the active deck: the
+ * starter deck, or an AI deck the user picked.
  */
-export function useSparkSession(deck: Deck = starterDeck) {
+export function useSparkSession() {
+  const deck = useActiveDeck();
   const store = sparkSessionStore(deck);
   const session = useStoredValue(store);
 
