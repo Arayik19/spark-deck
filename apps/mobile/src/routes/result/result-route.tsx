@@ -25,7 +25,7 @@ export function ResultRoute() {
 
   if (!winner || !runnerUp) {
     return (
-      <SafeAreaView style={[styles.safe, styles.empty]} edges={['top', 'bottom']}>
+      <SafeAreaView edges={['top', 'bottom']} style={[styles.safe, styles.empty]}>
         <Text style={styles.emptyText}>No result yet.</Text>
 
         <View style={styles.row}>
@@ -44,7 +44,7 @@ export function ResultRoute() {
 
         <Text style={styles.title}>Your pick</Text>
 
-        <OptionCard option={winner} tilt={-2} fill="blue" size="large" style={styles.card} />
+        <OptionCard tilt={-2} fill="blue" size="large" option={winner} style={styles.card} />
 
         <Text style={styles.runnerUp}>Runner-up: {runnerUp.label}</Text>
 

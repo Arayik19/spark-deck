@@ -7,10 +7,10 @@ import {GUT_CHECK_ADVICE, GUT_CHECK_LABELS} from '../constants';
 import {type, radii, colors, borders, shadows, spacing, cardSurface, touchTarget} from '@/theme';
 
 type GutCheckProps = {
-  value?: GutCheckValue;
   runnerUpLabel: string;
-  onChange: (value: GutCheckValue) => void;
+  value?: GutCheckValue;
   onRematch: () => void;
+  onChange: (value: GutCheckValue) => void;
 };
 
 /**
@@ -31,12 +31,12 @@ export function GutCheck({value, runnerUpLabel, onChange, onRematch}: GutCheckPr
               key={option}
               accessibilityRole="radio"
               accessibilityState={{selected}}
+              onPress={() => onChange(option)}
               style={({pressed}) => [
                 styles.chip,
                 selected && styles.chipSelected,
                 pressed && styles.pressed,
               ]}
-              onPress={() => onChange(option)}
             >
               <Text style={styles.chipText}>{GUT_CHECK_LABELS[option]}</Text>
             </Pressable>
