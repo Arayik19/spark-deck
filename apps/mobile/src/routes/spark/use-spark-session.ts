@@ -1,13 +1,13 @@
 import type {Deck, SparkSession} from '@spark-deck/shared';
 
-import {useCallback, useEffect, useState} from 'react';
+import {useState, useEffect, useCallback} from 'react';
 import {
-  createSparkSession,
+  keepCard,
   currentCard,
   discardCard,
-  keepCard,
-  restoreSparkSession,
   starterDeck,
+  createSparkSession,
+  restoreSparkSession,
 } from '@spark-deck/shared';
 import {storage} from '@/utils/storage';
 

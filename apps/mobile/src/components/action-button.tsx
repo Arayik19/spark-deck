@@ -1,7 +1,7 @@
 import type {ColorValue} from 'react-native';
 
-import {Pressable, StyleSheet, Text} from 'react-native';
-import {borders, colors, radii, shadows, spacing, touchTarget, type} from '@/theme';
+import {Text, Pressable, StyleSheet} from 'react-native';
+import {type, radii, colors, borders, shadows, spacing, touchTarget} from '@/theme';
 
 type ActionButtonProps = {
   label: string;
@@ -20,8 +20,8 @@ export function ActionButton({
   return (
     <Pressable
       accessibilityRole="button"
-      style={({pressed}) => [styles.button, {backgroundColor: color}, pressed && styles.pressed]}
       onPress={onPress}
+      style={({pressed}) => [styles.button, {backgroundColor: color}, pressed && styles.pressed]}
     >
       <Text style={[styles.label, {color: textColor}]}>{label}</Text>
     </Pressable>

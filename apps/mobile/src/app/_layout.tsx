@@ -1,16 +1,15 @@
-import {useFonts} from 'expo-font';
-import {Stack} from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
 import {useEffect} from 'react';
+import {Stack} from 'expo-router';
+import {useFonts} from 'expo-font';
+import * as SplashScreen from 'expo-splash-screen';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
-
 import {colors, fontAssets} from '@/theme';
 
 // Keep the native splash up until the fonts are ready, so text never
 // flashes in the system font first.
 void SplashScreen.preventAutoHideAsync();
 
-export default function RootLayout() {
+function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontAssets);
   const ready = fontsLoaded || fontError !== null;
 
@@ -31,3 +30,5 @@ export default function RootLayout() {
     </GestureHandlerRootView>
   );
 }
+
+export default RootLayout;

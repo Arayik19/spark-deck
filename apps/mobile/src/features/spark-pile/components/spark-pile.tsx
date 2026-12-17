@@ -1,14 +1,14 @@
 import type {Card} from '@spark-deck/shared';
-import type {SwipeableCardHandle, SwipeDirection} from '@/components/swipeable-card';
+import type {SwipeDirection, SwipeableCardHandle} from '@/components/swipeable-card';
 
-import * as Haptics from 'expo-haptics';
 import {useRef, useState} from 'react';
-import {StyleSheet, TextInput, View} from 'react-native';
+import * as Haptics from 'expo-haptics';
 import {KEPT_IDEA_MAX} from '@spark-deck/shared';
-import {ActionButton} from '@/components/action-button';
+import {View, TextInput, StyleSheet} from 'react-native';
 import {PromptCard} from '@/components/prompt-card';
+import {ActionButton} from '@/components/action-button';
 import {SwipeableCard} from '@/components/swipeable-card';
-import {borders, cardSurface, colors, radii, spacing, touchTarget, type} from '@/theme';
+import {type, radii, colors, borders, spacing, cardSurface, touchTarget} from '@/theme';
 
 type SparkPileProps = {
   /** The top card, or undefined once the pile is empty. */
@@ -16,8 +16,8 @@ type SparkPileProps = {
   total: number;
   /** Zero-based position of `card` in the pile. */
   position: number;
-  onKeep: (idea: string) => void;
   onDiscard: () => void;
+  onKeep: (idea: string) => void;
 };
 
 /**
@@ -32,7 +32,11 @@ export function SparkPile({card, total, position, onKeep, onDiscard}: SparkPileP
   // The swipe callback is captured by a UI-thread worklet when the drag
   // starts, so it reads the idea from a ref rather than a stale closure.
   const ideaRef = useRef(idea);
-  ideaRef.current = idea;
+
+  const handleChangeIdea = (text: string) => {
+    ideaRef.current = text;
+    setIdea(text);
+  };
 
   // Swipes and buttons both end up here once the card has flown off.
   const handleSwipe = (direction: SwipeDirection) => {
@@ -46,7 +50,7 @@ export function SparkPile({card, total, position, onKeep, onDiscard}: SparkPileP
       onDiscard();
     }
 
-    setIdea('');
+    handleChangeIdea('');
   };
 
   const handleKeep = () => cardRef.current?.swipe('right');
@@ -77,13 +81,13 @@ export function SparkPile({card, total, position, onKeep, onDiscard}: SparkPileP
       <View style={styles.controls}>
         <TextInput
           value={idea}
-          style={styles.input}
           returnKeyType="done"
+          style={styles.input}
           maxLength={KEPT_IDEA_MAX}
           placeholderTextColor={colors.muted}
           placeholder="What does it make you think of?"
-          onChangeText={setIdea}
           onSubmitEditing={handleKeep}
+          onChangeText={handleChangeIdea}
         />
 
         <View style={styles.buttons}>

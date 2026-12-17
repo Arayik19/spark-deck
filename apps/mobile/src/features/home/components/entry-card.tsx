@@ -1,7 +1,7 @@
 import type {ColorValue} from 'react-native';
 
-import {Pressable, StyleSheet, Text} from 'react-native';
-import {cardSurface, colors, shadows, spacing, type} from '@/theme';
+import {Text, Pressable, StyleSheet} from 'react-native';
+import {type, colors, shadows, spacing, cardSurface} from '@/theme';
 
 type EntryCardProps = {
   label: string;
@@ -11,13 +11,13 @@ type EntryCardProps = {
   onPress?: () => void;
 };
 
-export function EntryCard({label, title, color, description, onPress}: EntryCardProps) {
+export function EntryCard({color, label, title, description, onPress}: EntryCardProps) {
   return (
     <Pressable
       disabled={!onPress}
       accessibilityRole="button"
-      style={({pressed}) => [styles.card, {backgroundColor: color}, pressed && styles.pressed]}
       onPress={onPress}
+      style={({pressed}) => [styles.card, {backgroundColor: color}, pressed && styles.pressed]}
     >
       <Text style={styles.label}>{label}</Text>
 

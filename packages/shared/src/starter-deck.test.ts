@@ -1,8 +1,8 @@
-import {describe, expect, it} from 'vitest';
-import {CARD_CATEGORIES} from './card';
+import {it, expect, describe} from 'vitest';
 import {DeckSchema} from './deck';
-import starterDeckJson from './decks/starter.json';
+import {CARD_CATEGORIES} from './card';
 import {starterDeck} from './starter-deck';
+import starterDeckJson from './decks/starter.json';
 
 describe('starterDeck', () => {
   it('is valid against DeckSchema', () => {
