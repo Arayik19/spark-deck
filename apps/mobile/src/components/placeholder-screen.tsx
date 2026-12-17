@@ -2,11 +2,11 @@ import {Text, View, StyleSheet} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {type, colors, spacing} from '@/theme';
 
-type PlaceholderScreenProps = {title: string; body: string};
+type PlaceholderScreenProps = {body: string; title: string};
 
-export function PlaceholderScreen({title, body}: PlaceholderScreenProps) {
+export function PlaceholderScreen({body, title}: PlaceholderScreenProps) {
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView edges={['top']} style={styles.safe}>
       <View style={styles.content}>
         <Text style={styles.title}>{title}</Text>
         <Text style={styles.body}>{body}</Text>
