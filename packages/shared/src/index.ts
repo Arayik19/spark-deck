@@ -4,3 +4,4 @@ export * from './starter-deck';
 export * from './spark-session';
 export * from './tournament';
 export * from './decision';
+export * from './ai-deck';
