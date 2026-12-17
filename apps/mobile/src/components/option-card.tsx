@@ -1,8 +1,8 @@
 import type {Option} from '@spark-deck/shared';
 import type {StyleProp, ViewStyle} from 'react-native';
 
-import {StyleSheet, Text, View} from 'react-native';
-import {cardSurface, colors, radii, spacing, type} from '@/theme';
+import {Text, View, StyleSheet} from 'react-native';
+import {type, radii, colors, spacing, cardSurface} from '@/theme';
 
 export type OptionCardFill = 'white' | 'blue' | 'orange';
 

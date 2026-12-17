@@ -1,7 +1,7 @@
 import {useState} from 'react';
-import {Pressable, StyleSheet, Text, TextInput, View} from 'react-native';
 import {OPTION_LABEL_MAX} from '@spark-deck/shared';
-import {borders, colors, radii, shadows, spacing, touchTarget, type} from '@/theme';
+import {Text, View, Pressable, TextInput, StyleSheet} from 'react-native';
+import {type, radii, colors, borders, shadows, spacing, touchTarget} from '@/theme';
 
 type AddOptionProps = {
   onAdd: (label: string) => void;
