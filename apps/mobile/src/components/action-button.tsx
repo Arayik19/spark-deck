@@ -20,8 +20,8 @@ export function ActionButton({
   return (
     <Pressable
       accessibilityRole="button"
-      style={({pressed}) => [styles.button, {backgroundColor: color}, pressed && styles.pressed]}
       onPress={onPress}
+      style={({pressed}) => [styles.button, {backgroundColor: color}, pressed && styles.pressed]}
     >
       <Text style={[styles.label, {color: textColor}]}>{label}</Text>
     </Pressable>

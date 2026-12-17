@@ -7,7 +7,7 @@ import {type, colors, spacing, cardSurface} from '@/theme';
 // Home (#5). "Spark an idea" opens the Spark screen (#10); "Make a choice" comes in M3.
 export function HomeRoute() {
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView edges={['top']} style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.title}>Spark Deck</Text>
         <Text style={styles.subtitle}>Spark an idea, then pick a winner.</Text>
@@ -15,16 +15,16 @@ export function HomeRoute() {
         <View style={styles.entries}>
           <EntryCard
             label="Diverge"
+            color={colors.blue}
             title="Spark an idea"
             description="Draw prompt cards and keep the ones that click."
-            color={colors.blue}
             onPress={() => router.push('/spark')}
           />
           <EntryCard
             label="Converge"
+            color={colors.orange}
             title="Make a choice"
             description="Play your options head-to-head until one is left."
-            color={colors.orange}
           />
         </View>
 

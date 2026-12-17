@@ -19,6 +19,7 @@ module.exports = defineConfig([
     rules: {
       'spark-deck/import-groups': 'error',
       'spark-deck/no-default-export': 'error',
+      'spark-deck/prop-order': 'error',
       // Superseded by spark-deck/import-groups, which allows the blank line
       // between the type imports and the rest.
       'import/first': 'off',
