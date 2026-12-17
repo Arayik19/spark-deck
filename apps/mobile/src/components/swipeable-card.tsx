@@ -1,16 +1,16 @@
-import type {ReactNode, Ref} from 'react';
+import type {Ref, ReactNode} from 'react';
 
 import {useImperativeHandle} from 'react';
+import {scheduleOnRN} from 'react-native-worklets';
 import {StyleSheet, useWindowDimensions} from 'react-native';
-import {GestureDetector, usePanGesture} from 'react-native-gesture-handler';
+import {usePanGesture, GestureDetector} from 'react-native-gesture-handler';
 import Animated, {
-  interpolate,
-  useAnimatedStyle,
-  useSharedValue,
   withSpring,
   withTiming,
+  interpolate,
+  useSharedValue,
+  useAnimatedStyle,
 } from 'react-native-reanimated';
-import {scheduleOnRN} from 'react-native-worklets';
 
 export type SwipeDirection = 'left' | 'right';
 

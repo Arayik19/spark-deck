@@ -1,8 +1,8 @@
 import {router} from 'expo-router';
-import {ScrollView, StyleSheet, Text, View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import {Text, View, ScrollView, StyleSheet} from 'react-native';
 import {EntryCard} from '@/features/home';
-import {cardSurface, colors, spacing, type} from '@/theme';
+import {type, colors, spacing, cardSurface} from '@/theme';
 
 // Home (#5). "Spark an idea" opens the Spark screen (#10); "Make a choice" comes in M3.
 export function HomeRoute() {
