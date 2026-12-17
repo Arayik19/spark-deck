@@ -1,8 +1,8 @@
 import type {Option} from '@spark-deck/shared';
 
-import {Pressable, StyleSheet, Text, View} from 'react-native';
+import {Text, View, Pressable, StyleSheet} from 'react-native';
 import {OptionCard} from '@/components/option-card';
-import {borders, colors, radii, spacing, touchTarget, type} from '@/theme';
+import {type, radii, colors, borders, spacing, touchTarget} from '@/theme';
 
 type HandGridProps = {
   options: Option[];

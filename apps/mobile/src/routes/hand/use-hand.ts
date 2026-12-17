@@ -2,17 +2,17 @@ import type {Option} from '@spark-deck/shared';
 
 import {useCallback} from 'react';
 import {
-  createTournament,
-  OPTION_LABEL_MAX,
+  starterDeck,
   optionFromCard,
   removeKeptCard,
   restoreOptions,
-  starterDeck,
+  createTournament,
+  OPTION_LABEL_MAX,
 } from '@spark-deck/shared';
-import {useStoredValue} from '@/hooks/use-stored-value';
-import {sparkSessionStore} from '@/utils/spark-session-store';
 import {createStoredValue} from '@/utils/stored-value';
+import {useStoredValue} from '@/hooks/use-stored-value';
 import {tournamentStore} from '@/utils/tournament-store';
+import {sparkSessionStore} from '@/utils/spark-session-store';
 
 const KEPT_PREFIX = 'kept:';
 
