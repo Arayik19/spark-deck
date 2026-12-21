@@ -1,13 +1,21 @@
 import {router} from 'expo-router';
+import {starterDeck} from '@spark-deck/shared';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Text, View, ScrollView, StyleSheet} from 'react-native';
 import {EntryCard} from '@/features/home';
 import {ActionButton} from '@/components/action-button';
 import {type, colors, spacing, cardSurface} from '@/theme';
+import {activeDeckIdStore} from '@/utils/active-deck-store';
 
 // Home (#5). "Spark an idea" opens the Spark screen (#10); "Make a choice"
 // opens the Hand (#13), where options can be typed in by hand.
 export function HomeRoute() {
+  // The entry card always plays the starter deck; AI decks start from the deal screen.
+  const handleSpark = () => {
+    activeDeckIdStore.set(starterDeck.id);
+    router.push('/spark');
+  };
+
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -20,7 +28,7 @@ export function HomeRoute() {
             color={colors.blue}
             title="Spark an idea"
             description="Draw prompt cards and keep the ones that click."
-            onPress={() => router.push('/spark')}
+            onPress={handleSpark}
           />
           <EntryCard
             label="Converge"

@@ -2,7 +2,6 @@ import type {Option} from '@spark-deck/shared';
 
 import {useCallback} from 'react';
 import {
-  starterDeck,
   optionFromCard,
   removeKeptCard,
   restoreOptions,
@@ -10,6 +9,7 @@ import {
   OPTION_LABEL_MAX,
 } from '@spark-deck/shared';
 import {newId} from '@/utils/new-id';
+import {useActiveDeck} from '@/hooks/use-active-deck';
 import {createStoredValue} from '@/utils/stored-value';
 import {useStoredValue} from '@/hooks/use-stored-value';
 import {tournamentStore} from '@/utils/tournament-store';
@@ -30,7 +30,7 @@ const manualOptionsStore = createStoredValue<Option[]>(
  * prompt can be kept twice once the deck runs out.
  */
 export function useHand() {
-  const sparkStore = sparkSessionStore(starterDeck);
+  const sparkStore = sparkSessionStore(useActiveDeck());
   const session = useStoredValue(sparkStore);
   const manual = useStoredValue(manualOptionsStore);
 

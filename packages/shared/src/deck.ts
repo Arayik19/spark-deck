@@ -14,3 +14,8 @@ export const DeckSchema = z
   });
 
 export type Deck = z.infer<typeof DeckSchema>;
+
+/** Reads saved decks back, or null when the saved value is not a valid list. */
+export function restoreDecks(saved: unknown): Deck[] | null {
+  return z.array(DeckSchema).safeParse(saved).data ?? null;
+}
