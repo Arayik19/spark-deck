@@ -35,6 +35,10 @@ function RootLayout() {
         />
 
         <Stack.Screen name="result" options={{headerShown: false}} />
+
+        <Stack.Screen name="create-deck" options={{headerShown: false}} />
+
+        <Stack.Screen name="deal" options={{headerShown: false}} />
       </Stack>
     </GestureHandlerRootView>
   );

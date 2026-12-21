@@ -38,6 +38,39 @@ export const DeckRequestSchema = z.object({
 export type DeckRequest = z.infer<typeof DeckRequestSchema>;
 export type DeckRequestInput = z.input<typeof DeckRequestSchema>;
 
+/** The create-deck form while the user fills it in: the topic may still be empty. */
+export const DeckDraftSchema = DeckRequestSchema.extend({
+  topic: z.string().max(DECK_TOPIC_MAX),
+});
+
+export type DeckDraft = z.infer<typeof DeckDraftSchema>;
+
+export const emptyDeckDraft = (): DeckDraft => ({
+  topic: '',
+  mode: 'spark',
+  vibe: 'practical',
+  constraints: [],
+});
+
+/** Reads a saved draft back, or null when it is missing or no longer valid. */
+export function restoreDeckDraft(saved: unknown): DeckDraft | null {
+  return DeckDraftSchema.safeParse(saved).data ?? null;
+}
+
+/** The request to send for a draft, or null while the topic is still empty. */
+export function requestFromDraft(draft: DeckDraft): DeckRequest | null {
+  return DeckRequestSchema.safeParse(draft).data ?? null;
+}
+
+/** Turns a constraint chip on or off. */
+export function toggleConstraint(draft: DeckDraft, constraint: DeckConstraint): DeckDraft {
+  const constraints = draft.constraints.includes(constraint)
+    ? draft.constraints.filter((item) => item !== constraint)
+    : [...draft.constraints, constraint];
+
+  return {...draft, constraints};
+}
+
 /** A card as the model writes it. The server assigns ids, never the model. */
 export const GeneratedCardSchema = CardSchema.omit({id: true});
 export type GeneratedCard = z.infer<typeof GeneratedCardSchema>;

@@ -2,6 +2,7 @@ import {router} from 'expo-router';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Text, View, ScrollView, StyleSheet} from 'react-native';
 import {EntryCard} from '@/features/home';
+import {ActionButton} from '@/components/action-button';
 import {type, colors, spacing, cardSurface} from '@/theme';
 
 // Home (#5). "Spark an idea" opens the Spark screen (#10); "Make a choice"
@@ -34,6 +35,15 @@ export function HomeRoute() {
         <View style={styles.empty}>
           <Text style={styles.emptyText}>Decks you save will show up here.</Text>
         </View>
+
+        <View style={styles.row}>
+          <ActionButton
+            color={colors.blue}
+            textColor={colors.white}
+            label="Make a deck with AI"
+            onPress={() => router.push('/create-deck')}
+          />
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -47,5 +57,6 @@ const styles = StyleSheet.create({
   entries: {gap: spacing.xl, marginTop: spacing.sm},
   sectionTitle: {...type.heading, color: colors.ink, marginTop: spacing.lg},
   empty: {...cardSurface, boxShadow: 'none', borderStyle: 'dashed', padding: spacing.xl},
+  row: {flexDirection: 'row'},
   emptyText: {...type.body, color: colors.muted, textAlign: 'center'},
 });

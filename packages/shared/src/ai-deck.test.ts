@@ -4,6 +4,10 @@ import {CARD_PROMPT_MAX} from './card';
 import {
   DECK_TOPIC_MAX,
   DECK_TITLE_MAX,
+  emptyDeckDraft,
+  restoreDeckDraft,
+  requestFromDraft,
+  toggleConstraint,
   deckFromGenerated,
   DeckRequestSchema,
   GeneratedDeckSchema,
@@ -103,5 +107,29 @@ describe('DeckStreamEventSchema', () => {
 
   it('rejects a card without an id', () => {
     expect(DeckStreamEventSchema.safeParse({type: 'card', card}).success).toBe(false);
+  });
+});
+
+describe('deck drafts', () => {
+  it('restores a saved draft with an empty topic', () => {
+    expect(restoreDeckDraft(emptyDeckDraft())).toEqual(emptyDeckDraft());
+  });
+
+  it('returns null for an invalid saved draft', () => {
+    expect(restoreDeckDraft({topic: '', mode: 'rank'})).toBeNull();
+    expect(restoreDeckDraft('nope')).toBeNull();
+  });
+
+  it('only turns a draft into a request once the topic is filled in', () => {
+    expect(requestFromDraft(emptyDeckDraft())).toBeNull();
+    expect(requestFromDraft({...emptyDeckDraft(), topic: ' Gift for my sister '})?.topic).toBe(
+      'Gift for my sister',
+    );
+  });
+
+  it('toggles constraint chips on and off', () => {
+    const on = toggleConstraint(emptyDeckDraft(), 'little-time');
+    expect(on.constraints).toEqual(['little-time']);
+    expect(toggleConstraint(on, 'little-time').constraints).toEqual([]);
   });
 });
