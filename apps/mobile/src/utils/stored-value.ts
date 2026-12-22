@@ -17,16 +17,16 @@ export type StoredValue<T> = {
  * `parse` gets the saved JSON and returns null when it is missing or
  * invalid, in which case `fallback` provides the starting value.
  */
-export function createStoredValue<T>(
+export const createStoredValue = <T>(
   key: string,
   parse: (saved: unknown) => T | null,
   fallback: () => T,
-): StoredValue<T> {
+): StoredValue<T> => {
   const listeners = new Set<() => void>();
   let loaded = false;
   let value: T;
 
-  function load(): T {
+  const load = (): T => {
     const raw = storage.get(key);
 
     if (raw) {
@@ -40,18 +40,18 @@ export function createStoredValue<T>(
     }
 
     return fallback();
-  }
+  };
 
-  function get() {
+  const get = () => {
     if (!loaded) {
       value = load();
       loaded = true;
     }
 
     return value;
-  }
+  };
 
-  function set(next: T | ((current: T) => T)) {
+  const set = (next: T | ((current: T) => T)) => {
     const resolved = typeof next === 'function' ? (next as (current: T) => T)(get()) : next;
 
     if (Object.is(resolved, get())) return;
@@ -59,7 +59,7 @@ export function createStoredValue<T>(
     value = resolved;
     storage.set(key, JSON.stringify(resolved));
     listeners.forEach((listener) => listener());
-  }
+  };
 
   const clear = () => {
     loaded = false;
@@ -67,13 +67,13 @@ export function createStoredValue<T>(
     listeners.forEach((listener) => listener());
   };
 
-  function subscribe(listener: () => void) {
+  const subscribe = (listener: () => void) => {
     listeners.add(listener);
 
     return () => {
       listeners.delete(listener);
     };
-  }
+  };
 
   return {get, set, clear, subscribe};
-}
+};

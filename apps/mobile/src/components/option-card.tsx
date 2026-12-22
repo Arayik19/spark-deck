@@ -26,13 +26,13 @@ const fillColors = {
  * One option to choose between: the idea in large type, with the category
  * pill and the prompt it came from when it started as a kept card.
  */
-export function OptionCard({
+export const OptionCard = ({
   style,
   option,
   tilt = 0,
   fill = 'white',
   size = 'small',
-}: OptionCardProps) {
+}: OptionCardProps) => {
   const palette = fillColors[fill];
   const {card} = option;
   const showPrompt = card !== undefined && card.prompt !== option.label;
@@ -70,7 +70,7 @@ export function OptionCard({
       ) : null}
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   card: {...cardSurface, padding: spacing.lg, gap: spacing.sm, minHeight: 150},

@@ -25,10 +25,10 @@ export const DecisionSchema = z.object({
 export type Decision = z.infer<typeof DecisionSchema>;
 
 /** Turns a finished bracket into a decision, or undefined if it is not finished. */
-export function decisionFromTournament(
+export const decisionFromTournament = (
   tournament: Tournament,
   now: Date = new Date(),
-): Decision | undefined {
+): Decision | undefined => {
   const winner = tournamentWinner(tournament);
   const runnerUp = tournamentRunnerUp(tournament);
 
@@ -42,26 +42,26 @@ export function decisionFromTournament(
     options: tournament.options,
     rounds: tournament.rounds,
   };
-}
+};
 
 /**
  * Adds a decision to the front of the history. Saving one that is already
  * there keeps the saved copy, so opening a result twice is harmless.
  */
-export function recordDecision(history: readonly Decision[], decision: Decision): Decision[] {
+export const recordDecision = (history: readonly Decision[], decision: Decision): Decision[] => {
   if (history.some((saved) => saved.id === decision.id)) return [...history];
 
   return [decision, ...history].slice(0, DECISION_HISTORY_MAX);
-}
+};
 
 /** Saves the gut check for a decision in the history. */
-export function setGutCheck(
+export const setGutCheck = (
   history: readonly Decision[],
   id: string,
   gutCheck: GutCheck,
-): Decision[] {
+): Decision[] => {
   return history.map((decision) => (decision.id === id ? {...decision, gutCheck} : decision));
-}
+};
 
 /** How many decisions got each gut check. Unanswered ones count for none. */
 export const gutCheckCounts = (history: readonly Decision[]): Record<GutCheck, number> => {
@@ -80,7 +80,7 @@ export const tournamentFromDecision = ({id, rounds, options}: Decision): Tournam
 };
 
 /** Rebuilds the saved history, dropping any entry that is no longer valid. */
-export function restoreDecisionHistory(saved: unknown): Decision[] | null {
+export const restoreDecisionHistory = (saved: unknown): Decision[] | null => {
   if (!Array.isArray(saved)) return null;
 
   return saved.flatMap((entry) => {
@@ -88,4 +88,4 @@ export function restoreDecisionHistory(saved: unknown): Decision[] | null {
 
     return parsed.success ? [parsed.data] : [];
   });
-}
+};

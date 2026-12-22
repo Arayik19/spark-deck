@@ -13,7 +13,7 @@ type HandGridProps = {
 const TILTS = [-2, 1.5, 1, -1.5];
 
 /** Kept ideas and typed-in options in two columns, each with a Remove button. */
-export function HandGrid({options, onRemove}: HandGridProps) {
+export const HandGrid = ({options, onRemove}: HandGridProps) => {
   if (options.length === 0) {
     return (
       <View style={styles.empty}>
@@ -43,7 +43,7 @@ export function HandGrid({options, onRemove}: HandGridProps) {
       ))}
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   grid: {flexDirection: 'row', flexWrap: 'wrap', gap: spacing.lg},

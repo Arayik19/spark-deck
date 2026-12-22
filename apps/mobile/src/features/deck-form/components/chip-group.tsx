@@ -14,14 +14,14 @@ type ChipGroupProps<T extends string> = {
  * A row of tappable pills. Single choice reads as a radio group, multiple
  * choice as a set of checkboxes, so screen readers announce them right.
  */
-export function ChipGroup<T extends string>({
+export const ChipGroup = <T extends string>({
   label,
   labels,
   options,
   selected,
   isMultiple = false,
   onPress,
-}: ChipGroupProps<T>) {
+}: ChipGroupProps<T>) => {
   return (
     <View style={styles.wrap}>
       <Text style={styles.label}>{label}</Text>
@@ -51,7 +51,7 @@ export function ChipGroup<T extends string>({
       </View>
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   wrap: {gap: spacing.sm},

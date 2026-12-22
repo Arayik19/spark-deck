@@ -13,7 +13,7 @@ import {tournamentStore} from '@/utils/tournament-store';
  * Decide screen state: the bracket dealt from the Hand. Saved after every
  * pick, so a decision survives the app being closed halfway.
  */
-export function useDecide() {
+export const useDecide = () => {
   const tournament = useStoredValue(tournamentStore);
 
   /** Records a pick. Returns true when that pick finished the bracket. */
@@ -44,4 +44,4 @@ export function useDecide() {
     pick,
     flip,
   };
-}
+};

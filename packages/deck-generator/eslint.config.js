@@ -16,6 +16,8 @@ export default tseslint.config(
       'spark-deck/import-groups': 'error',
       'spark-deck/no-default-export': 'error',
       'spark-deck/prop-order': 'error',
+      // rules/arrow-functions.md
+      'spark-deck/arrow-functions': 'error',
     },
   },
   {

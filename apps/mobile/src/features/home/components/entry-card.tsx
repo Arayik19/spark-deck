@@ -11,7 +11,7 @@ type EntryCardProps = {
   onPress?: () => void;
 };
 
-export function EntryCard({color, label, title, description, onPress}: EntryCardProps) {
+export const EntryCard = ({color, label, title, description, onPress}: EntryCardProps) => {
   return (
     <Pressable
       disabled={!onPress}
@@ -26,7 +26,7 @@ export function EntryCard({color, label, title, description, onPress}: EntryCard
       <Text style={styles.description}>{description}</Text>
     </Pressable>
   );
-}
+};
 
 const styles = StyleSheet.create({
   card: {...cardSurface, gap: spacing.sm, padding: spacing.xl, minHeight: 150},

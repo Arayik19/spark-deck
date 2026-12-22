@@ -12,13 +12,13 @@ type ActionButtonProps = {
 };
 
 /** A chunky pill button with the hard shadow that sinks when pressed. */
-export function ActionButton({
+export const ActionButton = ({
   label,
   isDisabled = false,
   color = colors.white,
   textColor = colors.ink,
   onPress,
-}: ActionButtonProps) {
+}: ActionButtonProps) => {
   return (
     <Pressable
       disabled={isDisabled}
@@ -35,7 +35,7 @@ export function ActionButton({
       <Text style={[styles.label, {color: textColor}]}>{label}</Text>
     </Pressable>
   );
-}
+};
 
 const styles = StyleSheet.create({
   button: {

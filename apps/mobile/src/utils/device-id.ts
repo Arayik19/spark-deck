@@ -7,7 +7,7 @@ const KEY = 'device-id:v1';
  * A random id made once per install, sent with AI deck requests so the
  * endpoint can rate limit per device. It identifies nothing about the user.
  */
-export function deviceId(): string {
+export const deviceId = (): string => {
   const saved = storage.get(KEY);
 
   if (saved) return saved;
@@ -16,4 +16,4 @@ export function deviceId(): string {
   storage.set(KEY, id);
 
   return id;
-}
+};

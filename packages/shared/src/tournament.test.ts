@@ -24,7 +24,7 @@ const keepOrder = () => 0.999999;
 const start = (count: number) => createTournament(options(count), {id: 't', random: keepOrder});
 
 /** Plays the bracket to the end, always picking the option listed first. */
-function playOut(tournament: Tournament, pick: (a: string, b: string) => string = (a) => a) {
+const playOut = (tournament: Tournament, pick: (a: string, b: string) => string = (a) => a) => {
   let current = tournament;
   let guard = 0;
 
@@ -34,7 +34,7 @@ function playOut(tournament: Tournament, pick: (a: string, b: string) => string 
   }
 
   return current;
-}
+};
 
 describe('createTournament', () => {
   it('needs at least two options', () => {

@@ -11,7 +11,7 @@ export const demoDecks: Record<DeckMode, GeneratedDeck> = {
 };
 
 /** The events the endpoint would stream for a sample deck, in order. */
-export function demoDeckEvents(mode: DeckMode, deckId: string): DeckStreamEvent[] {
+export const demoDeckEvents = (mode: DeckMode, deckId: string): DeckStreamEvent[] => {
   const deck = deckFromGenerated(demoDecks[mode], deckId);
 
   return [
@@ -19,4 +19,4 @@ export function demoDeckEvents(mode: DeckMode, deckId: string): DeckStreamEvent[
     ...deck.cards.map((card): DeckStreamEvent => ({type: 'card', card})),
     {type: 'done', deck: {id: deck.id}},
   ];
-}
+};

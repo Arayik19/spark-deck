@@ -13,7 +13,7 @@ type DealTableProps = {
 const TILTS = [-2, 1.5, 1, -1.5];
 
 /** The cards dealt so far, each landing as it arrives, plus a "dealing" marker. */
-export function DealTable({cards, isDealing}: DealTableProps) {
+export const DealTable = ({cards, isDealing}: DealTableProps) => {
   return (
     <View style={styles.table}>
       <View style={styles.grid}>
@@ -35,7 +35,7 @@ export function DealTable({cards, isDealing}: DealTableProps) {
       ) : null}
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   table: {gap: spacing.xl},

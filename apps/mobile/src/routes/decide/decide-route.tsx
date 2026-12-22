@@ -9,11 +9,11 @@ import {ActionButton} from '@/components/action-button';
 import {type, colors, spacing, touchTarget} from '@/theme';
 import {Matchup, RoundProgress} from '@/features/decide-arena';
 
-function tap() {
+const tap = () => {
   if (process.env.EXPO_OS !== 'web') void Haptics.selectionAsync();
-}
+};
 
-export function DecideRoute() {
+export const DecideRoute = () => {
   const {match, progress, finished, pick, flip} = useDecide();
   const [coinNote, setCoinNote] = useState<string>();
 
@@ -96,7 +96,7 @@ export function DecideRoute() {
       )}
     </SafeAreaView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   safe: {flex: 1, backgroundColor: colors.ink},

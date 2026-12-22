@@ -15,13 +15,13 @@ type DeckFormProps = {
 };
 
 /** "What are you stuck on?" plus tappable refinements for an AI deck. */
-export function DeckForm({
+export const DeckForm = ({
   draft,
   onModeChange,
   onVibeChange,
   onTopicChange,
   onConstraintToggle,
-}: DeckFormProps) {
+}: DeckFormProps) => {
   return (
     <View style={styles.wrap}>
       <View style={styles.topicCard}>
@@ -69,7 +69,7 @@ export function DeckForm({
       />
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   wrap: {gap: spacing.xl},

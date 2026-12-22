@@ -6,7 +6,7 @@ export type ExtractedPiece = {type: 'title'; title: unknown} | {type: 'card'; ca
  * can be dealt before the model finishes the whole deck. It only tracks
  * nesting and strings; each piece is parsed with JSON.parse once complete.
  */
-export function createDeckJsonExtractor() {
+export const createDeckJsonExtractor = () => {
   let buffer = '';
   let index = 0;
   let depth = 0;
@@ -86,4 +86,4 @@ export function createDeckJsonExtractor() {
       return pieces;
     },
   };
-}
+};

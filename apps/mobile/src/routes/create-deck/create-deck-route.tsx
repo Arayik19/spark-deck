@@ -8,7 +8,7 @@ import {USES_SAMPLE_DECKS} from '@/constants/demo';
 import {ActionButton} from '@/components/action-button';
 import {type, colors, spacing, touchTarget} from '@/theme';
 
-export function CreateDeckRoute() {
+export const CreateDeckRoute = () => {
   const {draft, canDeal, update, toggle} = useCreateDeck();
 
   return (
@@ -60,7 +60,7 @@ export function CreateDeckRoute() {
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   safe: {flex: 1, backgroundColor: colors.paper},

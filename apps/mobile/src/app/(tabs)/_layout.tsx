@@ -14,13 +14,15 @@ const icons = {
   profile: {ios: 'person.crop.circle.fill', android: 'account_circle', web: 'account_circle'},
 } satisfies Record<string, IconName>;
 
-function tabIcon(name: IconName) {
-  return function TabIcon({size, color}: {color: ColorValue; size: number}) {
+const tabIcon = (name: IconName) => {
+  const TabIcon = ({size, color}: {color: ColorValue; size: number}) => {
     return <SymbolView name={name} tintColor={color} size={Math.min(size, 24)} />;
   };
-}
 
-function TabsLayout() {
+  return TabIcon;
+};
+
+const TabsLayout = () => {
   return (
     <Tabs
       screenOptions={{
@@ -46,6 +48,6 @@ function TabsLayout() {
       />
     </Tabs>
   );
-}
+};
 
 export default TabsLayout;

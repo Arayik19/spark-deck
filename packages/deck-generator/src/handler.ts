@@ -28,10 +28,10 @@ const defaultDeckId = () =>
  * Expects a DeckRequest body and an `x-device-id` header for rate limiting,
  * and answers with newline-delimited DeckStreamEvents.
  */
-export async function handleDeckRequest(
+export const handleDeckRequest = async (
   request: Request,
   deps: DeckHandlerDeps,
-): Promise<Response> {
+): Promise<Response> => {
   if (request.method !== 'POST') return json(405, {error: 'Use POST'}, {Allow: 'POST'});
 
   const deviceId = request.headers.get('x-device-id') ?? '';
@@ -82,4 +82,4 @@ export async function handleDeckRequest(
   return new Response(stream, {
     headers: {'Content-Type': 'application/x-ndjson', 'Cache-Control': 'no-store'},
   });
-}
+};

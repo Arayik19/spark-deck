@@ -38,7 +38,7 @@ A deck has a short title (at most ${DECK_TITLE_MAX} characters) and ${GENERATED_
 Write every card about the user's own situation, never generic advice. Keep cards distinct from each other. Plain text only: no emoji, no numbering, no quotation marks around prompts.`;
 
 /** The user turn: the topic plus the refinements they tapped. */
-export function buildDeckPrompt(request: DeckRequest, alreadyDealt: string[] = []): string {
+export const buildDeckPrompt = (request: DeckRequest, alreadyDealt: string[] = []): string => {
   const lines = [
     `What they are stuck on: ${request.topic}`,
     MODE_BRIEF[request.mode],
@@ -58,4 +58,4 @@ export function buildDeckPrompt(request: DeckRequest, alreadyDealt: string[] = [
   }
 
   return lines.join('\n\n');
-}
+};

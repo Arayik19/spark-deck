@@ -54,18 +54,18 @@ export type Tournament = z.infer<typeof TournamentSchema>;
 
 type Random = () => number;
 
-function byesSoFar(rounds: readonly Round[]) {
+const byesSoFar = (rounds: readonly Round[]) => {
   return new Set(
     rounds.flatMap((round) => round.matches.filter((m) => m.b === null).map((m) => m.a)),
   );
-}
+};
 
 /**
  * Pairs entrants in order. With an odd count one entrant sits the round out,
  * preferring the last one that has not had a bye yet, so the same option is
  * not waved through round after round.
  */
-function pairUp(entrants: readonly string[], previous: readonly Round[]): Round {
+const pairUp = (entrants: readonly string[], previous: readonly Round[]): Round => {
   const players = [...entrants];
   let bye: string | undefined;
 
@@ -89,13 +89,13 @@ function pairUp(entrants: readonly string[], previous: readonly Round[]): Round 
   if (bye !== undefined) matches.push({a: bye, b: null, winner: bye});
 
   return {matches};
-}
+};
 
 /** Starts a bracket from at least two options, in a shuffled order. */
-export function createTournament(
+export const createTournament = (
   options: readonly Option[],
   {id, random = Math.random}: {id: string; random?: Random},
-): Tournament {
+): Tournament => {
   if (options.length < 2) throw new Error('A tournament needs at least two options');
 
   const ids = shuffle(
@@ -104,24 +104,24 @@ export function createTournament(
   );
 
   return {id, options: [...options], rounds: [pairUp(ids, [])]};
-}
+};
 
-function lastRound(tournament: Tournament): Round {
+const lastRound = (tournament: Tournament): Round => {
   return tournament.rounds[tournament.rounds.length - 1] as Round;
-}
+};
 
 /** The winning option once the bracket is finished, otherwise undefined. */
-export function tournamentWinner(tournament: Tournament): Option | undefined {
+export const tournamentWinner = (tournament: Tournament): Option | undefined => {
   const round = lastRound(tournament);
   const [only] = round.matches;
 
   if (round.matches.length !== 1 || !only?.winner || only.b === null) return undefined;
 
   return tournament.options.find((option) => option.id === only.winner);
-}
+};
 
 /** The option that lost the final, once the bracket is finished. */
-export function tournamentRunnerUp(tournament: Tournament): Option | undefined {
+export const tournamentRunnerUp = (tournament: Tournament): Option | undefined => {
   const winner = tournamentWinner(tournament);
   const final = lastRound(tournament).matches[0];
 
@@ -130,14 +130,14 @@ export function tournamentRunnerUp(tournament: Tournament): Option | undefined {
   const loserId = final.a === winner.id ? final.b : final.a;
 
   return tournament.options.find((option) => option.id === loserId);
-}
+};
 
-export function isFinished(tournament: Tournament): boolean {
+export const isFinished = (tournament: Tournament): boolean => {
   return tournamentWinner(tournament) !== undefined;
-}
+};
 
 /** The next match to play, as a pair of options, or undefined when finished. */
-export function currentMatch(tournament: Tournament): {a: Option; b: Option} | undefined {
+export const currentMatch = (tournament: Tournament): {a: Option; b: Option} | undefined => {
   const match = lastRound(tournament).matches.find((m) => m.b !== null && !m.winner);
 
   if (!match) return undefined;
@@ -147,18 +147,18 @@ export function currentMatch(tournament: Tournament): {a: Option; b: Option} | u
   const b = find(match.b as string);
 
   return a && b ? {a, b} : undefined;
-}
+};
 
 /**
  * Settles the current match in favour of `winnerId`. When that completes the
  * round, the winners are paired into the next one. Picking an option that is
  * not in the current match leaves the tournament unchanged.
  */
-export function pickWinner(
+export const pickWinner = (
   tournament: Tournament,
   winnerId: string,
   method: PickMethod = 'pick',
-): Tournament {
+): Tournament => {
   const round = lastRound(tournament);
   const index = round.matches.findIndex((m) => m.b !== null && !m.winner);
   const match = round.matches[index];
@@ -174,16 +174,16 @@ export function pickWinner(
   }
 
   return {...tournament, rounds: [...rounds, pairUp(winners as string[], rounds)]};
-}
+};
 
 /**
  * Settles a close call at random: heads for the top card, tails for the
  * bottom. Returns the coin's pick too, so the screen can say who it chose.
  */
-export function flipCoin(
+export const flipCoin = (
   tournament: Tournament,
   random: Random = Math.random,
-): {tournament: Tournament; winner?: Option} {
+): {tournament: Tournament; winner?: Option} => {
   const match = currentMatch(tournament);
 
   if (!match) return {tournament};
@@ -191,36 +191,44 @@ export function flipCoin(
   const winner = random() < 0.5 ? match.a : match.b;
 
   return {tournament: pickWinner(tournament, winner.id, 'coin'), winner};
-}
+};
 
 /**
  * How far along the bracket is. A knockout between N options always takes
  * N - 1 matches, byes not counted, so the progress bar is exact from the start.
  */
-export function tournamentProgress(tournament: Tournament) {
+export const tournamentProgress = (tournament: Tournament) => {
   const played = tournament.rounds
     .flatMap((round) => round.matches)
     .filter((m) => m.b !== null && m.winner).length;
   const total = tournament.options.length - 1;
 
   return {played, total, round: tournament.rounds.length};
-}
+};
 
 /** Rebuilds a saved bracket, or returns null if the saved data is not valid. */
-export function restoreTournament(saved: unknown): Tournament | null {
+export const restoreTournament = (saved: unknown): Tournament | null => {
   const parsed = TournamentSchema.safeParse(saved);
 
   return parsed.success ? parsed.data : null;
-}
+};
 
 /** Rebuilds a saved list of options, or returns null if it is not valid. */
-export function restoreOptions(saved: unknown): Option[] | null {
+export const restoreOptions = (saved: unknown): Option[] | null => {
   return z.array(OptionSchema).safeParse(saved).data ?? null;
-}
+};
 
 /** Turns a card into an option. The idea the user jotted down wins over the prompt. */
-export function optionFromCard({id, card, idea}: {id: string; card: Card; idea?: string}): Option {
+export const optionFromCard = ({
+  id,
+  card,
+  idea,
+}: {
+  id: string;
+  card: Card;
+  idea?: string;
+}): Option => {
   const label = idea?.trim() || card.prompt;
 
   return {id, label: label.slice(0, OPTION_LABEL_MAX), card};
-}
+};

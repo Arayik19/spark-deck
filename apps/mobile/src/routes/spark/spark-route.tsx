@@ -6,7 +6,7 @@ import {SparkPile} from '@/features/spark-pile';
 import {useSparkSession} from './use-spark-session';
 import {type, radii, colors, borders, spacing, touchTarget} from '@/theme';
 
-export function SparkRoute() {
+export const SparkRoute = () => {
   const {card, hand, position, pileSize, keep, discard} = useSparkSession();
 
   return (
@@ -51,7 +51,7 @@ export function SparkRoute() {
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   safe: {flex: 1, backgroundColor: colors.paper},

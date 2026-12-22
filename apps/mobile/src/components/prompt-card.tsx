@@ -27,26 +27,26 @@ const fillColors = {
 // it when large accessibility font sizes need more room.
 const PROMPT_MAX_LINES = 5;
 
-function promptSize(prompt: string) {
+const promptSize = (prompt: string) => {
   if (prompt.length <= 40) return {fontSize: 28, lineHeight: 34};
 
   if (prompt.length <= 60) return {fontSize: 24, lineHeight: 30};
 
   return {fontSize: 21, lineHeight: 27};
-}
+};
 
 /**
  * A prompt card from the deck: category pill, prompt, optional hint and a
  * "3 / 40" counter. `tilt` is in degrees, for stacked and hand layouts.
  */
-export function PromptCard({
+export const PromptCard = ({
   card,
   style,
   total,
   position,
   tilt = 0,
   fill = 'white',
-}: PromptCardProps) {
+}: PromptCardProps) => {
   const palette = fillColors[fill];
   const showCounter = position !== undefined && total !== undefined;
 
@@ -88,7 +88,7 @@ export function PromptCard({
       ) : null}
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   card: {

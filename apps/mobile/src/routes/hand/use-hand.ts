@@ -29,7 +29,7 @@ const manualOptionsStore = createStoredValue<Option[]>(
  * Kept cards are identified by their position in the hand, since the same
  * prompt can be kept twice once the deck runs out.
  */
-export function useHand() {
+export const useHand = () => {
   const sparkStore = sparkSessionStore(useActiveDeck());
   const session = useStoredValue(sparkStore);
   const manual = useStoredValue(manualOptionsStore);
@@ -71,4 +71,4 @@ export function useHand() {
   };
 
   return {options, add, remove, startDecision};
-}
+};

@@ -19,7 +19,7 @@ import {decisionHistoryStore} from '@/utils/decision-history-store';
  * decision is saved to the history as soon as the screen opens, and the gut
  * check is added to it when the user picks one.
  */
-export function useResult() {
+export const useResult = () => {
   const tournament = useStoredValue(tournamentStore);
   const history = useStoredValue(decisionHistoryStore);
 
@@ -56,4 +56,4 @@ export function useResult() {
   }, [winner, runnerUp]);
 
   return {winner, runnerUp, gutCheck: saved?.gutCheck, setGut, replay, rematch};
-}
+};

@@ -8,7 +8,7 @@ import {OptionCard} from '@/components/option-card';
 import {ActionButton} from '@/components/action-button';
 import {type, radii, colors, borders, spacing, touchTarget} from '@/theme';
 
-export function ResultRoute() {
+export const ResultRoute = () => {
   const {winner, runnerUp, gutCheck, setGut, replay, rematch} = useResult();
   // Opened from the Profile history, where the way out is back, not on.
   const {from} = useLocalSearchParams<{from?: string}>();
@@ -79,7 +79,7 @@ export function ResultRoute() {
       </View>
     </SafeAreaView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   safe: {flex: 1, backgroundColor: colors.paper},

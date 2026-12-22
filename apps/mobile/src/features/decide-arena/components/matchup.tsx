@@ -11,7 +11,7 @@ type MatchupProps = {
 };
 
 /** Two option cards head to head with a VS badge between them. Tap a card to pick it. */
-export function Matchup({a, b, onPick}: MatchupProps) {
+export const Matchup = ({a, b, onPick}: MatchupProps) => {
   return (
     <View style={styles.matchup}>
       <Pressable
@@ -37,7 +37,7 @@ export function Matchup({a, b, onPick}: MatchupProps) {
       </Pressable>
     </View>
   );
-}
+};
 
 const BADGE = 64;
 

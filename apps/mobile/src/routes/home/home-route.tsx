@@ -13,7 +13,7 @@ const DECKS_SHOWN = 3;
 
 // Home (#5). "Spark an idea" opens the Spark screen (#10); "Make a choice"
 // opens the Hand (#13), where options can be typed in by hand.
-export function HomeRoute() {
+export const HomeRoute = () => {
   const {decks, play} = useDecks();
   const aiDecks = decks.filter(({isRemovable}) => isRemovable);
 
@@ -92,7 +92,7 @@ export function HomeRoute() {
       </ScrollView>
     </SafeAreaView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   safe: {flex: 1, backgroundColor: colors.paper},

@@ -7,7 +7,7 @@ import {DealTable} from '@/features/deal-table';
 import {ActionButton} from '@/components/action-button';
 import {type, radii, colors, borders, spacing, cardSurface, touchTarget} from '@/theme';
 
-export function DealRoute() {
+export const DealRoute = () => {
   const {state, play, retry} = useDeal();
 
   const handlePlay = () => {
@@ -60,7 +60,7 @@ export function DealRoute() {
       </View>
     </SafeAreaView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   safe: {flex: 1, backgroundColor: colors.paper},
