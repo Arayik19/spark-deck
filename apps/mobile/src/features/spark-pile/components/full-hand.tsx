@@ -1,6 +1,5 @@
 import type {Option} from '@spark-deck/shared';
 
-import {useState} from 'react';
 import {Text, View, Pressable, ScrollView} from 'react-native';
 import {colors} from '@/theme';
 import {styles} from './full-hand.styles';
@@ -16,20 +15,6 @@ type FullHandProps = {
 
 /** Takes the pile's place once the hand is full: drawing is over, time to choose. */
 export const FullHand = ({options, onChoose, onOpenHand, onStartNewHand}: FullHandProps) => {
-  const [isConfirming, setIsConfirming] = useState(false);
-
-  // This screen stays mounted under Hand and Decide, so drop an open question
-  // on the way out.
-  const handleChoose = () => {
-    setIsConfirming(false);
-    onChoose();
-  };
-
-  const handleOpenHand = () => {
-    setIsConfirming(false);
-    onOpenHand();
-  };
-
   return (
     <View style={styles.flex}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -52,40 +37,20 @@ export const FullHand = ({options, onChoose, onOpenHand, onStartNewHand}: FullHa
 
       <View style={styles.footer}>
         <View style={styles.row}>
-          <ActionButton color={colors.orange} label="Pick a winner" onPress={handleChoose} />
+          <ActionButton color={colors.orange} label="Pick a winner" onPress={onChoose} />
         </View>
 
         <View style={styles.row}>
-          <ActionButton label="See your hand" onPress={handleOpenHand} />
+          <ActionButton label="See your hand" onPress={onOpenHand} />
         </View>
 
-        {/* Clearing can't be undone, so it asks first. "Yes" sits away from the
-            middle, where the second tap of a double tap lands. */}
-        {isConfirming ? (
-          <View style={styles.confirm} accessibilityLiveRegion="polite">
-            <Text style={styles.question}>Remove all {options.length}?</Text>
-
-            <Pressable
-              style={styles.link}
-              accessibilityRole="button"
-              onPress={() => setIsConfirming(false)}
-            >
-              <Text style={styles.linkText}>Cancel</Text>
-            </Pressable>
-
-            <Pressable style={styles.link} accessibilityRole="button" onPress={onStartNewHand}>
-              <Text style={[styles.linkText, styles.yes]}>Yes, remove</Text>
-            </Pressable>
-          </View>
-        ) : (
-          <Pressable
-            accessibilityRole="button"
-            style={[styles.link, styles.newHand]}
-            onPress={() => setIsConfirming(true)}
-          >
+        <View style={styles.newHand}>
+          <Pressable style={styles.link} accessibilityRole="button" onPress={onStartNewHand}>
             <Text style={styles.linkText}>Start a new hand</Text>
           </Pressable>
-        )}
+
+          <Text style={styles.help}>Saves this one to Past hands, in Decks.</Text>
+        </View>
       </View>
     </View>
   );

@@ -1,8 +1,7 @@
 import {StyleSheet} from 'react-native';
-import {confirmQuestion} from '@/styles/text';
 import {cardSurface} from '@/styles/surfaces';
+import {fill, textLinkArea} from '@/styles/layout';
 import {type, colors, spacing, borders} from '@/theme';
-import {fill, confirmRow, textLinkArea} from '@/styles/layout';
 
 export const styles = StyleSheet.create({
   flex: fill,
@@ -17,9 +16,7 @@ export const styles = StyleSheet.create({
   row: {flexDirection: 'row'},
   link: {...textLinkArea, paddingHorizontal: spacing.sm},
   newHand: {alignSelf: 'center'},
-  confirm: confirmRow,
-  question: confirmQuestion,
-  yes: {color: colors.ink},
+  help: {...type.caption, color: colors.muted, textAlign: 'center'},
   linkText: {
     ...type.bodyStrong,
     textAlign: 'center',

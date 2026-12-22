@@ -32,6 +32,8 @@ const RootLayout = () => {
 
       <Stack.Screen name="hand" options={{headerShown: false}} />
 
+      <Stack.Screen name="past-hand" options={{headerShown: false}} />
+
       <Stack.Screen name="decide" options={{headerShown: false, contentStyle: inkScene}} />
 
       <Stack.Screen name="result" options={{headerShown: false}} />

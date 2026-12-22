@@ -5,16 +5,22 @@ import {colors} from '@/theme';
 import {useDecks} from '@/hooks/use-decks';
 import {styles} from './decks-route.styles';
 import {DeckList} from '@/features/deck-list';
+import {PastHandList} from '@/features/past-hands';
+import {pastHandsStore} from '@/utils/past-hands-store';
+import {useStoredValue} from '@/hooks/use-stored-value';
 import {ActionButton} from '@/components/action-button';
 
-/** Decks tab (#56): every deck on the device. Tapping one plays it in Spark. */
+/** Decks tab (#56): every deck on the device, then the hands put away (#66). */
 export const DecksRoute = () => {
   const {decks, play, remove} = useDecks();
+  const pastHands = useStoredValue(pastHandsStore);
 
   const handlePlay = (id: string) => {
     play(id);
     router.push('/spark');
   };
+
+  const handleOpenHand = (id: string) => router.push({pathname: '/past-hand', params: {id}});
 
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
@@ -33,6 +39,14 @@ export const DecksRoute = () => {
         </View>
 
         <DeckList decks={decks} onRemove={remove} onPlay={handlePlay} />
+
+        {pastHands.length > 0 ? (
+          <>
+            <Text style={styles.sectionTitle}>Past hands</Text>
+
+            <PastHandList hands={pastHands} onOpen={handleOpenHand} />
+          </>
+        ) : null}
       </ScrollView>
     </SafeAreaView>
   );
