@@ -8,15 +8,11 @@ import {
   tournamentWinner,
   tournamentRunnerUp,
   decisionFromTournament,
-  restoreDecisionHistory,
 } from '@spark-deck/shared';
 import {newId} from '@/utils/new-id';
-import {createStoredValue} from '@/utils/stored-value';
 import {useStoredValue} from '@/hooks/use-stored-value';
 import {tournamentStore} from '@/utils/tournament-store';
-
-/** Every finished decision, newest first, with its gut check. */
-const historyStore = createStoredValue('decision-history:v1', restoreDecisionHistory, () => []);
+import {decisionHistoryStore} from '@/utils/decision-history-store';
 
 /**
  * Result screen state: the finished bracket's winner and runner-up. The
@@ -25,7 +21,7 @@ const historyStore = createStoredValue('decision-history:v1', restoreDecisionHis
  */
 export function useResult() {
   const tournament = useStoredValue(tournamentStore);
-  const history = useStoredValue(historyStore);
+  const history = useStoredValue(decisionHistoryStore);
 
   const winner = tournament ? tournamentWinner(tournament) : undefined;
   const runnerUp = tournament ? tournamentRunnerUp(tournament) : undefined;
@@ -34,12 +30,13 @@ export function useResult() {
   useEffect(() => {
     const decision = tournament && decisionFromTournament(tournament);
 
-    if (decision) historyStore.set((current) => recordDecision(current, decision));
+    if (decision) decisionHistoryStore.set((current) => recordDecision(current, decision));
   }, [tournament]);
 
   const setGut = useCallback(
     (gutCheck: GutCheck) => {
-      if (tournament) historyStore.set((current) => setGutCheck(current, tournament.id, gutCheck));
+      if (tournament)
+        decisionHistoryStore.set((current) => setGutCheck(current, tournament.id, gutCheck));
     },
     [tournament],
   );
