@@ -1,4 +1,5 @@
 import type {Card} from './card';
+import type {KeptCard} from './spark-session';
 
 import {z} from 'zod';
 import {CardSchema} from './card';
@@ -231,4 +232,24 @@ export const optionFromCard = ({
   const label = idea?.trim() || card.prompt;
 
   return {id, label: label.slice(0, OPTION_LABEL_MAX), card};
+};
+
+const KEPT_OPTION_PREFIX = 'kept:';
+
+/**
+ * The kept cards as options to choose between. Each is identified by its
+ * position in the hand, since the same prompt can be kept twice once the
+ * deck runs out.
+ */
+export const optionsFromHand = (hand: readonly KeptCard[]): Option[] => {
+  return hand.map(({card, idea}, index) =>
+    optionFromCard({card, idea, id: `${KEPT_OPTION_PREFIX}${index}`}),
+  );
+};
+
+/** The hand position behind an option from `optionsFromHand`, or undefined for other options. */
+export const handIndexFromOptionId = (id: string): number | undefined => {
+  return id.startsWith(KEPT_OPTION_PREFIX)
+    ? Number(id.slice(KEPT_OPTION_PREFIX.length))
+    : undefined;
 };

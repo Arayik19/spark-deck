@@ -8,11 +8,13 @@ import {
   currentMatch,
   optionFromCard,
   restoreOptions,
+  optionsFromHand,
   createTournament,
   tournamentWinner,
   restoreTournament,
   tournamentProgress,
   tournamentRunnerUp,
+  handIndexFromOptionId,
 } from './tournament';
 
 const options = (count: number): Option[] =>
@@ -203,5 +205,24 @@ describe('optionFromCard', () => {
 
   it('falls back to the prompt when no idea was written', () => {
     expect(optionFromCard({id: 'x', card, idea: '  '}).label).toBe('Combine two hobbies');
+  });
+});
+
+describe('optionsFromHand', () => {
+  const card = {id: 'c1', category: 'remix', prompt: 'Combine two hobbies'} as const;
+  const keptAt = '2026-12-22T12:00:00.000Z';
+
+  it('gives each kept card its own id, even when a prompt was kept twice', () => {
+    const kept = optionsFromHand([
+      {card, idea: 'Pottery podcast', keptAt},
+      {card, idea: '', keptAt},
+    ]);
+
+    expect(kept.map((option) => option.label)).toEqual(['Pottery podcast', 'Combine two hobbies']);
+    expect(kept.map((option) => handIndexFromOptionId(option.id))).toEqual([0, 1]);
+  });
+
+  it('finds no hand position for an option typed in by hand', () => {
+    expect(handIndexFromOptionId('manual:abc')).toBeUndefined();
   });
 });

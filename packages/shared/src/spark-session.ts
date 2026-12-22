@@ -6,6 +6,9 @@ import {CardSchema} from './card';
 
 export const KEPT_IDEA_MAX = 200;
 
+/** Drawing stops at this many kept cards: enough to choose from, few enough to finish. */
+export const HAND_LIMIT = 5;
+
 /** A card the user kept, with the idea they jotted down for it. */
 export const KeptCardSchema = z.object({
   idea: z.string().trim().max(KEPT_IDEA_MAX),
@@ -82,6 +85,9 @@ const advance = (session: SparkSession, deck: Deck, random: Random): SparkSessio
   return {...session, position: 0, order};
 };
 
+/** Hands saved before the limit existed can hold more than HAND_LIMIT cards. */
+export const isHandFull = (session: SparkSession): boolean => session.hand.length >= HAND_LIMIT;
+
 export const discardCard = (
   session: SparkSession,
   deck: Deck,
@@ -90,12 +96,15 @@ export const discardCard = (
   return advance(session, deck, random);
 };
 
+/** Moves the top card into the hand. A full hand stays as it is. */
 export const keepCard = (
   session: SparkSession,
   deck: Deck,
   {idea, now = new Date()}: {idea: string; now?: Date},
   random: Random = Math.random,
 ): SparkSession => {
+  if (isHandFull(session)) return session;
+
   const card = currentCard(session, deck);
 
   if (!card) return advance(session, deck, random);
@@ -115,6 +124,9 @@ export const removeKeptCard = (session: SparkSession, index: number): SparkSessi
 
   return {...session, hand: session.hand.filter((_, i) => i !== index)};
 };
+
+/** Empties the hand for a new round. The pile carries on where it was. */
+export const clearHand = (session: SparkSession): SparkSession => ({...session, hand: []});
 
 /**
  * Rebuilds a session saved on the device. Returns null when the saved data is

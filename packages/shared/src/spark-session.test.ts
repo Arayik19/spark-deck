@@ -4,6 +4,9 @@ import {it, expect, describe} from 'vitest';
 import {
   shuffle,
   keepCard,
+  clearHand,
+  HAND_LIMIT,
+  isHandFull,
   currentCard,
   discardCard,
   removeKeptCard,
@@ -119,6 +122,37 @@ describe('restoreSparkSession', () => {
   it('resets a position past the end of the pile', () => {
     const restored = restoreSparkSession({...saved, position: 99}, deck);
     expect(restored?.position).toBe(0);
+  });
+});
+
+describe('hand limit', () => {
+  const fullHand = () => {
+    let session = createSparkSession(deck, keepOrder);
+
+    for (let i = 0; i < HAND_LIMIT; i++) {
+      expect(isHandFull(session)).toBe(false);
+      session = keepCard(session, deck, {now, idea: `idea ${i}`}, keepOrder);
+    }
+
+    return session;
+  };
+
+  it('is full once HAND_LIMIT cards are kept', () => {
+    expect(isHandFull(fullHand())).toBe(true);
+  });
+
+  it('does not keep another card or move the pile when full', () => {
+    const session = fullHand();
+    expect(keepCard(session, deck, {now, idea: 'one too many'})).toBe(session);
+  });
+
+  it('has room again after a card is removed', () => {
+    expect(isHandFull(removeKeptCard(fullHand(), 0))).toBe(false);
+  });
+
+  it('clearHand empties the hand and leaves the pile alone', () => {
+    const session = fullHand();
+    expect(clearHand(session)).toEqual({...session, hand: []});
   });
 });
 
