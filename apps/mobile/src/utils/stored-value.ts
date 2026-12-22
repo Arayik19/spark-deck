@@ -2,6 +2,8 @@ import {storage} from './storage';
 
 export type StoredValue<T> = {
   get: () => T;
+  /** Deletes the saved value; the next read gets the fallback. */
+  clear: () => void;
   set: (next: T | ((current: T) => T)) => void;
   subscribe: (listener: () => void) => () => void;
 };
@@ -59,6 +61,12 @@ export const createStoredValue = <T>(
     listeners.forEach((listener) => listener());
   };
 
+  const clear = () => {
+    loaded = false;
+    storage.remove(key);
+    listeners.forEach((listener) => listener());
+  };
+
   const subscribe = (listener: () => void) => {
     listeners.add(listener);
 
@@ -67,5 +75,5 @@ export const createStoredValue = <T>(
     };
   };
 
-  return {get, set, subscribe};
+  return {get, set, clear, subscribe};
 };
