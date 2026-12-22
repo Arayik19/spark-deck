@@ -41,6 +41,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: apps/mobile/dist
+          # The fonts are exported under assets/__node_modules/.pnpm.
+          include-hidden-files: true
 
       - id: deploy
         uses: actions/deploy-pages@v5
