@@ -2,11 +2,13 @@ import type {Option} from '@spark-deck/shared';
 
 import {useCallback} from 'react';
 import {
-  optionFromCard,
+  isHandFull,
   removeKeptCard,
   restoreOptions,
+  optionsFromHand,
   createTournament,
   OPTION_LABEL_MAX,
+  handIndexFromOptionId,
 } from '@spark-deck/shared';
 import {newId} from '@/utils/new-id';
 import {useActiveDeck} from '@/hooks/use-active-deck';
@@ -15,8 +17,6 @@ import {useStoredValue} from '@/hooks/use-stored-value';
 import {tournamentStore} from '@/utils/tournament-store';
 import {sparkSessionStore} from '@/utils/spark-session-store';
 
-const KEPT_PREFIX = 'kept:';
-
 /** Options typed in on the Hand screen, for choices that don't start from a prompt. */
 const manualOptionsStore = createStoredValue<Option[]>(
   'manual-options:v1',
@@ -24,20 +24,13 @@ const manualOptionsStore = createStoredValue<Option[]>(
   () => [],
 );
 
-/**
- * Hand screen state: the cards kept in Spark plus options typed in by hand.
- * Kept cards are identified by their position in the hand, since the same
- * prompt can be kept twice once the deck runs out.
- */
+/** Hand screen state: the cards kept in Spark plus options typed in by hand. */
 export const useHand = () => {
   const sparkStore = sparkSessionStore(useActiveDeck());
   const session = useStoredValue(sparkStore);
   const manual = useStoredValue(manualOptionsStore);
 
-  const kept = session.hand.map((item, index) =>
-    optionFromCard({id: `${KEPT_PREFIX}${index}`, card: item.card, idea: item.idea}),
-  );
-  const options = [...kept, ...manual];
+  const options = [...optionsFromHand(session.hand), ...manual];
 
   const add = useCallback((label: string) => {
     const trimmed = label.trim().slice(0, OPTION_LABEL_MAX);
@@ -49,8 +42,9 @@ export const useHand = () => {
 
   const remove = useCallback(
     (id: string) => {
-      if (id.startsWith(KEPT_PREFIX)) {
-        const index = Number(id.slice(KEPT_PREFIX.length));
+      const index = handIndexFromOptionId(id);
+
+      if (index !== undefined) {
         sparkStore.set((current) => removeKeptCard(current, index));
       } else {
         manualOptionsStore.set((current) => current.filter((option) => option.id !== id));
@@ -70,5 +64,5 @@ export const useHand = () => {
     return true;
   };
 
-  return {options, add, remove, startDecision};
+  return {options, isFull: isHandFull(session), add, remove, startDecision};
 };

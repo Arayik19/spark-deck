@@ -8,8 +8,16 @@ import {HandGrid, AddOption} from '@/features/hand-grid';
 import {type, radii, colors, borders, spacing, touchTarget} from '@/theme';
 
 export const HandRoute = () => {
-  const {options, add, remove, startDecision} = useHand();
+  const {options, isFull, add, remove, startDecision} = useHand();
   const canChoose = options.length >= 2;
+
+  let subtitle = 'You need at least two cards to choose between.';
+
+  if (isFull) {
+    subtitle = 'Your hand is full. Pick a winner, or remove a card to draw another.';
+  } else if (canChoose) {
+    subtitle = 'Play these head-to-head until one is left.';
+  }
 
   const handleChoose = () => {
     if (startDecision()) router.push('/decide');
@@ -43,11 +51,7 @@ export const HandRoute = () => {
         </View>
 
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
-          <Text style={styles.subtitle}>
-            {canChoose
-              ? 'Play these head-to-head until one is left.'
-              : 'You need at least two cards to choose between.'}
-          </Text>
+          <Text style={styles.subtitle}>{subtitle}</Text>
 
           <HandGrid options={options} onRemove={remove} />
 
@@ -55,12 +59,12 @@ export const HandRoute = () => {
         </ScrollView>
 
         <View style={styles.footer}>
-          <ActionButton label="Draw more cards" onPress={handleDrawMore} />
+          {isFull ? null : <ActionButton label="Draw more cards" onPress={handleDrawMore} />}
 
           <ActionButton
             color={colors.orange}
+            label="Pick a winner"
             isDisabled={!canChoose}
-            label="Choose between these"
             onPress={handleChoose}
           />
         </View>

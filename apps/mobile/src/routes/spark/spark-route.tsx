@@ -2,12 +2,19 @@ import {router} from 'expo-router';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Text, View, Pressable, StyleSheet, KeyboardAvoidingView} from 'react-native';
 import {goBack} from '@/utils/go-back';
-import {SparkPile} from '@/features/spark-pile';
 import {useSparkSession} from './use-spark-session';
-import {type, radii, colors, borders, spacing, touchTarget} from '@/theme';
+import {FullHand, SparkPile} from '@/features/spark-pile';
+import {type, colors, spacing, touchTarget} from '@/theme';
 
 export const SparkRoute = () => {
-  const {card, hand, position, pileSize, keep, discard} = useSparkSession();
+  const {card, kept, isFull, position, pileSize, keep, discard, startNewHand, startDecision} =
+    useSparkSession();
+
+  const handleChoose = () => {
+    if (startDecision()) router.push('/decide');
+  };
+
+  const handleOpenHand = () => router.push('/hand');
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
@@ -30,24 +37,28 @@ export const SparkRoute = () => {
 
           <Text style={styles.title}>Spark</Text>
 
-          <Pressable
-            hitSlop={8}
-            accessibilityRole="button"
-            accessibilityLabel={`${hand.length} kept. Open your hand`}
-            onPress={() => router.push('/hand')}
-            style={({pressed}) => [styles.kept, pressed && styles.keptPressed]}
-          >
-            <Text style={styles.keptText}>Kept {hand.length}</Text>
-          </Pressable>
+          <View style={styles.back} />
         </View>
 
-        <SparkPile
-          card={card}
-          total={pileSize}
-          position={position}
-          onKeep={keep}
-          onDiscard={discard}
-        />
+        {isFull ? (
+          <FullHand
+            kept={kept}
+            onChoose={handleChoose}
+            onOpenHand={handleOpenHand}
+            onStartNewHand={startNewHand}
+          />
+        ) : (
+          <SparkPile
+            card={card}
+            total={pileSize}
+            position={position}
+            keptCount={kept.length}
+            onKeep={keep}
+            onDiscard={discard}
+            onChoose={handleChoose}
+            onOpenHand={handleOpenHand}
+          />
+        )}
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -63,17 +74,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xl,
     paddingVertical: spacing.sm,
   },
-  back: {minHeight: touchTarget, justifyContent: 'center'},
+  back: {minWidth: 48, minHeight: touchTarget, justifyContent: 'center'},
   backText: {...type.bodyStrong, color: colors.ink},
   title: {...type.heading, color: colors.ink},
-  kept: {
-    backgroundColor: colors.orange,
-    borderWidth: borders.width,
-    borderColor: borders.color,
-    borderRadius: radii.pill,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
-  },
-  keptPressed: {opacity: 0.7},
-  keptText: {...type.label, color: colors.ink},
 });
