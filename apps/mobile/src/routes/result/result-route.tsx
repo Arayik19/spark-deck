@@ -1,14 +1,18 @@
-import {router} from 'expo-router';
+import {router, useLocalSearchParams} from 'expo-router';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Text, View, ScrollView, StyleSheet} from 'react-native';
+import {Text, View, Pressable, ScrollView, StyleSheet} from 'react-native';
+import {goBack} from '@/utils/go-back';
 import {useResult} from './use-result';
 import {GutCheck} from '@/features/gut-check';
 import {OptionCard} from '@/components/option-card';
 import {ActionButton} from '@/components/action-button';
-import {type, radii, colors, borders, spacing} from '@/theme';
+import {type, radii, colors, borders, spacing, touchTarget} from '@/theme';
 
 export const ResultRoute = () => {
   const {winner, runnerUp, gutCheck, setGut, replay, rematch} = useResult();
+  // Opened from the Profile history, where the way out is back, not on.
+  const {from} = useLocalSearchParams<{from?: string}>();
+  const isPast = from === 'profile';
 
   const handleReplay = () => {
     replay();
@@ -37,6 +41,18 @@ export const ResultRoute = () => {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
+      {isPast ? (
+        <Pressable
+          hitSlop={8}
+          style={styles.back}
+          accessibilityLabel="Back"
+          accessibilityRole="button"
+          onPress={goBack}
+        >
+          <Text style={styles.backText}>Back</Text>
+        </Pressable>
+      ) : null}
+
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.pill}>
           <Text style={styles.pillText}>Winner</Text>
@@ -67,6 +83,14 @@ export const ResultRoute = () => {
 
 const styles = StyleSheet.create({
   safe: {flex: 1, backgroundColor: colors.paper},
+  back: {
+    minHeight: touchTarget,
+    alignSelf: 'flex-start',
+    justifyContent: 'center',
+    marginTop: spacing.sm,
+    marginHorizontal: spacing.xl,
+  },
+  backText: {...type.bodyStrong, color: colors.ink},
   content: {padding: spacing.xl, gap: spacing.lg},
   pill: {
     alignSelf: 'flex-start',
