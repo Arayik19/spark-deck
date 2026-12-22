@@ -5,8 +5,10 @@ import {it, expect, describe} from 'vitest';
 import {pickWinner, createTournament} from './tournament';
 import {
   setGutCheck,
+  gutCheckCounts,
   recordDecision,
   DECISION_HISTORY_MAX,
+  tournamentFromDecision,
   decisionFromTournament,
   restoreDecisionHistory,
 } from './decision';
@@ -75,6 +77,20 @@ describe('decision history', () => {
     const next = setGutCheck(history, 'two', 'letDown');
 
     expect(next.map((d) => d.gutCheck)).toEqual([undefined, 'letDown']);
+  });
+
+  it('counts each gut check and skips unanswered decisions', () => {
+    let history = ['one', 'two', 'three', 'four'].map(decision);
+    history = setGutCheck(history, 'one', 'relieved');
+    history = setGutCheck(history, 'two', 'relieved');
+    history = setGutCheck(history, 'three', 'letDown');
+
+    expect(gutCheckCounts(history)).toEqual({relieved: 2, unsure: 0, letDown: 1});
+    expect(gutCheckCounts([])).toEqual({relieved: 0, unsure: 0, letDown: 0});
+  });
+
+  it('turns a decision back into its finished bracket', () => {
+    expect(tournamentFromDecision(decision('one'))).toEqual(finished('one'));
   });
 
   it('restores saved history and drops broken entries', () => {

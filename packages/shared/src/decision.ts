@@ -63,6 +63,22 @@ export function setGutCheck(
   return history.map((decision) => (decision.id === id ? {...decision, gutCheck} : decision));
 }
 
+/** How many decisions got each gut check. Unanswered ones count for none. */
+export const gutCheckCounts = (history: readonly Decision[]): Record<GutCheck, number> => {
+  const counts: Record<GutCheck, number> = {relieved: 0, unsure: 0, letDown: 0};
+
+  for (const {gutCheck} of history) {
+    if (gutCheck) counts[gutCheck] += 1;
+  }
+
+  return counts;
+};
+
+/** The finished bracket behind a decision, so its result can be opened again. */
+export const tournamentFromDecision = ({id, rounds, options}: Decision): Tournament => {
+  return {id, rounds, options};
+};
+
 /** Rebuilds the saved history, dropping any entry that is no longer valid. */
 export function restoreDecisionHistory(saved: unknown): Decision[] | null {
   if (!Array.isArray(saved)) return null;
