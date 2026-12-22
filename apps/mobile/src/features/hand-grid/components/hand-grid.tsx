@@ -6,13 +6,14 @@ import {OptionCard} from '@/components/option-card';
 
 type HandGridProps = {
   options: Option[];
-  onRemove: (id: string) => void;
+  /** Leave out for a hand that can't be changed. */
+  onRemove?: (id: string) => void;
 };
 
 // A gentle alternating tilt, like cards fanned on a table.
 const TILTS = [-2, 1.5, 1, -1.5];
 
-/** Kept ideas and typed-in options in two columns, each with a Remove button. */
+/** Kept ideas and typed-in options in two columns, with Remove buttons if they can go. */
 export const HandGrid = ({options, onRemove}: HandGridProps) => {
   if (options.length === 0) {
     return (
@@ -30,15 +31,17 @@ export const HandGrid = ({options, onRemove}: HandGridProps) => {
         <View key={option.id} style={styles.cell}>
           <OptionCard option={option} tilt={TILTS[index % TILTS.length]} />
 
-          <Pressable
-            hitSlop={4}
-            style={styles.remove}
-            accessibilityRole="button"
-            accessibilityLabel={`Remove ${option.label}`}
-            onPress={() => onRemove(option.id)}
-          >
-            <Text style={styles.removeText}>Remove</Text>
-          </Pressable>
+          {onRemove ? (
+            <Pressable
+              hitSlop={4}
+              style={styles.remove}
+              accessibilityRole="button"
+              accessibilityLabel={`Remove ${option.label}`}
+              onPress={() => onRemove(option.id)}
+            >
+              <Text style={styles.removeText}>Remove</Text>
+            </Pressable>
+          ) : null}
         </View>
       ))}
     </View>

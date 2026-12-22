@@ -1,24 +1,13 @@
 import type {Decision} from '@spark-deck/shared';
 
 import {Text, View, Pressable} from 'react-native';
+import {formatDay} from '@/utils/format-day';
 import {GUT_CHECK_LABELS} from '@/constants/gut-check';
 import {styles, pillColors} from './decision-list.styles';
 
 type DecisionListProps = {
   decisions: Decision[];
   onOpen: (decision: Decision) => void;
-};
-
-/** "22 Dec", with the year only when it isn't this one. */
-const formatDay = (iso: string) => {
-  const date = new Date(iso);
-  const isThisYear = date.getFullYear() === new Date().getFullYear();
-
-  return date.toLocaleDateString(undefined, {
-    day: 'numeric',
-    month: 'short',
-    year: isThisYear ? undefined : 'numeric',
-  });
 };
 
 /** Past decisions, newest first: what won, what it beat and how it felt. */
