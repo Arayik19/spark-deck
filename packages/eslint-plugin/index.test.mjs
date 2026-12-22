@@ -203,6 +203,12 @@ tester.run('arrow-functions', plugin.rules['arrow-functions'], {
     'function count() { return arguments.length; }',
     'function Deck() { return new.target; }',
     'function size(this: Deck) {}',
+    {code: 'function Card() { return <this.Tag />; }', filename: 'card.tsx'},
+    // Arrow functions can't be constructors.
+    'function Deck() {}\nnew Deck();',
+    'const Deck = function () {};\nnew Deck();',
+    'function Deck() {}\nDeck.prototype.size = 1;',
+    'function Deck() {}\nconst isDeck = (value) => value instanceof Deck;',
     // Overloads and assertion functions need a declaration in TypeScript.
     'function pick(a: string): string;\nfunction pick(a: number): number;\nfunction pick(a: any) { return a; }',
     'export function pick(a: string): string;\nexport function pick(a: any) { return a; }',
@@ -258,7 +264,31 @@ tester.run('arrow-functions', plugin.rules['arrow-functions'], {
       output: 'const countdown = (n) => { if (n) countdown(n - 1); };',
       errors: [{messageId: 'useArrow'}],
     },
+    {
+      // A property that happens to be called `arguments`.
+      code: 'function count(call) { return call.arguments.length; }',
+      output: 'const count = (call) => { return call.arguments.length; };',
+      errors: [{messageId: 'useArrow'}],
+    },
+    {
+      // A class field's `this` is the instance, not the function around the class.
+      code: 'function make() { return class { a = 1; b = this.a; }; }',
+      output: 'const make = () => { return class { a = 1; b = this.a; }; };',
+      errors: [{messageId: 'useArrow'}],
+    },
     // Reported without a fix, because the fix could change behaviour.
+    // The comment would swallow the arrow.
+    {
+      code: 'function add() // why\n{ return 1; }',
+      output: null,
+      errors: [{messageId: 'useArrow'}],
+    },
+    // Another case can call it without running this one.
+    {
+      code: 'switch (x) { case 1: function a() {} break; default: a(); }',
+      output: null,
+      errors: [{messageId: 'useArrow'}],
+    },
     // A const is not hoisted.
     {code: 'start();\nfunction start() {}', output: null, errors: [{messageId: 'useArrow'}]},
     // The name would be lost.
