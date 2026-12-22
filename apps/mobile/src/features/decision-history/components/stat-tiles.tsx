@@ -22,7 +22,13 @@ export const StatTiles = ({stats}: StatTilesProps) => {
 
 const styles = StyleSheet.create({
   row: {flexDirection: 'row', gap: spacing.md},
-  tile: {...cardSurface, flex: 1, padding: spacing.md, boxShadow: shadows.small},
+  tile: {
+    ...cardSurface,
+    flex: 1,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.sm,
+    boxShadow: shadows.small,
+  },
   value: {...type.title, color: colors.ink},
   label: {...type.caption, color: colors.muted},
 });

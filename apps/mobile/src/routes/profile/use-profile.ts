@@ -21,7 +21,7 @@ export const useProfile = () => {
   const stats = [
     // The history drops its oldest entries at the cap, so the real count may be higher.
     {label: 'Decisions', value: decided < DECISION_HISTORY_MAX ? `${decided}` : `${decided}+`},
-    {label: 'Ideas kept', value: `${kept}`},
+    {label: 'Ideas in hand', value: `${kept}`},
     {label: 'Relieved', value: `${gutCheckCounts(decisions).relieved}`},
   ];
 
