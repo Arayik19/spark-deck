@@ -1,8 +1,8 @@
 import type {Option} from '@spark-deck/shared';
 
-import {Text, View, Pressable, StyleSheet} from 'react-native';
+import {Text, View, Pressable} from 'react-native';
+import {styles} from './hand-grid.styles';
 import {OptionCard} from '@/components/option-card';
-import {type, radii, colors, borders, spacing, touchTarget} from '@/theme';
 
 type HandGridProps = {
   options: Option[];
@@ -44,24 +44,3 @@ export const HandGrid = ({options, onRemove}: HandGridProps) => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  grid: {flexDirection: 'row', flexWrap: 'wrap', gap: spacing.lg},
-  // Two columns: each cell takes half the row minus half the gap.
-  cell: {width: '47%', flexGrow: 1, gap: spacing.sm},
-  remove: {
-    minHeight: touchTarget,
-    alignSelf: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.md,
-  },
-  removeText: {...type.caption, color: colors.muted, textDecorationLine: 'underline'},
-  empty: {
-    borderWidth: borders.width,
-    borderColor: borders.color,
-    borderStyle: 'dashed',
-    borderRadius: radii.card,
-    padding: spacing.xl,
-  },
-  emptyText: {...type.body, color: colors.muted, textAlign: 'center'},
-});

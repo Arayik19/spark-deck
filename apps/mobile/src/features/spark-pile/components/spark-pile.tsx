@@ -4,13 +4,14 @@ import type {SwipeDirection, SwipeableCardHandle} from '@/components/swipeable-c
 import {useRef, useState} from 'react';
 import * as Haptics from 'expo-haptics';
 import {KEPT_IDEA_MAX} from '@spark-deck/shared';
-import {Text, View, TextInput, StyleSheet, useWindowDimensions} from 'react-native';
+import {Text, View, TextInput, useWindowDimensions} from 'react-native';
+import {colors} from '@/theme';
 import {HandTray} from './hand-tray';
+import {styles} from './spark-pile.styles';
 import {PromptCard} from '@/components/prompt-card';
 import {ActionButton} from '@/components/action-button';
 import {SwipeableCard} from '@/components/swipeable-card';
 import {useKeyboardVisible} from '../hooks/use-keyboard-visible';
-import {type, radii, colors, borders, spacing, cardSurface, touchTarget} from '@/theme';
 
 // Below this window height (small phones, and the web demo's phone frame on a
 // laptop) the card gives up its playing-card proportions and some margin, so
@@ -153,35 +154,3 @@ export const SparkPile = ({
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  flex: {flex: 1},
-  stage: {flex: 1, padding: spacing.xl, justifyContent: 'center'},
-  stageCompact: {paddingTop: spacing.sm, paddingBottom: spacing.md},
-  // The pile is sized by the available height so the card never pushes the
-  // input and buttons off small screens.
-  pile: {height: '100%', maxWidth: '100%', aspectRatio: 0.72, alignSelf: 'center'},
-  pileCompact: {width: '100%', aspectRatio: undefined},
-  backCard: {...cardSurface, ...StyleSheet.absoluteFill, borderRadius: radii.cardLarge},
-  backCardFar: {backgroundColor: colors.orange, transform: [{rotate: '5deg'}]},
-  backCardNear: {backgroundColor: colors.blue, transform: [{rotate: '-3deg'}]},
-  topCard: {height: '100%'},
-  topCardCompact: {padding: spacing.lg, gap: spacing.sm},
-  controls: {gap: spacing.md, paddingHorizontal: spacing.xl, paddingBottom: spacing.lg},
-  controlsCompact: {gap: spacing.sm},
-  field: {gap: spacing.xs},
-  fieldLabel: {...type.bodyStrong, color: colors.ink},
-  fieldHelp: {...type.caption, color: colors.muted},
-  input: {
-    ...type.body,
-    marginTop: spacing.xs,
-    minHeight: touchTarget + 8,
-    paddingHorizontal: spacing.lg,
-    color: colors.ink,
-    backgroundColor: colors.white,
-    borderWidth: borders.width,
-    borderColor: borders.color,
-    borderRadius: radii.sm,
-  },
-  buttons: {flexDirection: 'row', gap: spacing.lg},
-});

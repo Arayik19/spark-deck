@@ -1,8 +1,9 @@
 import type {Card} from '@spark-deck/shared';
 
-import {View, Text, StyleSheet, ActivityIndicator} from 'react-native';
+import {View, Text, ActivityIndicator} from 'react-native';
+import {colors} from '@/theme';
 import {DealtCard} from './dealt-card';
-import {type, colors, spacing} from '@/theme';
+import {styles} from './deal-table.styles';
 
 type DealTableProps = {
   cards: Card[];
@@ -36,12 +37,3 @@ export const DealTable = ({cards, isDealing}: DealTableProps) => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  table: {gap: spacing.xl},
-  grid: {flexDirection: 'row', flexWrap: 'wrap', gap: spacing.lg},
-  // Two columns: each cell takes half the row minus half the gap.
-  cell: {width: '47%', flexGrow: 1},
-  dealing: {flexDirection: 'row', alignItems: 'center', gap: spacing.sm, alignSelf: 'center'},
-  dealingText: {...type.bodyStrong, color: colors.muted},
-});

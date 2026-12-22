@@ -1,8 +1,9 @@
 import {router} from 'expo-router';
+import {Text, View, ScrollView} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Text, View, ScrollView, StyleSheet} from 'react-native';
+import {colors} from '@/theme';
 import {useDecks} from '@/hooks/use-decks';
-import {type, colors, spacing} from '@/theme';
+import {styles} from './decks-route.styles';
 import {DeckList} from '@/features/deck-list';
 import {ActionButton} from '@/components/action-button';
 
@@ -36,11 +37,3 @@ export const DecksRoute = () => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  safe: {flex: 1, backgroundColor: colors.paper},
-  content: {padding: spacing.xl, gap: spacing.lg},
-  title: {...type.display, color: colors.ink},
-  subtitle: {...type.body, color: colors.muted, marginTop: -spacing.sm},
-  row: {flexDirection: 'row', marginBottom: spacing.sm},
-});

@@ -1,9 +1,9 @@
 import type {DeckSummary} from '@/hooks/use-decks';
 
 import {useState} from 'react';
-import {Text, View, Pressable, StyleSheet} from 'react-native';
+import {Text, View, Pressable} from 'react-native';
+import {styles} from './deck-list.styles';
 import {DeckCard} from '@/components/deck-card';
-import {type, colors, spacing, touchTarget} from '@/theme';
 
 type DeckListProps = {
   decks: DeckSummary[];
@@ -70,18 +70,3 @@ export const DeckList = ({decks, onPlay, onRemove}: DeckListProps) => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  list: {gap: spacing.lg},
-  item: {gap: spacing.sm},
-  action: {
-    minHeight: touchTarget,
-    alignSelf: 'flex-end',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.sm,
-  },
-  actionText: {...type.caption, color: colors.muted, textDecorationLine: 'underline'},
-  yes: {color: colors.ink},
-  confirm: {flexDirection: 'row', alignItems: 'center', gap: spacing.xs},
-  question: {...type.caption, flex: 1, color: colors.ink},
-});

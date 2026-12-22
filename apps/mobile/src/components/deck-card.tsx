@@ -1,5 +1,5 @@
-import {Text, View, Pressable, StyleSheet} from 'react-native';
-import {type, radii, colors, borders, shadows, spacing, cardSurface} from '@/theme';
+import {Text, View, Pressable} from 'react-native';
+import {styles} from './deck-card.styles';
 
 type DeckCardProps = {
   title: string;
@@ -40,40 +40,3 @@ export const DeckCard = ({title, isActive, cardCount, keptCount, onPress}: DeckC
     </Pressable>
   );
 };
-
-const styles = StyleSheet.create({
-  card: {
-    ...cardSurface,
-    gap: spacing.lg,
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: spacing.lg,
-  },
-  pressed: {boxShadow: shadows.small, transform: [{translateX: 3}, {translateY: 3}]},
-  back: {
-    width: 44,
-    height: 60,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.blue,
-    borderWidth: borders.width,
-    borderColor: borders.color,
-    borderRadius: radii.sm,
-    transform: [{rotate: '-4deg'}],
-  },
-  backActive: {backgroundColor: colors.orange},
-  count: {...type.heading, color: colors.white},
-  countActive: {color: colors.ink},
-  text: {flex: 1, gap: spacing.xs},
-  title: {...type.heading, color: colors.ink},
-  details: {...type.caption, color: colors.muted},
-  pill: {
-    backgroundColor: colors.orange,
-    borderWidth: borders.width,
-    borderColor: borders.color,
-    borderRadius: radii.pill,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 2,
-  },
-  pillText: {...type.label, fontSize: 10, color: colors.ink},
-});

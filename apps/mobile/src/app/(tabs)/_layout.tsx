@@ -3,7 +3,8 @@ import type {SymbolViewProps} from 'expo-symbols';
 
 import {SymbolView} from 'expo-symbols';
 import {Tabs} from 'expo-router/js-tabs';
-import {fonts, colors, borders} from '@/theme';
+import {colors} from '@/theme';
+import {tabBar, paperScene, tabBarLabel} from '@/styles/navigation';
 
 type IconName = SymbolViewProps['name'];
 
@@ -27,17 +28,11 @@ const TabsLayout = () => {
     <Tabs
       screenOptions={{
         headerShown: false,
-        sceneStyle: {backgroundColor: colors.paper},
+        sceneStyle: paperScene,
         tabBarActiveTintColor: colors.blue,
         tabBarInactiveTintColor: colors.muted,
-        tabBarLabelStyle: {fontFamily: fonts.bodySemiBold, fontSize: 11},
-        tabBarStyle: {
-          backgroundColor: colors.white,
-          // A top border eats into the bar's fixed height and clips the
-          // labels, so the ink rule is drawn as a zero-blur shadow instead.
-          borderTopWidth: 0,
-          boxShadow: `0 -${borders.width}px 0 ${borders.color}`,
-        },
+        tabBarLabelStyle: tabBarLabel,
+        tabBarStyle: tabBar,
       }}
     >
       <Tabs.Screen name="index" options={{title: 'Home', tabBarIcon: tabIcon(icons.home)}} />

@@ -12,6 +12,7 @@ src/
 ├── types/        project-wide types
 ├── utils/        project-wide utils
 ├── constants/    project-wide constants
+├── styles/       styles shared by components
 └── theme.ts      design tokens
 ```
 
@@ -46,7 +47,9 @@ Navigator config (`_layout.tsx`) stays in `app/`.
 
 ### 4. Shared folders are for code used in two or more places
 
-Move code up to `components/`, `hooks/`, `types/`, `utils/` or `constants/` once a second route or feature needs it. Until then it stays in the feature.
+Move code up to `components/`, `hooks/`, `types/`, `utils/`, `constants/` or `styles/` once a second route or feature needs it. Until then it stays in the feature.
+
+A component's own styles sit next to it in `<component>.styles.ts`. See `rules/styles.md`.
 
 ### Correct
 

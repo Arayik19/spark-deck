@@ -1,5 +1,5 @@
-import {Text, View, StyleSheet} from 'react-native';
-import {type, colors, shadows, spacing, cardSurface} from '@/theme';
+import {Text, View} from 'react-native';
+import {styles} from './stat-tiles.styles';
 
 type StatTilesProps = {
   stats: {label: string; value: string}[];
@@ -19,16 +19,3 @@ export const StatTiles = ({stats}: StatTilesProps) => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  row: {flexDirection: 'row', gap: spacing.md},
-  tile: {
-    ...cardSurface,
-    flex: 1,
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.sm,
-    boxShadow: shadows.small,
-  },
-  value: {...type.title, color: colors.ink},
-  label: {...type.caption, color: colors.muted},
-});

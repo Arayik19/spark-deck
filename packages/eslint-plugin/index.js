@@ -598,6 +598,117 @@ const arrowFunctions = {
   },
 };
 
+// Separate style files (rules/styles.md).
+
+const STYLE_FILE = /(\.styles\.ts|(^|[\\/])src[\\/]styles[\\/].+\.ts)$/;
+const STYLE_NAME = /^style$|Style$/;
+
+/** The object literals a style value can end up being. */
+const styleObjects = (node) => {
+  switch (node?.type) {
+    case 'ObjectExpression':
+      return [node];
+    case 'ArrayExpression':
+      return node.elements.flatMap(styleObjects);
+    case 'LogicalExpression':
+      return [node.left, node.right].flatMap(styleObjects);
+    case 'ConditionalExpression':
+      return [node.consequent, node.alternate].flatMap(styleObjects);
+    case 'ArrowFunctionExpression':
+      return styleObjects(node.body);
+    case 'TSAsExpression':
+    case 'JSXExpressionContainer':
+      return styleObjects(node.expression);
+    default:
+      return [];
+  }
+};
+
+/** @type {import('eslint').Rule.RuleModule} */
+const separateStyles = {
+  meta: {
+    type: 'suggestion',
+    docs: {description: 'Keep styles out of component files (rules/styles.md)'},
+    schema: [],
+    messages: {
+      create:
+        'Create styles in a `<component>.styles.ts` file next to the component, or in src/styles/ when several components share them.',
+      inline:
+        'This style never changes, so move it to the `.styles.ts` file. Only values worked out while rendering stay inline.',
+    },
+  },
+  create(context) {
+    if (STYLE_FILE.test(context.filename)) return {};
+
+    const sourceCode = context.sourceCode;
+
+    /** Imported, global or declared at the top of the file, so the same on every render. */
+    const isFileLevel = (identifier) => {
+      for (let scope = sourceCode.getScope(identifier); scope; scope = scope.upper) {
+        if (scope.set.has(identifier.name)) {
+          return scope.type === 'module' || scope.type === 'global';
+        }
+      }
+
+      return true;
+    };
+
+    const isFixed = (node) => {
+      switch (node?.type) {
+        case 'Literal':
+          return true;
+        case 'Identifier':
+          return isFileLevel(node);
+        case 'TemplateLiteral':
+          return node.expressions.every(isFixed);
+        case 'UnaryExpression':
+        case 'SpreadElement':
+          return isFixed(node.argument);
+        case 'BinaryExpression':
+          return isFixed(node.left) && isFixed(node.right);
+        case 'MemberExpression':
+          return isFixed(node.object) && (!node.computed || isFixed(node.property));
+        case 'ArrayExpression':
+          return node.elements.every(isFixed);
+        case 'ObjectExpression':
+          return node.properties.every(isFixed);
+        case 'Property':
+          return isFixed(node.value) && (!node.computed || isFixed(node.key));
+        default:
+          return false;
+      }
+    };
+
+    const checkStyle = (name, value) => {
+      if (!STYLE_NAME.test(name)) return;
+
+      for (const node of styleObjects(value)) {
+        if (node.properties.length > 0 && isFixed(node)) {
+          context.report({node, messageId: 'inline'});
+        }
+      }
+    };
+
+    return {
+      CallExpression(node) {
+        const {callee} = node;
+
+        if (callee.type !== 'MemberExpression' || callee.property.name !== 'create') return;
+
+        const owner = callee.object.property ?? callee.object;
+
+        if (owner.name === 'StyleSheet') context.report({node, messageId: 'create'});
+      },
+      JSXAttribute(node) {
+        checkStyle(node.name.name, node.value);
+      },
+      'ObjectExpression > Property'(node) {
+        checkStyle(keyName(node.key), node.value);
+      },
+    };
+  },
+};
+
 module.exports = {
   meta: {name: '@spark-deck/eslint-plugin'},
   rules: {
@@ -605,5 +716,6 @@ module.exports = {
     'import-groups': importGroups,
     'no-default-export': noDefaultExport,
     'prop-order': propOrder,
+    'separate-styles': separateStyles,
   },
 };

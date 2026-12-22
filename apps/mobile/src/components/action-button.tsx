@@ -1,7 +1,8 @@
 import type {ColorValue} from 'react-native';
 
-import {Text, Pressable, StyleSheet} from 'react-native';
-import {type, radii, colors, borders, shadows, spacing, touchTarget} from '@/theme';
+import {Text, Pressable} from 'react-native';
+import {colors} from '@/theme';
+import {styles} from './action-button.styles';
 
 type ActionButtonProps = {
   label: string;
@@ -36,20 +37,3 @@ export const ActionButton = ({
     </Pressable>
   );
 };
-
-const styles = StyleSheet.create({
-  button: {
-    flex: 1,
-    minHeight: touchTarget + 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.md,
-    borderWidth: borders.width,
-    borderColor: borders.color,
-    borderRadius: radii.pill,
-    boxShadow: shadows.small,
-  },
-  pressed: {boxShadow: shadows.none, transform: [{translateX: 3}, {translateY: 3}]},
-  disabled: {opacity: 0.4, boxShadow: shadows.none},
-  label: {...type.heading},
-});

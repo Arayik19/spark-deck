@@ -1,7 +1,8 @@
 import {useState} from 'react';
 import {OPTION_LABEL_MAX} from '@spark-deck/shared';
-import {Text, View, Pressable, TextInput, StyleSheet} from 'react-native';
-import {type, radii, colors, borders, shadows, spacing, touchTarget} from '@/theme';
+import {Text, View, Pressable, TextInput} from 'react-native';
+import {colors} from '@/theme';
+import {styles} from './add-option.styles';
 
 type AddOptionProps = {
   onAdd: (label: string) => void;
@@ -45,32 +46,3 @@ export const AddOption = ({onAdd}: AddOptionProps) => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  row: {flexDirection: 'row', gap: spacing.md},
-  input: {
-    ...type.body,
-    flex: 1,
-    minWidth: 0,
-    minHeight: touchTarget + 8,
-    paddingHorizontal: spacing.lg,
-    color: colors.ink,
-    backgroundColor: colors.white,
-    borderWidth: borders.width,
-    borderColor: borders.color,
-    borderRadius: radii.sm,
-  },
-  add: {
-    minHeight: touchTarget + 8,
-    justifyContent: 'center',
-    paddingHorizontal: spacing.xl,
-    backgroundColor: colors.white,
-    borderWidth: borders.width,
-    borderColor: borders.color,
-    borderRadius: radii.sm,
-    boxShadow: shadows.small,
-  },
-  pressed: {boxShadow: shadows.none, transform: [{translateX: 3}, {translateY: 3}]},
-  disabled: {opacity: 0.4, boxShadow: shadows.none},
-  addText: {...type.bodyStrong, color: colors.ink},
-});

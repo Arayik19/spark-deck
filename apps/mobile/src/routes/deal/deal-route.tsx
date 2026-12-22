@@ -1,11 +1,12 @@
 import {router} from 'expo-router';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Text, View, Pressable, ScrollView, StyleSheet} from 'react-native';
+import {Text, View, Pressable, ScrollView} from 'react-native';
+import {colors} from '@/theme';
 import {useDeal} from './use-deal';
 import {goBack} from '@/utils/go-back';
+import {styles} from './deal-route.styles';
 import {DealTable} from '@/features/deal-table';
 import {ActionButton} from '@/components/action-button';
-import {type, radii, colors, borders, spacing, cardSurface, touchTarget} from '@/theme';
 
 export const DealRoute = () => {
   const {state, play, retry} = useDeal();
@@ -61,33 +62,3 @@ export const DealRoute = () => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  safe: {flex: 1, backgroundColor: colors.paper},
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.md,
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.sm,
-  },
-  back: {minHeight: touchTarget, justifyContent: 'center'},
-  backText: {...type.bodyStrong, color: colors.ink},
-  title: {...type.heading, flexShrink: 1, color: colors.ink},
-  count: {
-    minWidth: 36,
-    alignItems: 'center',
-    backgroundColor: colors.orange,
-    borderWidth: borders.width,
-    borderColor: borders.color,
-    borderRadius: radii.pill,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
-  },
-  countText: {...type.label, color: colors.ink},
-  content: {padding: spacing.xl, gap: spacing.xl},
-  error: {...cardSurface, boxShadow: 'none', padding: spacing.lg},
-  errorText: {...type.bodyStrong, color: colors.ink},
-  footer: {flexDirection: 'row', paddingHorizontal: spacing.xl, paddingVertical: spacing.lg},
-});

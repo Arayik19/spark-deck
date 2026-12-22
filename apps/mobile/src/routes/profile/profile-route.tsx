@@ -1,11 +1,12 @@
 import type {Decision} from '@spark-deck/shared';
 
 import {router} from 'expo-router';
+import {Text, View, ScrollView} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Text, View, ScrollView, StyleSheet} from 'react-native';
+import {colors} from '@/theme';
 import {useProfile} from './use-profile';
+import {styles} from './profile-route.styles';
 import {ActionButton} from '@/components/action-button';
-import {type, colors, spacing, cardSurface} from '@/theme';
 import {StatTiles, DecisionList} from '@/features/decision-history';
 
 /** Profile tab (#57): a few numbers and past decisions. Tapping one reopens its result. */
@@ -47,19 +48,3 @@ export const ProfileRoute = () => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  safe: {flex: 1, backgroundColor: colors.paper},
-  content: {padding: spacing.xl, gap: spacing.lg},
-  title: {...type.display, color: colors.ink},
-  sectionTitle: {...type.heading, color: colors.ink, marginTop: spacing.sm},
-  empty: {
-    ...cardSurface,
-    boxShadow: 'none',
-    gap: spacing.lg,
-    padding: spacing.xl,
-    borderStyle: 'dashed',
-  },
-  emptyText: {...type.body, color: colors.muted, textAlign: 'center'},
-  row: {flexDirection: 'row'},
-});

@@ -1,10 +1,10 @@
 import {router} from 'expo-router';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Text, View, Pressable, StyleSheet, KeyboardAvoidingView} from 'react-native';
+import {Text, View, Pressable, KeyboardAvoidingView} from 'react-native';
 import {goBack} from '@/utils/go-back';
+import {styles} from './spark-route.styles';
 import {useSparkSession} from './use-spark-session';
 import {FullHand, SparkPile} from '@/features/spark-pile';
-import {type, colors, spacing, touchTarget} from '@/theme';
 
 export const SparkRoute = () => {
   const {
@@ -76,18 +76,3 @@ export const SparkRoute = () => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  safe: {flex: 1, backgroundColor: colors.paper},
-  flex: {flex: 1},
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.sm,
-  },
-  back: {minWidth: 48, minHeight: touchTarget, justifyContent: 'center'},
-  backText: {...type.bodyStrong, color: colors.ink},
-  title: {...type.heading, color: colors.ink},
-});

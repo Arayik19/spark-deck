@@ -1,8 +1,8 @@
 import type {Ref, ReactNode} from 'react';
 
 import {useImperativeHandle} from 'react';
+import {useWindowDimensions} from 'react-native';
 import {scheduleOnRN} from 'react-native-worklets';
-import {StyleSheet, useWindowDimensions} from 'react-native';
 import {usePanGesture, GestureDetector} from 'react-native-gesture-handler';
 import Animated, {
   withSpring,
@@ -11,6 +11,7 @@ import Animated, {
   useSharedValue,
   useAnimatedStyle,
 } from 'react-native-reanimated';
+import {styles} from './swipeable-card.styles';
 
 export type SwipeDirection = 'left' | 'right';
 
@@ -114,7 +115,3 @@ export const SwipeableCard = ({ref, onSwipe, children}: SwipeableCardProps) => {
     </GestureDetector>
   );
 };
-
-const styles = StyleSheet.create({
-  fill: {...StyleSheet.absoluteFill},
-});
