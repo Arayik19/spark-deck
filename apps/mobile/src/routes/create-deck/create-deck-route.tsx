@@ -1,8 +1,10 @@
 import {router} from 'expo-router';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Text, View, Pressable, ScrollView, StyleSheet, KeyboardAvoidingView} from 'react-native';
+import {goBack} from '@/utils/go-back';
 import {DeckForm} from '@/features/deck-form';
 import {useCreateDeck} from './use-create-deck';
+import {USES_SAMPLE_DECKS} from '@/constants/demo';
 import {ActionButton} from '@/components/action-button';
 import {type, colors, spacing, touchTarget} from '@/theme';
 
@@ -21,7 +23,7 @@ export function CreateDeckRoute() {
             style={styles.back}
             accessibilityLabel="Back"
             accessibilityRole="button"
-            onPress={() => router.back()}
+            onPress={goBack}
           >
             <Text style={styles.backText}>Back</Text>
           </Pressable>
@@ -33,7 +35,9 @@ export function CreateDeckRoute() {
 
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
           <Text style={styles.subtitle}>
-            One sentence is enough. We deal 8 to 15 prompt cards for it.
+            {USES_SAMPLE_DECKS
+              ? 'This demo deals a ready-made sample deck. The full app writes 8 to 15 cards for your sentence.'
+              : 'One sentence is enough. We deal 8 to 15 prompt cards for it.'}
           </Text>
 
           <DeckForm

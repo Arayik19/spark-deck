@@ -2,6 +2,7 @@ import {router} from 'expo-router';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Text, View, Pressable, ScrollView, StyleSheet} from 'react-native';
 import {useDeal} from './use-deal';
+import {goBack} from '@/utils/go-back';
 import {DealTable} from '@/features/deal-table';
 import {ActionButton} from '@/components/action-button';
 import {type, radii, colors, borders, spacing, cardSurface, touchTarget} from '@/theme';
@@ -21,7 +22,7 @@ export function DealRoute() {
           style={styles.back}
           accessibilityLabel="Back"
           accessibilityRole="button"
-          onPress={() => router.back()}
+          onPress={goBack}
         >
           <Text style={styles.backText}>Back</Text>
         </Pressable>

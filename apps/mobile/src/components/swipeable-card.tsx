@@ -28,6 +28,8 @@ type SwipeableCardProps = {
 // A swipe counts once the card is dragged past this share of the screen
 // width, or flicked faster than FLICK_VELOCITY (points per second).
 const THRESHOLD_RATIO = 0.3;
+// Wide windows (tablets, desktop web) would otherwise need a very long drag.
+const MAX_SWIPE_WIDTH = 480;
 const FLICK_VELOCITY = 800;
 const MAX_ROTATION_DEG = 12;
 const FLY_OFF_MS = 220;
@@ -41,7 +43,8 @@ const FLY_OFF_MS = 220;
  * `scheduleOnRN`.
  */
 export function SwipeableCard({ref, onSwipe, children}: SwipeableCardProps) {
-  const {width} = useWindowDimensions();
+  const {width: windowWidth} = useWindowDimensions();
+  const width = Math.min(windowWidth, MAX_SWIPE_WIDTH);
   const translateX = useSharedValue(0);
   const translateY = useSharedValue(0);
   // Guards against a second swipe (say, a double tap on Keep) while the card

@@ -1,6 +1,7 @@
 import {router} from 'expo-router';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Text, View, Pressable, StyleSheet, KeyboardAvoidingView} from 'react-native';
+import {goBack} from '@/utils/go-back';
 import {SparkPile} from '@/features/spark-pile';
 import {useSparkSession} from './use-spark-session';
 import {type, radii, colors, borders, spacing, touchTarget} from '@/theme';
@@ -22,7 +23,7 @@ export function SparkRoute() {
             style={styles.back}
             accessibilityLabel="Back"
             accessibilityRole="button"
-            onPress={() => router.back()}
+            onPress={goBack}
           >
             <Text style={styles.backText}>Back</Text>
           </Pressable>

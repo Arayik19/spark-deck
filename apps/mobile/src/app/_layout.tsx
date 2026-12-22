@@ -3,7 +3,9 @@ import {Stack} from 'expo-router';
 import {useFonts} from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import {IS_DEMO} from '@/constants/demo';
 import {colors, fontAssets} from '@/theme';
+import {DemoFrame} from '@/components/demo-frame';
 
 // Keep the native splash up until the fonts are ready, so text never
 // flashes in the system font first.
@@ -20,26 +22,30 @@ function RootLayout() {
 
   if (!ready) return null;
 
+  const screens = (
+    <Stack screenOptions={{contentStyle: {backgroundColor: colors.paper}}}>
+      <Stack.Screen name="(tabs)" options={{headerShown: false}} />
+
+      <Stack.Screen name="spark" options={{headerShown: false}} />
+
+      <Stack.Screen name="hand" options={{headerShown: false}} />
+
+      <Stack.Screen
+        name="decide"
+        options={{headerShown: false, contentStyle: {backgroundColor: colors.ink}}}
+      />
+
+      <Stack.Screen name="result" options={{headerShown: false}} />
+
+      <Stack.Screen name="create-deck" options={{headerShown: false}} />
+
+      <Stack.Screen name="deal" options={{headerShown: false}} />
+    </Stack>
+  );
+
   return (
     <GestureHandlerRootView style={{flex: 1}}>
-      <Stack screenOptions={{contentStyle: {backgroundColor: colors.paper}}}>
-        <Stack.Screen name="(tabs)" options={{headerShown: false}} />
-
-        <Stack.Screen name="spark" options={{headerShown: false}} />
-
-        <Stack.Screen name="hand" options={{headerShown: false}} />
-
-        <Stack.Screen
-          name="decide"
-          options={{headerShown: false, contentStyle: {backgroundColor: colors.ink}}}
-        />
-
-        <Stack.Screen name="result" options={{headerShown: false}} />
-
-        <Stack.Screen name="create-deck" options={{headerShown: false}} />
-
-        <Stack.Screen name="deal" options={{headerShown: false}} />
-      </Stack>
+      {IS_DEMO ? <DemoFrame>{screens}</DemoFrame> : screens}
     </GestureHandlerRootView>
   );
 }

@@ -2,6 +2,7 @@ import {router} from 'expo-router';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Text, View, Pressable, ScrollView, StyleSheet, KeyboardAvoidingView} from 'react-native';
 import {useHand} from './use-hand';
+import {goBack} from '@/utils/go-back';
 import {ActionButton} from '@/components/action-button';
 import {HandGrid, AddOption} from '@/features/hand-grid';
 import {type, radii, colors, borders, spacing, touchTarget} from '@/theme';
@@ -29,7 +30,7 @@ export function HandRoute() {
             style={styles.back}
             accessibilityLabel="Back"
             accessibilityRole="button"
-            onPress={() => router.back()}
+            onPress={goBack}
           >
             <Text style={styles.backText}>Back</Text>
           </Pressable>

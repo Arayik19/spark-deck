@@ -3,8 +3,10 @@ import type {DealState} from '@spark-deck/shared';
 import {useState, useEffect, useReducer} from 'react';
 import {endDeal, dealReducer, initialDealState, requestFromDraft} from '@spark-deck/shared';
 import {streamDeck} from '@/utils/deck-api';
+import {USES_SAMPLE_DECKS} from '@/constants/demo';
 import {aiDecksStore} from '@/utils/ai-decks-store';
 import {deckDraftStore} from '@/utils/deck-draft-store';
+import {streamDemoDeck} from '@/utils/demo-deck-stream';
 import {activeDeckIdStore} from '@/utils/active-deck-store';
 
 type Action = Parameters<typeof dealReducer>[1] | {type: 'end'} | {type: 'reset'};
@@ -36,7 +38,9 @@ export function useDeal() {
 
     const controller = new AbortController();
 
-    streamDeck(request, dispatch, controller.signal)
+    const deal = USES_SAMPLE_DECKS ? streamDemoDeck : streamDeck;
+
+    deal(request, dispatch, controller.signal)
       .catch(() => {
         if (!controller.signal.aborted) {
           dispatch({type: 'error', message: 'Could not reach the dealer. Check your connection.'});
