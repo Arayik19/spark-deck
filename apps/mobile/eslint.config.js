@@ -20,6 +20,8 @@ module.exports = defineConfig([
       'spark-deck/import-groups': 'error',
       'spark-deck/no-default-export': 'error',
       'spark-deck/prop-order': 'error',
+      // rules/arrow-functions.md
+      'spark-deck/arrow-functions': 'error',
       // Superseded by spark-deck/import-groups, which allows the blank line
       // between the type imports and the rest.
       'import/first': 'off',

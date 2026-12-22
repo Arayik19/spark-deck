@@ -20,11 +20,11 @@ const options: Option[] = [
 const keepOrder = () => 0.999999;
 const now = new Date('2026-12-16T12:00:00.000Z');
 
-function finished(id = 't1') {
+const finished = (id = 't1') => {
   let t = createTournament(options, {id, random: keepOrder});
   t = pickWinner(t, 'b'); // a vs b, c has a bye
   return pickWinner(t, 'c'); // b vs c
-}
+};
 
 describe('decisionFromTournament', () => {
   it('captures the winner, runner-up and full history', () => {

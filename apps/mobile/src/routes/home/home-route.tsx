@@ -9,7 +9,7 @@ import {activeDeckIdStore} from '@/utils/active-deck-store';
 
 // Home (#5). "Spark an idea" opens the Spark screen (#10); "Make a choice"
 // opens the Hand (#13), where options can be typed in by hand.
-export function HomeRoute() {
+export const HomeRoute = () => {
   // The entry card always plays the starter deck; AI decks start from the deal screen.
   const handleSpark = () => {
     activeDeckIdStore.set(starterDeck.id);
@@ -55,7 +55,7 @@ export function HomeRoute() {
       </ScrollView>
     </SafeAreaView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   safe: {flex: 1, backgroundColor: colors.paper},

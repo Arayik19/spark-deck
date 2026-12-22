@@ -8,7 +8,7 @@ type AddOptionProps = {
 };
 
 /** A text field for adding an option by hand, for choices that don't start from a prompt. */
-export function AddOption({onAdd}: AddOptionProps) {
+export const AddOption = ({onAdd}: AddOptionProps) => {
   const [label, setLabel] = useState('');
   const canAdd = label.trim().length > 0;
 
@@ -44,7 +44,7 @@ export function AddOption({onAdd}: AddOptionProps) {
       </Pressable>
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   row: {flexDirection: 'row', gap: spacing.md},

@@ -6,15 +6,15 @@ import {DeckSchema} from './deck';
 import {DeckStreamEventSchema, GENERATED_DECK_MIN_CARDS} from './ai-deck';
 
 /** One event as a line of newline-delimited JSON. */
-export function encodeDeckStreamEvent(event: DeckStreamEvent): string {
+export const encodeDeckStreamEvent = (event: DeckStreamEvent): string => {
   return `${JSON.stringify(event)}\n`;
-}
+};
 
 /**
  * Splits streamed text into whole lines. Network chunks can end mid-line,
  * so the unfinished tail is kept until the next chunk (or `flush`).
  */
-export function createLineSplitter() {
+export const createLineSplitter = () => {
   let buffer = '';
 
   return {
@@ -32,16 +32,16 @@ export function createLineSplitter() {
       return rest ? [rest] : [];
     },
   };
-}
+};
 
 /** Parses one line, or returns null for anything that isn't a valid event. */
-export function parseDeckStreamLine(line: string): DeckStreamEvent | null {
+export const parseDeckStreamLine = (line: string): DeckStreamEvent | null => {
   try {
     return DeckStreamEventSchema.safeParse(JSON.parse(line)).data ?? null;
   } catch {
     return null;
   }
-}
+};
 
 export type DealState =
   | {status: 'dealing'; title?: string; cards: Card[]}
@@ -62,7 +62,7 @@ const failed = (state: DealState, message: string): DealState => ({
  * `done` or `error` are ignored. `done` only counts when the cards
  * received make a valid deck, so a half-dealt deck is never saved.
  */
-export function dealReducer(state: DealState, event: DeckStreamEvent): DealState {
+export const dealReducer = (state: DealState, event: DeckStreamEvent): DealState => {
   if (state.status !== 'dealing') return state;
 
   switch (event.type) {
@@ -86,9 +86,9 @@ export function dealReducer(state: DealState, event: DeckStreamEvent): DealState
       return {status: 'done', title: deck.title, cards: deck.cards, deck};
     }
   }
-}
+};
 
 /** For a connection that ends without `done` or `error`. */
-export function endDeal(state: DealState): DealState {
+export const endDeal = (state: DealState): DealState => {
   return state.status === 'dealing' ? failed(state, 'The connection dropped.') : state;
-}
+};

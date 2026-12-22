@@ -7,7 +7,7 @@ import {OptionCard} from '@/components/option-card';
 import {ActionButton} from '@/components/action-button';
 import {type, radii, colors, borders, spacing} from '@/theme';
 
-export function ResultRoute() {
+export const ResultRoute = () => {
   const {winner, runnerUp, gutCheck, setGut, replay, rematch} = useResult();
 
   const handleReplay = () => {
@@ -63,7 +63,7 @@ export function ResultRoute() {
       </View>
     </SafeAreaView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   safe: {flex: 1, backgroundColor: colors.paper},

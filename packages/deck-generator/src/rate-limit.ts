@@ -7,7 +7,7 @@ export type RateLimiter = {
  * Sliding-window limit kept in memory. Good for one server process; swap in
  * a shared store (KV, Redis) when the endpoint runs on many instances.
  */
-export function createMemoryRateLimiter({
+export const createMemoryRateLimiter = ({
   limit,
   windowMs,
   now = Date.now,
@@ -15,7 +15,7 @@ export function createMemoryRateLimiter({
   limit: number;
   windowMs: number;
   now?: () => number;
-}): RateLimiter {
+}): RateLimiter => {
   const hits = new Map<string, number[]>();
 
   return {
@@ -34,4 +34,4 @@ export function createMemoryRateLimiter({
       return true;
     },
   };
-}
+};

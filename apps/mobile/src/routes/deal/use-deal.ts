@@ -11,19 +11,19 @@ import {activeDeckIdStore} from '@/utils/active-deck-store';
 
 type Action = Parameters<typeof dealReducer>[1] | {type: 'end'} | {type: 'reset'};
 
-function reducer(state: DealState, action: Action): DealState {
+const reducer = (state: DealState, action: Action): DealState => {
   if (action.type === 'reset') return initialDealState;
 
   if (action.type === 'end') return endDeal(state);
 
   return dealReducer(state, action);
-}
+};
 
 /**
  * Streams a deck for the saved create-deck draft. The finished deck is
  * saved with the other AI decks; a failed one is never saved.
  */
-export function useDeal() {
+export const useDeal = () => {
   const [state, dispatch] = useReducer(reducer, initialDealState);
   const [attempt, setAttempt] = useState(0);
 
@@ -74,4 +74,4 @@ export function useDeal() {
   };
 
   return {state, retry, play};
-}
+};

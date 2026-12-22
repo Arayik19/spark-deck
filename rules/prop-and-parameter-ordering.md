@@ -12,7 +12,7 @@ Inside each group, sort the lines from shortest to longest ("christmas tree"), t
 ESLint enforces this (`spark-deck/prop-order` in `packages/eslint-plugin`) for:
 
 - JSX props. A `{...spread}` splits the props, and each side is checked on its own, because moving a prop across a spread changes which value wins.
-- Destructured object parameters, such as `function Card({id, title, onPress})`.
+- Destructured object parameters, such as `const Card = ({id, title, onPress}) => ...`.
 - Members of types and interfaces whose name ends in `Props` or `Options`.
 
 It counts a prop as a callback when its name starts with `on`, `render` or `get` followed by a capital letter, or when its value is an inline function. So `style={({pressed}) => ...}` on a `Pressable` is a callback and goes after the regular values. `pnpm lint --fix` reorders, except where comments sit between the items. Object literals passed as options are not checked yet; keep sorting those by hand.
@@ -20,7 +20,7 @@ It counts a prop as a callback when its name starts with `on`, `render` or `get`
 ### Where this applies
 
 - JSX props.
-- Destructured props and object parameters, such as `function Card({ ... })`.
+- Destructured props and object parameters, such as `const Card = ({ ... }) => ...`.
 - Type and interface members for props and options objects.
 - Object literals passed as options.
 - Positional parameters when you write a new function. Do not reorder the positional parameters of an existing function unless you also update every call site, because that changes its API. A call must follow the function's signature.
@@ -50,16 +50,16 @@ type CardProps = {
   children: React.ReactNode;
 };
 
-function Card({
+const Card = ({
   id,
   title,
   isDisabled,
   onPress,
   onLongPress,
   children,
-}: CardProps) {
+}: CardProps) => {
   // ...
-}
+};
 ```
 
 ### Wrong

@@ -31,7 +31,7 @@ export type SparkSession = z.infer<typeof SparkSessionSchema>;
 type Random = () => number;
 
 /** Fisher-Yates shuffle that returns a new array. */
-export function shuffle<T>(items: readonly T[], random: Random = Math.random): T[] {
+export const shuffle = <T>(items: readonly T[], random: Random = Math.random): T[] => {
   const result = [...items];
 
   for (let i = result.length - 1; i > 0; i--) {
@@ -40,9 +40,9 @@ export function shuffle<T>(items: readonly T[], random: Random = Math.random): T
   }
 
   return result;
-}
+};
 
-export function createSparkSession(deck: Deck, random: Random = Math.random): SparkSession {
+export const createSparkSession = (deck: Deck, random: Random = Math.random): SparkSession => {
   return {
     deckId: deck.id,
     position: 0,
@@ -52,21 +52,21 @@ export function createSparkSession(deck: Deck, random: Random = Math.random): Sp
     ),
     hand: [],
   };
-}
+};
 
 /** The card on top of the pile, or undefined if the session and deck disagree. */
-export function currentCard(session: SparkSession, deck: Deck): Card | undefined {
+export const currentCard = (session: SparkSession, deck: Deck): Card | undefined => {
   const id = session.order[session.position];
 
   return deck.cards.find((card) => card.id === id);
-}
+};
 
 /**
  * Moves to the next card. When the pile runs out it is reshuffled from the
  * cards not yet kept (or the whole deck once every card is kept), never
  * starting with the card that was just on top.
  */
-function advance(session: SparkSession, deck: Deck, random: Random): SparkSession {
+const advance = (session: SparkSession, deck: Deck, random: Random): SparkSession => {
   const next = session.position + 1;
 
   if (next < session.order.length) return {...session, position: next};
@@ -80,22 +80,22 @@ function advance(session: SparkSession, deck: Deck, random: Random): SparkSessio
   if (order.length > 1 && order[0] === lastId) order.push(order.shift() as string);
 
   return {...session, position: 0, order};
-}
+};
 
-export function discardCard(
+export const discardCard = (
   session: SparkSession,
   deck: Deck,
   random: Random = Math.random,
-): SparkSession {
+): SparkSession => {
   return advance(session, deck, random);
-}
+};
 
-export function keepCard(
+export const keepCard = (
   session: SparkSession,
   deck: Deck,
   {idea, now = new Date()}: {idea: string; now?: Date},
   random: Random = Math.random,
-): SparkSession {
+): SparkSession => {
   const card = currentCard(session, deck);
 
   if (!card) return advance(session, deck, random);
@@ -107,14 +107,14 @@ export function keepCard(
   };
 
   return advance({...session, hand: [...session.hand, kept]}, deck, random);
-}
+};
 
 /** Takes the kept card at `index` out of the hand. The pile is not touched. */
-export function removeKeptCard(session: SparkSession, index: number): SparkSession {
+export const removeKeptCard = (session: SparkSession, index: number): SparkSession => {
   if (index < 0 || index >= session.hand.length) return session;
 
   return {...session, hand: session.hand.filter((_, i) => i !== index)};
-}
+};
 
 /**
  * Rebuilds a session saved on the device. Returns null when the saved data is
@@ -122,7 +122,7 @@ export function removeKeptCard(session: SparkSession, index: number): SparkSessi
  * an update), so the caller can start a fresh session instead of crashing.
  * Kept cards are restored even if their card has since left the deck.
  */
-export function restoreSparkSession(saved: unknown, deck: Deck): SparkSession | null {
+export const restoreSparkSession = (saved: unknown, deck: Deck): SparkSession | null => {
   const parsed = SparkSessionSchema.safeParse(saved);
 
   if (!parsed.success) return null;
@@ -138,4 +138,4 @@ export function restoreSparkSession(saved: unknown, deck: Deck): SparkSession | 
   if (session.position >= session.order.length) return {...session, position: 0};
 
   return session;
-}
+};

@@ -10,7 +10,7 @@ import {sparkSessionStore} from '@/utils/spark-session-store';
  * the app picks up where the user left off. Plays the active deck: the
  * starter deck, or an AI deck the user picked.
  */
-export function useSparkSession() {
+export const useSparkSession = () => {
   const deck = useActiveDeck();
   const store = sparkSessionStore(deck);
   const session = useStoredValue(store);
@@ -34,4 +34,4 @@ export function useSparkSession() {
     keep,
     discard,
   };
-}
+};

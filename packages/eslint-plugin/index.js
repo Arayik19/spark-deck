@@ -1,4 +1,4 @@
-// ESLint rules for the conventions in rules/imports-and-exports.md.
+// ESLint rules for the conventions in rules/*.md.
 
 const TYPE_GROUPS = new Set([0, 1]);
 const GROUP_NAMES = [
@@ -9,37 +9,37 @@ const GROUP_NAMES = [
 ];
 
 /** Relative paths and project path aliases are internal; packages are external. */
-function isInternal(source) {
+const isInternal = (source) => {
   return source.startsWith('.') || source.startsWith('@/') || source.startsWith('~/');
-}
+};
 
 /** 0 external types, 1 internal types, 2 external, 3 internal. */
-function groupOf(node) {
+const groupOf = (node) => {
   const internal = isInternal(node.source.value);
 
   if (node.importKind === 'type') return internal ? 1 : 0;
 
   return internal ? 3 : 2;
-}
+};
 
 /** Shortest first: the "christmas tree" order. Equal lengths keep their order. */
-function compareTree(textA, textB) {
+const compareTree = (textA, textB) => {
   return textA.length - textB.length;
-}
+};
 
-function compareImports(sourceCode, a, b) {
+const compareImports = (sourceCode, a, b) => {
   const byGroup = groupOf(a) - groupOf(b);
 
   if (byGroup !== 0) return byGroup;
 
   return compareTree(sourceCode.getText(a), sourceCode.getText(b));
-}
+};
 
-function blankLinesBetween(sourceCode, previous, next) {
+const blankLinesBetween = (sourceCode, previous, next) => {
   const lines = sourceCode.lines.slice(previous.loc.end.line, next.loc.start.line - 1);
 
   return lines.filter((line) => line.trim() === '').length;
-}
+};
 
 /** @type {import('eslint').Rule.RuleModule} */
 const importGroups = {
@@ -221,23 +221,23 @@ const GROUP_LABELS = ['key', 'values', 'callbacks', 'children'];
 const CALLBACK_NAME = /^(on|render|get)[A-Z]/;
 const FUNCTION_NODES = new Set(['ArrowFunctionExpression', 'FunctionExpression', 'TSFunctionType']);
 
-function propGroup(name, valueType) {
+const propGroup = (name, valueType) => {
   if (name === 'key') return 0;
   if (name === 'children') return 3;
   if (CALLBACK_NAME.test(name) || FUNCTION_NODES.has(valueType)) return 2;
 
   return 1;
-}
+};
 
-function compareProps(a, b) {
+const compareProps = (a, b) => {
   if (a.group !== b.group) return a.group - b.group;
   if (a.text.length !== b.text.length) return a.text.length - b.text.length;
 
   return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
-}
+};
 
 /** Checks one run of sortable items and reports the first one out of place. */
-function checkRun(context, items, what) {
+const checkRun = (context, items, what) => {
   if (items.length < 2) return;
 
   const index = items.findIndex((item, i) => i > 0 && compareProps(items[i - 1], item) > 0);
@@ -273,10 +273,10 @@ function checkRun(context, items, what) {
             ),
           ),
   });
-}
+};
 
 /** Splits at items that must not move (spreads, rest elements). */
-function runs(nodes, toItem) {
+const runs = (nodes, toItem) => {
   const result = [[]];
 
   for (const node of nodes) {
@@ -287,15 +287,15 @@ function runs(nodes, toItem) {
   }
 
   return result;
-}
+};
 
-function keyName(key) {
+const keyName = (key) => {
   if (!key) return undefined;
   if (key.type === 'Identifier') return key.name;
   if (key.type === 'Literal') return String(key.value);
 
   return undefined;
-}
+};
 
 /** @type {import('eslint').Rule.RuleModule} */
 const propOrder = {
@@ -318,7 +318,7 @@ const propOrder = {
     const sourceCode = context.sourceCode;
     const textOf = (node) => sourceCode.getText(node);
 
-    function checkPattern(pattern) {
+    const checkPattern = (pattern) => {
       for (const run of runs(pattern.properties, (prop) => {
         if (prop.type !== 'Property' || prop.computed) return undefined;
 
@@ -332,17 +332,17 @@ const propOrder = {
       })) {
         checkRun(context, run, 'Parameter');
       }
-    }
+    };
 
-    function checkFunction(node) {
+    const checkFunction = (node) => {
       for (const param of node.params) {
         const pattern = param.type === 'AssignmentPattern' ? param.left : param;
 
         if (pattern.type === 'ObjectPattern') checkPattern(pattern);
       }
-    }
+    };
 
-    function checkMembers(members) {
+    const checkMembers = (members) => {
       for (const run of runs(members, (member) => {
         if (member.type !== 'TSPropertySignature' || member.computed) return undefined;
 
@@ -359,7 +359,7 @@ const propOrder = {
       })) {
         checkRun(context, run, 'Member');
       }
-    }
+    };
 
     const isPropsName = (id) => id && /(Props|Options)$/.test(id.name);
 
@@ -395,9 +395,164 @@ const propOrder = {
   },
 };
 
+// Arrow functions (rules/arrow-functions.md).
+
+// Places where an arrow function needs no parentheses around it.
+const BARE_ARROW_PARENTS = new Set([
+  'Property',
+  'ReturnStatement',
+  'ArrayExpression',
+  'VariableDeclarator',
+  'PropertyDefinition',
+  'AssignmentExpression',
+  'JSXExpressionContainer',
+  'ArrowFunctionExpression',
+]);
+
+/** Methods, getters, setters and constructors have no `function` keyword. */
+const isMethod = ({parent}) =>
+  parent.type === 'MethodDefinition' ||
+  (parent.type === 'Property' && (parent.method || parent.kind !== 'init'));
+
+const isExport = (node) =>
+  node.type === 'ExportNamedDeclaration' || node.type === 'ExportDefaultDeclaration';
+
+/** The implementation of a TypeScript overload: its signatures sit right above it. */
+const isOverloaded = (node) => {
+  const statement = isExport(node.parent) ? node.parent : node;
+  const siblings = statement.parent.body;
+
+  if (!Array.isArray(siblings)) return false;
+
+  const previous = siblings[siblings.indexOf(statement) - 1];
+  const signature = previous && isExport(previous) ? previous.declaration : previous;
+
+  return signature?.type === 'TSDeclareFunction' && signature.id?.name === node.id?.name;
+};
+
+/** Callers of an assertion function need its type declared up front. */
+const isAssertion = (node) => node.returnType?.typeAnnotation.asserts === true;
+
+const hasThisParam = (node) =>
+  node.params[0]?.type === 'Identifier' && node.params[0].name === 'this';
+
+/** @type {import('eslint').Rule.RuleModule} */
+const arrowFunctions = {
+  meta: {
+    type: 'suggestion',
+    docs: {description: 'Write functions as arrow functions (rules/arrow-functions.md)'},
+    fixable: 'code',
+    schema: [],
+    messages: {
+      useArrow: 'Use an arrow function: `const name = () => {}` instead of `function`.',
+    },
+  },
+  create(context) {
+    const sourceCode = context.sourceCode;
+    // One entry per open non-arrow function: does it use its own `this`?
+    const ownContext = [];
+
+    const markOwnContext = () => {
+      if (ownContext.length > 0) ownContext[ownContext.length - 1] = true;
+    };
+
+    const arrowText = (node, paren) => {
+      const generics = node.typeParameters ? sourceCode.getText(node.typeParameters) : '';
+      const [only, ...others] = node.typeParameters?.params ?? [];
+      const looksLikeJsx =
+        only && others.length === 0 && !only.constraint && /x$/.test(context.filename);
+      const signature = sourceCode.text.slice(paren.range[0], node.body.range[0]).trimEnd();
+
+      return [
+        node.async ? 'async ' : '',
+        looksLikeJsx ? `<${sourceCode.getText(only)},>` : generics,
+        signature,
+        ' => ',
+        sourceCode.getText(node.body),
+      ].join('');
+    };
+
+    /** Returns a fixer, or undefined when a rewrite could change behaviour. */
+    const fixFor = (node) => {
+      const paren = sourceCode.getTokenAfter(
+        node.typeParameters ?? node.id ?? sourceCode.getFirstToken(node),
+        (token) => token.value === '(',
+      );
+      const losesComment = sourceCode
+        .getCommentsInside(node)
+        .some((comment) => comment.range[1] <= paren.range[0]);
+
+      if (losesComment) return undefined;
+
+      if (node.type === 'FunctionExpression') {
+        // An inline function's own name shows up in stack traces and React DevTools.
+        if (node.id) return undefined;
+
+        const isArgument =
+          node.parent.type === 'CallExpression' && node.parent.arguments.includes(node);
+        const bare = isArgument || BARE_ARROW_PARENTS.has(node.parent.type);
+
+        return (fixer) => {
+          const text = arrowText(node, paren);
+
+          return fixer.replaceText(node, bare ? text : `(${text})`);
+        };
+      }
+
+      if (node.parent.type === 'ExportDefaultDeclaration') return undefined;
+
+      // A const is not hoisted and can't be declared twice or reassigned.
+      const [variable] = sourceCode.getDeclaredVariables(node);
+      const isSafe =
+        variable.defs.length === 1 &&
+        variable.references.every(
+          (reference) => !reference.isWrite() && reference.identifier.range[0] > node.range[0],
+        );
+
+      if (!isSafe) return undefined;
+
+      return (fixer) =>
+        fixer.replaceText(node, `const ${node.id.name} = ${arrowText(node, paren)};`);
+    };
+
+    const enter = () => {
+      ownContext.push(false);
+    };
+
+    const exit = (node) => {
+      const usesOwnContext = ownContext.pop();
+
+      if (
+        usesOwnContext ||
+        node.generator ||
+        isMethod(node) ||
+        isAssertion(node) ||
+        hasThisParam(node) ||
+        isOverloaded(node)
+      ) {
+        return;
+      }
+
+      context.report({node, messageId: 'useArrow', fix: fixFor(node)});
+    };
+
+    return {
+      FunctionDeclaration: enter,
+      FunctionExpression: enter,
+      'FunctionDeclaration:exit': exit,
+      'FunctionExpression:exit': exit,
+      Super: markOwnContext,
+      ThisExpression: markOwnContext,
+      "MetaProperty[meta.name='new']": markOwnContext,
+      "Identifier[name='arguments']": markOwnContext,
+    };
+  },
+};
+
 module.exports = {
   meta: {name: '@spark-deck/eslint-plugin'},
   rules: {
+    'arrow-functions': arrowFunctions,
     'import-groups': importGroups,
     'no-default-export': noDefaultExport,
     'prop-order': propOrder,

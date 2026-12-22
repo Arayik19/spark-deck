@@ -17,7 +17,7 @@ const INTRO_FROM = 900;
  * sits in a phone-sized card next to a short intro; on a phone it fills the
  * screen. The same views render at every width, so resizing keeps app state.
  */
-export function DemoFrame({children}: DemoFrameProps) {
+export const DemoFrame = ({children}: DemoFrameProps) => {
   const {width, height} = useWindowDimensions();
   const isFramed = width >= FRAME_FROM;
   const phoneHeight = Math.min(PHONE_HEIGHT, height - spacing.xxl * 2);
@@ -53,7 +53,7 @@ export function DemoFrame({children}: DemoFrameProps) {
       </View>
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   page: {flex: 1, backgroundColor: colors.paper},

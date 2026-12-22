@@ -53,23 +53,23 @@ export const emptyDeckDraft = (): DeckDraft => ({
 });
 
 /** Reads a saved draft back, or null when it is missing or no longer valid. */
-export function restoreDeckDraft(saved: unknown): DeckDraft | null {
+export const restoreDeckDraft = (saved: unknown): DeckDraft | null => {
   return DeckDraftSchema.safeParse(saved).data ?? null;
-}
+};
 
 /** The request to send for a draft, or null while the topic is still empty. */
-export function requestFromDraft(draft: DeckDraft): DeckRequest | null {
+export const requestFromDraft = (draft: DeckDraft): DeckRequest | null => {
   return DeckRequestSchema.safeParse(draft).data ?? null;
-}
+};
 
 /** Turns a constraint chip on or off. */
-export function toggleConstraint(draft: DeckDraft, constraint: DeckConstraint): DeckDraft {
+export const toggleConstraint = (draft: DeckDraft, constraint: DeckConstraint): DeckDraft => {
   const constraints = draft.constraints.includes(constraint)
     ? draft.constraints.filter((item) => item !== constraint)
     : [...draft.constraints, constraint];
 
   return {...draft, constraints};
-}
+};
 
 /** A card as the model writes it. The server assigns ids, never the model. */
 export const GeneratedCardSchema = CardSchema.omit({id: true});

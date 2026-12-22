@@ -5,7 +5,7 @@ import {useStoredValue} from '@/hooks/use-stored-value';
 import {deckDraftStore} from '@/utils/deck-draft-store';
 
 /** Create-deck form state, saved as the user types. */
-export function useCreateDeck() {
+export const useCreateDeck = () => {
   const draft = useStoredValue(deckDraftStore);
   const canDeal = requestFromDraft(draft) !== null;
 
@@ -18,4 +18,4 @@ export function useCreateDeck() {
   };
 
   return {draft, canDeal, update, toggle};
-}
+};

@@ -4,7 +4,7 @@ import {type, colors, spacing} from '@/theme';
 
 type PlaceholderScreenProps = {body: string; title: string};
 
-export function PlaceholderScreen({body, title}: PlaceholderScreenProps) {
+export const PlaceholderScreen = ({body, title}: PlaceholderScreenProps) => {
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
       <View style={styles.content}>
@@ -13,7 +13,7 @@ export function PlaceholderScreen({body, title}: PlaceholderScreenProps) {
       </View>
     </SafeAreaView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   safe: {flex: 1, backgroundColor: colors.paper},

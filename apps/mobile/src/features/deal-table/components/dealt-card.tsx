@@ -16,10 +16,10 @@ const dealIn = new Keyframe({
  * Reanimated runs the entering animation on the UI thread, so cards keep
  * landing smoothly while JS parses the next streamed line.
  */
-export function DealtCard({card, tilt}: DealtCardProps) {
+export const DealtCard = ({card, tilt}: DealtCardProps) => {
   return (
     <Animated.View entering={dealIn}>
       <OptionCard tilt={tilt} option={optionFromCard({id: card.id, card})} />
     </Animated.View>
   );
-}
+};

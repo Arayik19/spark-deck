@@ -25,7 +25,7 @@ type SparkPileProps = {
  * Holds no session data: the route passes the current card in and saves
  * the result of each keep or discard.
  */
-export function SparkPile({card, total, position, onKeep, onDiscard}: SparkPileProps) {
+export const SparkPile = ({card, total, position, onKeep, onDiscard}: SparkPileProps) => {
   const [idea, setIdea] = useState('');
 
   const cardRef = useRef<SwipeableCardHandle>(null);
@@ -103,7 +103,7 @@ export function SparkPile({card, total, position, onKeep, onDiscard}: SparkPileP
       </View>
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   flex: {flex: 1},

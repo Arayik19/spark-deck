@@ -17,7 +17,7 @@ type GutCheckProps = {
  * "How does that feel?" with Relieved / Unsure / Let down, then advice for
  * the answer. Let down offers a rematch with the runner-up.
  */
-export function GutCheck({value, runnerUpLabel, onChange, onRematch}: GutCheckProps) {
+export const GutCheck = ({value, runnerUpLabel, onChange, onRematch}: GutCheckProps) => {
   return (
     <View style={styles.wrap}>
       <Text style={styles.question}>How does that feel?</Text>
@@ -66,7 +66,7 @@ export function GutCheck({value, runnerUpLabel, onChange, onRematch}: GutCheckPr
       ) : null}
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   wrap: {gap: spacing.md},

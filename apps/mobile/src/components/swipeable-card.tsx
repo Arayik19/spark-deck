@@ -42,7 +42,7 @@ const FLY_OFF_MS = 220;
  * stays smooth while JS is busy. Calls back into React go through
  * `scheduleOnRN`.
  */
-export function SwipeableCard({ref, onSwipe, children}: SwipeableCardProps) {
+export const SwipeableCard = ({ref, onSwipe, children}: SwipeableCardProps) => {
   const {width: windowWidth} = useWindowDimensions();
   const width = Math.min(windowWidth, MAX_SWIPE_WIDTH);
   const translateX = useSharedValue(0);
@@ -113,7 +113,7 @@ export function SwipeableCard({ref, onSwipe, children}: SwipeableCardProps) {
       <Animated.View style={[styles.fill, animatedStyle]}>{children}</Animated.View>
     </GestureDetector>
   );
-}
+};
 
 const styles = StyleSheet.create({
   fill: {...StyleSheet.absoluteFill},

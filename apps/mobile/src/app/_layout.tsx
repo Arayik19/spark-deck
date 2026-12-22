@@ -11,7 +11,7 @@ import {DemoFrame} from '@/components/demo-frame';
 // flashes in the system font first.
 void SplashScreen.preventAutoHideAsync();
 
-function RootLayout() {
+const RootLayout = () => {
   const [fontsLoaded, fontError] = useFonts(fontAssets);
   const ready = fontsLoaded || fontError !== null;
 
@@ -48,6 +48,6 @@ function RootLayout() {
       {IS_DEMO ? <DemoFrame>{screens}</DemoFrame> : screens}
     </GestureHandlerRootView>
   );
-}
+};
 
 export default RootLayout;

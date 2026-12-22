@@ -16,11 +16,11 @@ const DECK_API_URL = process.env.EXPO_PUBLIC_DECK_API_URL ?? '/api/deck';
  * RN difference: the global fetch in React Native buffers the whole body,
  * so `expo/fetch` is used to read the response as it arrives.
  */
-export async function streamDeck(
+export const streamDeck = async (
   request: DeckRequest,
   onEvent: (event: DeckStreamEvent) => void,
   signal: AbortSignal,
-): Promise<void> {
+): Promise<void> => {
   const response = await fetch(DECK_API_URL, {
     signal,
     method: 'POST',
@@ -58,4 +58,4 @@ export async function streamDeck(
 
   emit(splitter.push(decoder.decode()));
   emit(splitter.flush());
-}
+};

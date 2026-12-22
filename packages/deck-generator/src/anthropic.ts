@@ -13,10 +13,10 @@ export const DEFAULT_DECK_MODEL = 'claude-haiku-5-5';
  * JSON shaped like GeneratedDeckSchema. Length caps are re-checked per card
  * in generate.ts, since a schema can't make the model count characters.
  */
-export function createAnthropicModel({
+export const createAnthropicModel = ({
   client = new Anthropic(),
   model = DEFAULT_DECK_MODEL,
-}: {client?: Anthropic; model?: string} = {}): CallModel {
+}: {client?: Anthropic; model?: string} = {}): CallModel => {
   // Haiku has no server-side fallback; the other current models re-run a
   // declined request on Anthropic's recommended fallback model.
   const fallback = model.includes('haiku')
@@ -42,4 +42,4 @@ export function createAnthropicModel({
     const message = await stream.finalMessage();
     yield {type: 'stop', reason: message.stop_reason};
   };
-}
+};

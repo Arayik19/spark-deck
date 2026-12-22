@@ -10,7 +10,7 @@ const stores = new Map<string, StoredValue<SparkSession>>();
  * The saved Spark session for a deck: its pile and the hand of kept cards.
  * Spark draws from it and Hand edits the kept cards.
  */
-export function sparkSessionStore(deck: Deck): StoredValue<SparkSession> {
+export const sparkSessionStore = (deck: Deck): StoredValue<SparkSession> => {
   let store = stores.get(deck.id);
 
   if (!store) {
@@ -24,4 +24,4 @@ export function sparkSessionStore(deck: Deck): StoredValue<SparkSession> {
   }
 
   return store;
-}
+};

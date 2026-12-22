@@ -6,9 +6,9 @@ import {aiDecksStore} from '@/utils/ai-decks-store';
 import {activeDeckIdStore} from '@/utils/active-deck-store';
 
 /** The deck in play: a saved AI deck, or the starter deck. */
-export function useActiveDeck(): Deck {
+export const useActiveDeck = (): Deck => {
   const id = useStoredValue(activeDeckIdStore);
   const aiDecks = useStoredValue(aiDecksStore);
 
   return aiDecks.find((deck) => deck.id === id) ?? starterDeck;
-}
+};

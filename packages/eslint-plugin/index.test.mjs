@@ -187,3 +187,89 @@ tester.run('prop-order', plugin.rules['prop-order'], {
     },
   ].map((test) => ({...test, languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}}})),
 });
+
+tester.run('arrow-functions', plugin.rules['arrow-functions'], {
+  valid: [
+    'const add = (a, b) => a + b;',
+    // Methods, getters and constructors are not `function` functions.
+    'const store = {get() {}, get size() { return 1; }};',
+    'class Deck { constructor() {} shuffle() {} }',
+    // Arrow functions can't be generators.
+    'function* deal() { yield 1; }',
+    'const deal = async function* () { yield 1; };',
+    // Arrow functions have no `this`, `arguments` or `new.target` of their own.
+    'function size() { return this.length; }',
+    'function later() { return () => this.length; }',
+    'function count() { return arguments.length; }',
+    'function Deck() { return new.target; }',
+    'function size(this: Deck) {}',
+    // Overloads and assertion functions need a declaration in TypeScript.
+    'function pick(a: string): string;\nfunction pick(a: number): number;\nfunction pick(a: any) { return a; }',
+    'export function pick(a: string): string;\nexport function pick(a: any) { return a; }',
+    'function assertCard(value: unknown): asserts value is Card {}',
+  ],
+  invalid: [
+    {
+      code: 'function add(a, b) { return a + b; }',
+      output: 'const add = (a, b) => { return a + b; };',
+      errors: [{messageId: 'useArrow'}],
+    },
+    {
+      code: 'export async function load(id: string): Promise<Card> {}',
+      output: 'export const load = async (id: string): Promise<Card> => {};',
+      errors: [{messageId: 'useArrow'}],
+    },
+    {
+      code: 'function isCard(value: unknown): value is Card { return true; }',
+      output: 'const isCard = (value: unknown): value is Card => { return true; };',
+      errors: [{messageId: 'useArrow'}],
+    },
+    {
+      code: 'function first<T>(items: T[]) {}',
+      filename: 'first.ts',
+      output: 'const first = <T>(items: T[]) => {};',
+      errors: [{messageId: 'useArrow'}],
+    },
+    {
+      // In .tsx a bare <T> would parse as a JSX tag.
+      code: 'function first<T>(items: T[]) {}',
+      filename: 'first.tsx',
+      output: 'const first = <T,>(items: T[]) => {};',
+      errors: [{messageId: 'useArrow'}],
+    },
+    {
+      code: 'items.map(function (item) { return item.id; });',
+      output: 'items.map((item) => { return item.id; });',
+      errors: [{messageId: 'useArrow'}],
+    },
+    {
+      code: 'const load = saved || function () {};',
+      output: 'const load = saved || (() => {});',
+      errors: [{messageId: 'useArrow'}],
+    },
+    {
+      // A nested function's `this` is its own, so the outer one can change.
+      code: 'function outer() { return {size() { return this.length; }}; }',
+      output: 'const outer = () => { return {size() { return this.length; }}; };',
+      errors: [{messageId: 'useArrow'}],
+    },
+    {
+      code: 'function countdown(n) { if (n) countdown(n - 1); }',
+      output: 'const countdown = (n) => { if (n) countdown(n - 1); };',
+      errors: [{messageId: 'useArrow'}],
+    },
+    // Reported without a fix, because the fix could change behaviour.
+    // A const is not hoisted.
+    {code: 'start();\nfunction start() {}', output: null, errors: [{messageId: 'useArrow'}]},
+    // The name would be lost.
+    {code: 'memo(function Card() {});', output: null, errors: [{messageId: 'useArrow'}]},
+    // A const can't be reassigned.
+    {code: 'function a() {}\na = null;', output: null, errors: [{messageId: 'useArrow'}]},
+    {code: 'export default function Card() {}', output: null, errors: [{messageId: 'useArrow'}]},
+    {
+      code: 'function /* why */ add() {}',
+      output: null,
+      errors: [{messageId: 'useArrow'}],
+    },
+  ],
+});

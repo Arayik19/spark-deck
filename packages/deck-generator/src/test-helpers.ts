@@ -1,7 +1,7 @@
 import type {CallModel, ModelChunk} from './generate';
 
 /** A fake model that streams `text` in small chunks, then stops with `reason`. */
-export function fakeModel(outputs: {text: string; reason?: string}[]) {
+export const fakeModel = (outputs: {text: string; reason?: string}[]) => {
   const prompts: string[] = [];
   let call = 0;
 
@@ -17,7 +17,7 @@ export function fakeModel(outputs: {text: string; reason?: string}[]) {
   };
 
   return {callModel, prompts, calls: () => call};
-}
+};
 
 export const card = (n: number, extra: object = {}) => ({
   category: 'remix',
@@ -29,10 +29,10 @@ export const card = (n: number, extra: object = {}) => ({
 export const deckJson = (title: unknown, cards: object[]) =>
   JSON.stringify({title, cards}, null, 1);
 
-export async function collect<T>(iterable: AsyncIterable<T>): Promise<T[]> {
+export const collect = async <T>(iterable: AsyncIterable<T>): Promise<T[]> => {
   const items: T[] = [];
 
   for await (const item of iterable) items.push(item);
 
   return items;
-}
+};

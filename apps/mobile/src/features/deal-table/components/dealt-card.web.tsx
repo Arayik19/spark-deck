@@ -15,7 +15,7 @@ const dealIn = {
  * `position: absolute` shortly after it lands, so dealt cards ended up on
  * top of each other.
  */
-export function DealtCard({card, tilt}: DealtCardProps) {
+export const DealtCard = ({card, tilt}: DealtCardProps) => {
   const isMotionReduced = useReducedMotion();
 
   return (
@@ -25,4 +25,4 @@ export function DealtCard({card, tilt}: DealtCardProps) {
       <OptionCard tilt={tilt} option={optionFromCard({id: card.id, card})} />
     </Animated.View>
   );
-}
+};

@@ -8,7 +8,7 @@ type RoundProgressProps = {
 };
 
 /** "Round 2 · Match 4 of 7" with a chunky progress bar. */
-export function RoundProgress({round, total, played}: RoundProgressProps) {
+export const RoundProgress = ({round, total, played}: RoundProgressProps) => {
   const share = total > 0 ? played / total : 0;
 
   return (
@@ -30,7 +30,7 @@ export function RoundProgress({round, total, played}: RoundProgressProps) {
       </View>
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   wrap: {gap: spacing.sm},
