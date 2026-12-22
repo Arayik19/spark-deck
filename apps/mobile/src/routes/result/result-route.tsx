@@ -1,12 +1,13 @@
 import {router, useLocalSearchParams} from 'expo-router';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Text, View, Pressable, ScrollView, StyleSheet} from 'react-native';
+import {Text, View, Pressable, ScrollView} from 'react-native';
+import {colors} from '@/theme';
 import {goBack} from '@/utils/go-back';
 import {useResult} from './use-result';
+import {styles} from './result-route.styles';
 import {GutCheck} from '@/features/gut-check';
 import {OptionCard} from '@/components/option-card';
 import {ActionButton} from '@/components/action-button';
-import {type, radii, colors, borders, spacing, touchTarget} from '@/theme';
 
 export const ResultRoute = () => {
   const {winner, runnerUp, gutCheck, setGut, replay, rematch} = useResult();
@@ -80,38 +81,3 @@ export const ResultRoute = () => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  safe: {flex: 1, backgroundColor: colors.paper},
-  back: {
-    minHeight: touchTarget,
-    alignSelf: 'flex-start',
-    justifyContent: 'center',
-    marginTop: spacing.sm,
-    marginHorizontal: spacing.xl,
-  },
-  backText: {...type.bodyStrong, color: colors.ink},
-  content: {padding: spacing.xl, gap: spacing.lg},
-  pill: {
-    alignSelf: 'flex-start',
-    backgroundColor: colors.orange,
-    borderWidth: borders.width,
-    borderColor: borders.color,
-    borderRadius: radii.pill,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
-  },
-  pillText: {...type.label, color: colors.ink},
-  title: {...type.display, color: colors.ink},
-  card: {minHeight: 220, marginVertical: spacing.sm},
-  runnerUp: {...type.caption, color: colors.muted},
-  footer: {
-    flexDirection: 'row',
-    gap: spacing.lg,
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.lg,
-  },
-  row: {flexDirection: 'row'},
-  empty: {justifyContent: 'center', padding: spacing.xl, gap: spacing.xl},
-  emptyText: {...type.heading, color: colors.ink, textAlign: 'center'},
-});

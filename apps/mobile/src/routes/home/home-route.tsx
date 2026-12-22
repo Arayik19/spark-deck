@@ -1,12 +1,13 @@
 import {router} from 'expo-router';
 import {starterDeck} from '@spark-deck/shared';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Text, View, Pressable, ScrollView, StyleSheet} from 'react-native';
+import {Text, View, Pressable, ScrollView} from 'react-native';
+import {colors} from '@/theme';
 import {EntryCard} from '@/features/home';
 import {useDecks} from '@/hooks/use-decks';
+import {styles} from './home-route.styles';
 import {DeckCard} from '@/components/deck-card';
 import {ActionButton} from '@/components/action-button';
-import {type, colors, spacing, cardSurface, touchTarget} from '@/theme';
 
 /** How many of the newest AI decks Home shows before "See all". */
 const DECKS_SHOWN = 3;
@@ -93,24 +94,3 @@ export const HomeRoute = () => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  safe: {flex: 1, backgroundColor: colors.paper},
-  content: {padding: spacing.xl, gap: spacing.lg},
-  title: {...type.display, color: colors.ink},
-  subtitle: {...type.body, color: colors.muted, marginTop: -spacing.sm},
-  entries: {gap: spacing.xl, marginTop: spacing.sm},
-  sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    minHeight: touchTarget,
-    marginTop: spacing.sm,
-  },
-  sectionTitle: {...type.heading, color: colors.ink},
-  seeAll: {minHeight: touchTarget, justifyContent: 'center'},
-  seeAllText: {...type.bodyStrong, color: colors.blue, textDecorationLine: 'underline'},
-  empty: {...cardSurface, boxShadow: 'none', borderStyle: 'dashed', padding: spacing.xl},
-  row: {flexDirection: 'row'},
-  emptyText: {...type.body, color: colors.muted, textAlign: 'center'},
-});

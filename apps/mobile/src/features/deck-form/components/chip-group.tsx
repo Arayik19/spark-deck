@@ -1,5 +1,5 @@
-import {Text, View, Pressable, StyleSheet} from 'react-native';
-import {type, radii, colors, borders, shadows, spacing, touchTarget} from '@/theme';
+import {Text, View, Pressable} from 'react-native';
+import {styles} from './chip-group.styles';
 
 type ChipGroupProps<T extends string> = {
   label: string;
@@ -52,23 +52,3 @@ export const ChipGroup = <T extends string>({
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  wrap: {gap: spacing.sm},
-  label: {...type.label, color: colors.muted},
-  chips: {flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm},
-  chip: {
-    minHeight: touchTarget,
-    justifyContent: 'center',
-    paddingHorizontal: spacing.lg,
-    backgroundColor: colors.white,
-    borderWidth: borders.width,
-    borderColor: borders.color,
-    borderRadius: radii.pill,
-    boxShadow: shadows.small,
-  },
-  selected: {backgroundColor: colors.blue},
-  pressed: {boxShadow: shadows.none, transform: [{translateX: 3}, {translateY: 3}]},
-  chipText: {...type.bodyStrong, fontSize: 14, color: colors.ink},
-  selectedText: {color: colors.white},
-});

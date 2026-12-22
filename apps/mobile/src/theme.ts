@@ -1,4 +1,4 @@
-import type {TextStyle, ViewStyle} from 'react-native';
+import type {TextStyle} from 'react-native';
 
 import {SpaceGrotesk_700Bold} from '@expo-google-fonts/space-grotesk';
 import {Inter_500Medium, Inter_400Regular, Inter_600SemiBold} from '@expo-google-fonts/inter';
@@ -81,15 +81,6 @@ export const type = {
   },
 } as const satisfies Record<string, TextStyle>;
 
-// The base card surface: white, thick ink outline, hard shadow.
-export const cardSurface = {
-  backgroundColor: colors.white,
-  borderWidth: borders.width,
-  borderColor: borders.color,
-  borderRadius: radii.card,
-  boxShadow: shadows.card,
-} as const satisfies ViewStyle;
-
 export const theme = {
   colors,
   fonts,
@@ -99,5 +90,4 @@ export const theme = {
   shadows,
   touchTarget,
   type,
-  cardSurface,
 } as const;

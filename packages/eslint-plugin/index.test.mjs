@@ -303,3 +303,109 @@ tester.run('arrow-functions', plugin.rules['arrow-functions'], {
     },
   ],
 });
+
+const jsxTester = new RuleTester({
+  languageOptions: {parser, parserOptions: {ecmaFeatures: {jsx: true}}},
+});
+const component = 'src/components/card.tsx';
+
+jsxTester.run('separate-styles', plugin.rules['separate-styles'], {
+  valid: [
+    // Style files may create styles.
+    {
+      code: 'export const styles = StyleSheet.create({card: {flex: 1}});',
+      filename: 'src/components/card.styles.ts',
+    },
+    {code: 'export const styles = StyleSheet.create({});', filename: 'src/styles/text.ts'},
+    {
+      code: 'export const styles = StyleSheet.create({});',
+      filename: 'C:\\app\\src\\styles\\text.ts',
+    },
+    // Other uses of StyleSheet and other `create` methods.
+    {code: 'const fill = StyleSheet.absoluteFill;', filename: component},
+    {code: 'const deck = Deck.create({flex: 1});', filename: component},
+    // Styles from a style file.
+    {code: 'const Card = () => <View style={styles.card} />;', filename: component},
+    {
+      code: 'const Card = ({on}) => <View style={[styles.card, on && styles.on]} />;',
+      filename: component,
+    },
+    // Values that are only known while rendering.
+    {code: 'const Card = ({color}) => <View style={{color}} />;', filename: component},
+    {
+      code: 'const Card = ({tilt}) => <View style={{transform: [{rotate: `${tilt}deg`}]}} />;',
+      filename: component,
+    },
+    {
+      code: 'const fills = {}; const Card = ({fill}) => <View style={{color: fills[fill]}} />;',
+      filename: component,
+    },
+    {
+      code: 'const Card = () => { const size = useSize(); return <View style={{...size}} />; };',
+      filename: component,
+    },
+    // Not a style.
+    {code: 'const Card = () => <View hitSlop={{top: 8}} />;', filename: component},
+  ],
+  invalid: [
+    {
+      code: 'const styles = StyleSheet.create({card: {flex: 1}});',
+      filename: component,
+      errors: [{messageId: 'create'}],
+    },
+    {
+      code: 'const styles = ReactNative.StyleSheet.create({});',
+      filename: component,
+      errors: [{messageId: 'create'}],
+    },
+    // Only the shared folder is exempt, not any path with "styles" in it.
+    {
+      code: 'const styles = StyleSheet.create({});',
+      filename: 'src/components/styles-preview.tsx',
+      errors: [{messageId: 'create'}],
+    },
+    {
+      code: 'const Card = () => <View style={{flex: 1}} />;',
+      filename: component,
+      errors: [{messageId: 'inline'}],
+    },
+    {
+      code: 'const Card = () => <ScrollView contentContainerStyle={{margin: -8}} />;',
+      filename: component,
+      errors: [{messageId: 'inline'}],
+    },
+    // Tokens and constants are fixed too.
+    {
+      code: "import {colors} from '@/theme'; const Card = () => <View style={{color: colors.ink}} />;",
+      filename: component,
+      errors: [{messageId: 'inline'}],
+    },
+    {
+      code: 'const GAP = 8; const Card = () => <View style={{gap: GAP / 2}} />;',
+      filename: component,
+      errors: [{messageId: 'inline'}],
+    },
+    // Inside arrays, conditions and functions.
+    {
+      code: 'const Card = ({on}) => <View style={[styles.card, on && {opacity: 0.4}]} />;',
+      filename: component,
+      errors: [{messageId: 'inline'}],
+    },
+    {
+      code: 'const Card = ({on}) => <View style={on ? undefined : {opacity: 0.4}} />;',
+      filename: component,
+      errors: [{messageId: 'inline'}],
+    },
+    {
+      code: 'const Card = () => <Pressable style={({pressed}) => [pressed && {opacity: 0.7}]} />;',
+      filename: component,
+      errors: [{messageId: 'inline'}],
+    },
+    // Navigator options.
+    {
+      code: "const Layout = () => <Stack screenOptions={{contentStyle: {backgroundColor: 'red'}}} />;",
+      filename: 'src/app/_layout.tsx',
+      errors: [{messageId: 'inline'}],
+    },
+  ],
+});

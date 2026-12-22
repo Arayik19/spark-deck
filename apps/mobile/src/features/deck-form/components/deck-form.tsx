@@ -1,9 +1,10 @@
 import type {DeckDraft} from '@spark-deck/shared';
 
-import {Text, View, TextInput, StyleSheet} from 'react-native';
+import {Text, View, TextInput} from 'react-native';
 import {DECK_MODES, DECK_VIBES, DECK_TOPIC_MAX, DECK_CONSTRAINTS} from '@spark-deck/shared';
+import {colors} from '@/theme';
 import {ChipGroup} from './chip-group';
-import {type, colors, spacing, cardSurface} from '@/theme';
+import {styles} from './deck-form.styles';
 import {MODE_LABELS, VIBE_LABELS, CONSTRAINT_LABELS} from '../constants';
 
 type DeckFormProps = {
@@ -70,12 +71,3 @@ export const DeckForm = ({
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  wrap: {gap: spacing.xl},
-  topicCard: {...cardSurface, padding: spacing.lg, gap: spacing.sm},
-  question: {...type.heading, color: colors.ink},
-  // On Android a multiline TextInput centers its text vertically unless told otherwise.
-  input: {...type.body, minHeight: 88, color: colors.ink, textAlignVertical: 'top', padding: 0},
-  counter: {...type.caption, color: colors.muted, alignSelf: 'flex-end'},
-});

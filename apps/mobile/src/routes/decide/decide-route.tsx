@@ -1,12 +1,13 @@
 import {useState} from 'react';
 import {router} from 'expo-router';
 import * as Haptics from 'expo-haptics';
+import {Text, View, Pressable} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Text, View, Pressable, StyleSheet} from 'react-native';
+import {colors} from '@/theme';
 import {goBack} from '@/utils/go-back';
 import {useDecide} from './use-decide';
+import {styles} from './decide-route.styles';
 import {ActionButton} from '@/components/action-button';
-import {type, colors, spacing, touchTarget} from '@/theme';
 import {Matchup, RoundProgress} from '@/features/decide-arena';
 
 const tap = () => {
@@ -97,23 +98,3 @@ export const DecideRoute = () => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  safe: {flex: 1, backgroundColor: colors.ink},
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.sm,
-  },
-  back: {minWidth: 48, minHeight: touchTarget, justifyContent: 'center'},
-  backText: {...type.bodyStrong, color: colors.white},
-  title: {...type.heading, color: colors.white},
-  arena: {flex: 1, paddingHorizontal: spacing.xl, paddingBottom: spacing.lg, gap: spacing.lg},
-  prompt: {...type.body, color: colors.white, opacity: 0.8, textAlign: 'center'},
-  note: {...type.caption, color: colors.orange, textAlign: 'center'},
-  footer: {flexDirection: 'row'},
-  empty: {flex: 1, justifyContent: 'center', padding: spacing.xl, gap: spacing.xl},
-  emptyText: {...type.heading, color: colors.white, textAlign: 'center'},
-});

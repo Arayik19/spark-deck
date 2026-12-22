@@ -1,7 +1,8 @@
 import {HAND_LIMIT} from '@spark-deck/shared';
-import {Text, View, Pressable, StyleSheet} from 'react-native';
+import {Text, View, Pressable} from 'react-native';
+import {colors} from '@/theme';
+import {styles} from './hand-tray.styles';
 import {ActionButton} from '@/components/action-button';
-import {type, colors, borders, spacing, touchTarget} from '@/theme';
 
 type HandTrayProps = {
   keptCount: number;
@@ -66,31 +67,3 @@ export const HandTray = ({
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  tray: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    paddingTop: spacing.md,
-    borderTopWidth: borders.width,
-    borderColor: borders.color,
-  },
-  hand: {minHeight: touchTarget, justifyContent: 'center', gap: spacing.xs},
-  pressed: {opacity: 0.7},
-  slots: {flexDirection: 'row', gap: spacing.xs},
-  slot: {
-    width: 14,
-    height: 20,
-    borderWidth: borders.width,
-    borderColor: colors.muted,
-    borderStyle: 'dashed',
-    borderRadius: 4,
-  },
-  slotFilled: {
-    borderStyle: 'solid',
-    borderColor: borders.color,
-    backgroundColor: colors.orange,
-  },
-  progress: {...type.caption, color: colors.ink},
-});

@@ -1,5 +1,5 @@
-import {Text, View, StyleSheet} from 'react-native';
-import {type, radii, colors, spacing} from '@/theme';
+import {Text, View} from 'react-native';
+import {styles} from './round-progress.styles';
 
 type RoundProgressProps = {
   round: number;
@@ -31,18 +31,3 @@ export const RoundProgress = ({round, total, played}: RoundProgressProps) => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  wrap: {gap: spacing.sm},
-  labels: {flexDirection: 'row', justifyContent: 'space-between'},
-  round: {...type.label, color: colors.white},
-  count: {...type.label, color: colors.white, opacity: 0.7},
-  track: {
-    height: 14,
-    overflow: 'hidden',
-    borderWidth: 2,
-    borderColor: colors.white,
-    borderRadius: radii.pill,
-  },
-  fill: {height: '100%', backgroundColor: colors.orange},
-});

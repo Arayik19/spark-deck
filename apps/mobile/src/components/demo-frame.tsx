@@ -1,12 +1,12 @@
 import type {ReactNode} from 'react';
 
-import {Text, View, Linking, Pressable, StyleSheet, useWindowDimensions} from 'react-native';
+import {Text, View, Linking, Pressable, useWindowDimensions} from 'react-native';
+import {spacing} from '@/theme';
+import {styles} from './demo-frame.styles';
 import {REPO_URL, USES_SAMPLE_DECKS} from '@/constants/demo';
-import {type, colors, spacing, cardSurface, touchTarget} from '@/theme';
 
 type DemoFrameProps = {children: ReactNode};
 
-const PHONE_WIDTH = 402;
 const PHONE_HEIGHT = 844;
 // Below these widths there is no room for the phone, then for the intro next to it.
 const FRAME_FROM = 600;
@@ -54,21 +54,3 @@ export const DemoFrame = ({children}: DemoFrameProps) => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  page: {flex: 1, backgroundColor: colors.paper},
-  pageFramed: {
-    gap: spacing.xxl * 2,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  full: {flex: 1},
-  phone: {...cardSurface, width: PHONE_WIDTH, overflow: 'hidden'},
-  intro: {width: 360, gap: spacing.lg},
-  title: {...type.display, color: colors.ink},
-  body: {...type.body, color: colors.ink},
-  note: {...type.body, color: colors.muted},
-  link: {minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start'},
-  linkText: {...type.bodyStrong, color: colors.blue, textDecorationLine: 'underline'},
-});

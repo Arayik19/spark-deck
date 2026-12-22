@@ -1,9 +1,10 @@
 import type {Option} from '@spark-deck/shared';
 
 import {useState} from 'react';
-import {Text, View, Pressable, ScrollView, StyleSheet} from 'react-native';
+import {Text, View, Pressable, ScrollView} from 'react-native';
+import {colors} from '@/theme';
+import {styles} from './full-hand.styles';
 import {ActionButton} from '@/components/action-button';
-import {type, colors, borders, spacing, cardSurface, touchTarget} from '@/theme';
 
 type FullHandProps = {
   /** The kept cards and any options typed in on the Hand screen. */
@@ -89,27 +90,3 @@ export const FullHand = ({options, onChoose, onOpenHand, onStartNewHand}: FullHa
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  flex: {flex: 1},
-  content: {flexGrow: 1, justifyContent: 'center', padding: spacing.xl, gap: spacing.md},
-  title: {...type.title, color: colors.ink},
-  body: {...type.body, color: colors.muted},
-  list: {...cardSurface, marginTop: spacing.sm, paddingHorizontal: spacing.lg},
-  item: {paddingVertical: spacing.md},
-  divider: {borderTopWidth: borders.width, borderColor: borders.color},
-  itemText: {...type.bodyStrong, color: colors.ink},
-  footer: {gap: spacing.md, padding: spacing.xl, paddingTop: spacing.md, paddingBottom: spacing.sm},
-  row: {flexDirection: 'row'},
-  link: {minHeight: touchTarget, justifyContent: 'center', paddingHorizontal: spacing.sm},
-  newHand: {alignSelf: 'center'},
-  confirm: {flexDirection: 'row', alignItems: 'center', gap: spacing.xs},
-  question: {...type.caption, flex: 1, color: colors.ink},
-  yes: {color: colors.ink},
-  linkText: {
-    ...type.bodyStrong,
-    textAlign: 'center',
-    color: colors.ink,
-    textDecorationLine: 'underline',
-  },
-});
