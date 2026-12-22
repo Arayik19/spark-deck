@@ -5,16 +5,23 @@ import {type, colors, borders, spacing, touchTarget} from '@/theme';
 
 type HandTrayProps = {
   keptCount: number;
+  canChoose: boolean;
+  typedCount: number;
   onChoose: () => void;
   onOpenHand: () => void;
 };
 
 const SLOTS = Array.from({length: HAND_LIMIT}, (_, index) => index);
 
-const progressText = (keptCount: number) => {
-  if (keptCount === 0) return `Keep 2 to ${HAND_LIMIT}`;
+const progressText = (keptCount: number, typedCount: number) => {
+  const total = keptCount + typedCount;
 
-  if (keptCount === 1) return 'Keep 1 more';
+  if (total === 0) return `Keep 2 to ${HAND_LIMIT}`;
+
+  if (total === 1) return 'Keep 1 more';
+
+  // Kept short: next to the button there is little room on a small phone.
+  if (typedCount > 0) return `${keptCount} kept, ${typedCount} typed`;
 
   return `${keptCount} of ${HAND_LIMIT} kept`;
 };
@@ -23,13 +30,21 @@ const progressText = (keptCount: number) => {
  * The hand at the bottom of Spark: a slot for each card that can be kept,
  * and the way on to Decide once there are two to choose between.
  */
-export const HandTray = ({keptCount, onChoose, onOpenHand}: HandTrayProps) => {
+export const HandTray = ({
+  canChoose,
+  keptCount,
+  typedCount,
+  onChoose,
+  onOpenHand,
+}: HandTrayProps) => {
+  const progress = progressText(keptCount, typedCount);
+
   return (
     <View style={styles.tray}>
       <Pressable
         hitSlop={8}
         accessibilityRole="button"
-        accessibilityLabel={`${progressText(keptCount)}. Open your hand`}
+        accessibilityLabel={`${progress}. Open your hand`}
         onPress={onOpenHand}
         style={({pressed}) => [styles.hand, pressed && styles.pressed]}
       >
@@ -39,13 +54,13 @@ export const HandTray = ({keptCount, onChoose, onOpenHand}: HandTrayProps) => {
           ))}
         </View>
 
-        <Text style={styles.progress}>{progressText(keptCount)}</Text>
+        <Text style={styles.progress}>{progress}</Text>
       </Pressable>
 
       <ActionButton
         color={colors.orange}
         label="Pick a winner"
-        isDisabled={keptCount < 2}
+        isDisabled={!canChoose}
         onPress={onChoose}
       />
     </View>

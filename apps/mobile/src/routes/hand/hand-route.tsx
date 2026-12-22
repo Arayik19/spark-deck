@@ -8,8 +8,7 @@ import {HandGrid, AddOption} from '@/features/hand-grid';
 import {type, radii, colors, borders, spacing, touchTarget} from '@/theme';
 
 export const HandRoute = () => {
-  const {options, isFull, add, remove, startDecision} = useHand();
-  const canChoose = options.length >= 2;
+  const {options, canChoose, isFull, add, remove, startDecision} = useHand();
 
   let subtitle = 'You need at least two cards to choose between.';
 

@@ -7,8 +7,19 @@ import {FullHand, SparkPile} from '@/features/spark-pile';
 import {type, colors, spacing, touchTarget} from '@/theme';
 
 export const SparkRoute = () => {
-  const {card, kept, isFull, position, pileSize, keep, discard, startNewHand, startDecision} =
-    useSparkSession();
+  const {
+    card,
+    isFull,
+    options,
+    position,
+    pileSize,
+    canChoose,
+    keptCount,
+    keep,
+    discard,
+    startNewHand,
+    startDecision,
+  } = useSparkSession();
 
   const handleChoose = () => {
     if (startDecision()) router.push('/decide');
@@ -42,7 +53,7 @@ export const SparkRoute = () => {
 
         {isFull ? (
           <FullHand
-            kept={kept}
+            options={options}
             onChoose={handleChoose}
             onOpenHand={handleOpenHand}
             onStartNewHand={startNewHand}
@@ -52,7 +63,9 @@ export const SparkRoute = () => {
             card={card}
             total={pileSize}
             position={position}
-            keptCount={kept.length}
+            canChoose={canChoose}
+            keptCount={keptCount}
+            typedCount={options.length - keptCount}
             onKeep={keep}
             onDiscard={discard}
             onChoose={handleChoose}

@@ -24,6 +24,9 @@ type SparkPileProps = {
   /** Zero-based position of `card` in the pile. */
   position: number;
   keptCount: number;
+  canChoose: boolean;
+  /** Options typed in on the Hand screen. */
+  typedCount: number;
   onChoose: () => void;
   onDiscard: () => void;
   onOpenHand: () => void;
@@ -40,7 +43,9 @@ export const SparkPile = ({
   card,
   total,
   position,
+  canChoose,
   keptCount,
+  typedCount,
   onKeep,
   onChoose,
   onDiscard,
@@ -136,7 +141,13 @@ export const SparkPile = ({
         </View>
 
         {isKeyboardVisible ? null : (
-          <HandTray keptCount={keptCount} onChoose={onChoose} onOpenHand={onOpenHand} />
+          <HandTray
+            canChoose={canChoose}
+            keptCount={keptCount}
+            typedCount={typedCount}
+            onChoose={onChoose}
+            onOpenHand={onOpenHand}
+          />
         )}
       </View>
     </View>

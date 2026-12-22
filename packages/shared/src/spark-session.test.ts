@@ -131,7 +131,7 @@ describe('hand limit', () => {
 
     for (let i = 0; i < HAND_LIMIT; i++) {
       expect(isHandFull(session)).toBe(false);
-      session = keepCard(session, deck, {idea: `idea ${i}`, now}, keepOrder);
+      session = keepCard(session, deck, {now, idea: `idea ${i}`}, keepOrder);
     }
 
     return session;
@@ -143,7 +143,7 @@ describe('hand limit', () => {
 
   it('does not keep another card or move the pile when full', () => {
     const session = fullHand();
-    expect(keepCard(session, deck, {idea: 'one too many', now})).toBe(session);
+    expect(keepCard(session, deck, {now, idea: 'one too many'})).toBe(session);
   });
 
   it('has room again after a card is removed', () => {

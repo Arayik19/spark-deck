@@ -1,18 +1,10 @@
 import {useCallback} from 'react';
-import {
-  keepCard,
-  clearHand,
-  isHandFull,
-  currentCard,
-  discardCard,
-  optionsFromHand,
-  createTournament,
-} from '@spark-deck/shared';
-import {newId} from '@/utils/new-id';
+import {keepCard, clearHand, isHandFull, currentCard, discardCard} from '@spark-deck/shared';
 import {useActiveDeck} from '@/hooks/use-active-deck';
 import {useStoredValue} from '@/hooks/use-stored-value';
-import {tournamentStore} from '@/utils/tournament-store';
+import {useHandOptions} from '@/hooks/use-hand-options';
 import {sparkSessionStore} from '@/utils/spark-session-store';
+import {manualOptionsStore} from '@/utils/manual-options-store';
 
 /**
  * Spark screen state: the shuffled pile for a deck and the hand of kept
@@ -24,7 +16,7 @@ export const useSparkSession = () => {
   const deck = useActiveDeck();
   const store = sparkSessionStore(deck);
   const session = useStoredValue(store);
-  const kept = optionsFromHand(session.hand);
+  const {options, canChoose, startDecision} = useHandOptions();
 
   const keep = useCallback(
     (idea: string) => store.set((current) => keepCard(current, deck, {idea})),
@@ -36,21 +28,17 @@ export const useSparkSession = () => {
     [deck, store],
   );
 
-  const startNewHand = useCallback(() => store.set(clearHand), [store]);
-
-  // Only called from a button press, so it needs no stable identity.
-  /** Deals a bracket from the kept cards. Returns false with fewer than two. */
-  const startDecision = () => {
-    if (kept.length < 2) return false;
-
-    tournamentStore.set(createTournament(kept, {id: newId('decision:')}));
-
-    return true;
-  };
+  /** Empties the hand, typed-in options included: they are listed with the kept cards. */
+  const startNewHand = useCallback(() => {
+    store.set(clearHand);
+    manualOptionsStore.set([]);
+  }, [store]);
 
   return {
     deck,
-    kept,
+    options,
+    canChoose,
+    keptCount: session.hand.length,
     card: currentCard(session, deck),
     isFull: isHandFull(session),
     position: session.position,

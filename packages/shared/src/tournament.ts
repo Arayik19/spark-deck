@@ -243,7 +243,7 @@ const KEPT_OPTION_PREFIX = 'kept:';
  */
 export const optionsFromHand = (hand: readonly KeptCard[]): Option[] => {
   return hand.map(({card, idea}, index) =>
-    optionFromCard({id: `${KEPT_OPTION_PREFIX}${index}`, card, idea}),
+    optionFromCard({card, idea, id: `${KEPT_OPTION_PREFIX}${index}`}),
   );
 };
 
