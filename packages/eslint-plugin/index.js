@@ -436,6 +436,46 @@ const isAssertion = (node) => node.returnType?.typeAnnotation.asserts === true;
 const hasThisParam = (node) =>
   node.params[0]?.type === 'Identifier' && node.params[0].name === 'this';
 
+/** The variable a function is stored in, if it has one. */
+const variableOf = (node, sourceCode) => {
+  const isStored = node.parent.type === 'VariableDeclarator' && node.parent.init === node;
+  const owner = isStored ? node.parent : node;
+
+  if (node.type === 'FunctionExpression' && !isStored) return undefined;
+
+  return sourceCode.getDeclaredVariables(owner)[0];
+};
+
+/** Used as a class: `new Deck()`, `Deck.prototype` or `value instanceof Deck`. */
+const isConstructorUse = ({identifier}) => {
+  const {parent} = identifier;
+
+  return (
+    (parent.type === 'NewExpression' && parent.callee === identifier) ||
+    (parent.type === 'BinaryExpression' &&
+      parent.operator === 'instanceof' &&
+      parent.right === identifier) ||
+    (parent.type === 'MemberExpression' &&
+      parent.object === identifier &&
+      parent.property.name === 'prototype')
+  );
+};
+
+/** The function whose `this` a node reads. Class fields and static blocks have their own. */
+const thisOwner = (node) => {
+  for (let child = node; child.parent; child = child.parent) {
+    const {parent} = child;
+
+    if (parent.type === 'StaticBlock') return undefined;
+    if (parent.type === 'PropertyDefinition' && parent.value === child) return undefined;
+    if (parent.type === 'FunctionDeclaration' || parent.type === 'FunctionExpression') {
+      return parent;
+    }
+  }
+
+  return undefined;
+};
+
 /** @type {import('eslint').Rule.RuleModule} */
 const arrowFunctions = {
   meta: {
@@ -449,12 +489,21 @@ const arrowFunctions = {
   },
   create(context) {
     const sourceCode = context.sourceCode;
-    // One entry per open non-arrow function: does it use its own `this`?
-    const ownContext = [];
+    // Functions that read their own `this`, `super` or `new.target`.
+    const ownContext = new Set();
 
-    const markOwnContext = () => {
-      if (ownContext.length > 0) ownContext[ownContext.length - 1] = true;
+    const markOwnContext = (node) => {
+      ownContext.add(thisOwner(node));
     };
+
+    const usesArguments = (node) => {
+      const variable = sourceCode.getScope(node).set.get('arguments');
+
+      return variable?.defs.length === 0 && variable.references.length > 0;
+    };
+
+    const isConstructor = (node) =>
+      variableOf(node, sourceCode)?.references.some(isConstructorUse) ?? false;
 
     const arrowText = (node, paren) => {
       const generics = node.typeParameters ? sourceCode.getText(node.typeParameters) : '';
@@ -481,8 +530,10 @@ const arrowFunctions = {
       const losesComment = sourceCode
         .getCommentsInside(node)
         .some((comment) => comment.range[1] <= paren.range[0]);
+      // A line comment there would swallow the arrow.
+      const hasCommentBeforeBody = sourceCode.getCommentsBefore(node.body).length > 0;
 
-      if (losesComment) return undefined;
+      if (losesComment || hasCommentBeforeBody) return undefined;
 
       if (node.type === 'FunctionExpression') {
         // An inline function's own name shows up in stack traces and React DevTools.
@@ -501,6 +552,9 @@ const arrowFunctions = {
 
       if (node.parent.type === 'ExportDefaultDeclaration') return undefined;
 
+      // The other cases of a switch can call it without running its declaration.
+      if (node.parent.type === 'SwitchCase') return undefined;
+
       // A const is not hoisted and can't be declared twice or reassigned.
       const [variable] = sourceCode.getDeclaredVariables(node);
       const isSafe =
@@ -515,15 +569,11 @@ const arrowFunctions = {
         fixer.replaceText(node, `const ${node.id.name} = ${arrowText(node, paren)};`);
     };
 
-    const enter = () => {
-      ownContext.push(false);
-    };
-
-    const exit = (node) => {
-      const usesOwnContext = ownContext.pop();
-
+    const check = (node) => {
       if (
-        usesOwnContext ||
+        ownContext.has(node) ||
+        usesArguments(node) ||
+        isConstructor(node) ||
         node.generator ||
         isMethod(node) ||
         isAssertion(node) ||
@@ -537,14 +587,13 @@ const arrowFunctions = {
     };
 
     return {
-      FunctionDeclaration: enter,
-      FunctionExpression: enter,
-      'FunctionDeclaration:exit': exit,
-      'FunctionExpression:exit': exit,
+      'FunctionDeclaration:exit': check,
+      'FunctionExpression:exit': check,
       Super: markOwnContext,
       ThisExpression: markOwnContext,
       "MetaProperty[meta.name='new']": markOwnContext,
-      "Identifier[name='arguments']": markOwnContext,
+      // `<this.Tag />`
+      "JSXMemberExpression > JSXIdentifier.object[name='this']": markOwnContext,
     };
   },
 };

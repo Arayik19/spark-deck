@@ -10,6 +10,7 @@ Use `function` only when an arrow function can't do the job:
 
 - Generators: `function*` and `async function*`.
 - Functions that need their own `this`, `arguments` or `new.target`.
+- Constructors: functions called with `new`. Prefer a `class`. Lint only sees a `new` in the same file, so check exported functions and mocks (`vi.fn(function () {})`) by hand.
 - TypeScript overloads.
 - Assertion functions (`asserts value is Card`).
 
