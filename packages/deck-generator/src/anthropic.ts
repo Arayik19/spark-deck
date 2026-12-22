@@ -4,7 +4,9 @@ import Anthropic from '@anthropic-ai/sdk';
 import {GeneratedDeckSchema} from '@spark-deck/shared';
 import {betaZodOutputFormat} from '@anthropic-ai/sdk/helpers/beta/zod';
 
-export const DEFAULT_DECK_MODEL = 'claude-opus-5-5';
+// Haiku keeps each deck cheap enough for the AI deck subscription. Pass
+// `model: 'claude-opus-5-5'` to createAnthropicModel for richer decks.
+export const DEFAULT_DECK_MODEL = 'claude-haiku-5-5';
 
 /**
  * Streams a deck from Claude with structured output, so the text is always
