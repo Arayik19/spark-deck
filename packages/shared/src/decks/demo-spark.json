@@ -1,0 +1,45 @@
+{
+  "title": "Sample: get unstuck",
+  "cards": [
+    {
+      "category": "constraint",
+      "prompt": "Make a first version you could finish before dinner.",
+      "hint": "What would you leave out?"
+    },
+    {
+      "category": "reversal",
+      "prompt": "How would you guarantee this goes badly? Now do the opposite.",
+      "hint": "List three sure ways to ruin it."
+    },
+    {
+      "category": "remix",
+      "prompt": "Combine it with something you already do every week.",
+      "hint": "A walk, a commute, a Sunday lunch."
+    },
+    {
+      "category": "memory",
+      "prompt": "What did you love making when you were ten?",
+      "hint": "Bring one part of that back."
+    },
+    {
+      "category": "scale",
+      "prompt": "Design it for exactly one person you know.",
+      "hint": "Picture their face when they see it."
+    },
+    {
+      "category": "subtraction",
+      "prompt": "Remove the part you keep worrying about.",
+      "hint": "Does it still work without it?"
+    },
+    {
+      "category": "reversal",
+      "prompt": "Let someone else start it, and you finish it.",
+      "hint": "Who would hand you a good beginning?"
+    },
+    {
+      "category": "scale",
+      "prompt": "Imagine a whole city joins in. What changes?",
+      "hint": "Keep the one change that excites you."
+    }
+  ]
+}

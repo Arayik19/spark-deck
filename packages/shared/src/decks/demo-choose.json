@@ -1,0 +1,45 @@
+{
+  "title": "Sample: make the call",
+  "cards": [
+    {
+      "category": "constraint",
+      "prompt": "You must decide in ten minutes. Which one is it?",
+      "hint": "Write down the first answer."
+    },
+    {
+      "category": "reversal",
+      "prompt": "Which option would you be relieved to lose?",
+      "hint": "Relief is a strong clue."
+    },
+    {
+      "category": "remix",
+      "prompt": "Take the best part of two options and make a third.",
+      "hint": "What would you call it?"
+    },
+    {
+      "category": "memory",
+      "prompt": "Think of a choice you are glad you made. Which one feels like it?",
+      "hint": "Look for the same feeling."
+    },
+    {
+      "category": "scale",
+      "prompt": "Which option will still matter to you in five years?",
+      "hint": "And which one only matters this week?"
+    },
+    {
+      "category": "subtraction",
+      "prompt": "Cross out the option you added to be polite.",
+      "hint": "Nobody has to know."
+    },
+    {
+      "category": "constraint",
+      "prompt": "Which one could you try for a day before you commit?",
+      "hint": "A small test beats a long debate."
+    },
+    {
+      "category": "memory",
+      "prompt": "Which option do you keep telling friends about?",
+      "hint": "You may have picked already."
+    }
+  ]
+}

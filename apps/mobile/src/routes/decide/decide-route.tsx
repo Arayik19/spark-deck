@@ -3,6 +3,7 @@ import {router} from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Text, View, Pressable, StyleSheet} from 'react-native';
+import {goBack} from '@/utils/go-back';
 import {useDecide} from './use-decide';
 import {ActionButton} from '@/components/action-button';
 import {type, colors, spacing, touchTarget} from '@/theme';
@@ -43,7 +44,7 @@ export function DecideRoute() {
           style={styles.back}
           accessibilityLabel="Back"
           accessibilityRole="button"
-          onPress={() => router.back()}
+          onPress={goBack}
         >
           <Text style={styles.backText}>Back</Text>
         </Pressable>

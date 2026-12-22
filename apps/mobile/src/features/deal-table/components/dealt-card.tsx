@@ -1,13 +1,8 @@
-import type {Card} from '@spark-deck/shared';
+import type {DealtCardProps} from './dealt-card.types';
 
 import {optionFromCard} from '@spark-deck/shared';
 import Animated, {Keyframe, ReduceMotion} from 'react-native-reanimated';
 import {OptionCard} from '@/components/option-card';
-
-type DealtCardProps = {
-  card: Card;
-  tilt: number;
-};
 
 const dealIn = new Keyframe({
   0: {opacity: 0, transform: [{translateY: -240}, {translateX: 80}, {rotate: '18deg'}]},

@@ -37,6 +37,14 @@ pnpm dev            # starts Expo; scan the QR code with Expo Go on your iPhone
 
 Add Expo libraries from `apps/mobile` with `npx expo install <package>` so versions match the SDK. CI runs format, lint, typecheck and tests on every pull request.
 
+## Web demo
+
+The portfolio demo is a static web build of the app, published to [arayik19.github.io/spark-deck](https://arayik19.github.io/spark-deck/) on every push to `main` (`.github/workflows/demo.yml`). It makes no AI calls: "Make a deck with AI" deals a ready-made sample deck. Set `EXPO_PUBLIC_DECK_API_URL` for the build to use a live endpoint instead.
+
+```bash
+pnpm --filter mobile demo:build   # writes apps/mobile/dist, served under /spark-deck
+```
+
 ## Roadmap
 
 Tracked on the **Spark Deck** GitHub Projects board.

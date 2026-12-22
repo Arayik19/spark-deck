@@ -6,3 +6,4 @@ export * from './tournament';
 export * from './decision';
 export * from './ai-deck';
 export * from './deck-stream';
+export * from './demo-deck';
